@@ -46,6 +46,11 @@ html[dir="rtl"] .main{text-align:right}
 html[dir="rtl"] .info{flex-direction:row}
 html[dir="rtl"] .nav{text-align:right}
 html[dir="rtl"] .topbar{direction:rtl}
+/* System information layout */
+#system .section{overflow:hidden}
+#system .info span:last-child{overflow-wrap:anywhere}
+#system .action{font-size:13px}
+#system .small{line-height:1.6}
 /* Responsive layout: desktop, tablet and mobile */
 .sidebar{min-height:100vh;position:sticky;top:0;align-self:flex-start}
 .main{width:calc(100% - 245px);max-width:1800px;margin:0 auto;padding:clamp(22px,3vw,42px)}
@@ -126,7 +131,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V1.3</div>
+<div class="version">ZK SERIES · GEN 01 · V1.5</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -159,17 +164,81 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <!-- SYSTEM -->
 <section class="page" id="system">
 <h1 data-i18n="systemtitle">System Information</h1>
-<p class="desc" data-i18n="systemdesc">General device information.</p>
-<div class="section">
-<h2 data-i18n="devicedetails">Device Details</h2>
-<div class="info"><span data-i18n="devicename">Device Name</span><span data-i18n="unknown">Unknown</span></div>
-<div class="info"><span data-i18n="manufacturer">Manufacturer</span><span data-i18n="unknown">Unknown</span></div>
-<div class="info"><span data-i18n="os">Operating System</span><span data-i18n="unknown">Unknown</span></div>
-<div class="info"><span data-i18n="osversion">OS Version</span><span data-i18n="unknown">Unknown</span></div>
-<div class="info"><span data-i18n="devicemodel">Device Model</span><span data-i18n="unknown">Unknown</span></div>
-<div class="info"><span data-i18n="charging">Charging Port</span><span data-i18n="unknown">Unknown</span></div>
-<div class="info"><span data-i18n="mobilechip">Mobile Chipset</span><span data-i18n="unknown">Unknown</span></div>
+<p class="desc" data-i18n="systemdesc">Live information reported by this browser and device.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3 data-i18n="devicecategory">DEVICE TYPE</h3>
+    <div class="value" id="sysDeviceType">--</div>
+    <p class="small" data-i18n="devicecategoryhint">Estimated from browser information</p>
+  </div>
+  <div class="card">
+    <h3 data-i18n="browsername">BROWSER</h3>
+    <div class="value" id="sysBrowser">--</div>
+    <p class="small" id="sysBrowserVersion">--</p>
+  </div>
+  <div class="card">
+    <h3 data-i18n="screenresolution">SCREEN RESOLUTION</h3>
+    <div class="value" id="sysResolution">--</div>
+    <p class="small" id="sysViewport">--</p>
+  </div>
+  <div class="card">
+    <h3 data-i18n="networkstatus">NETWORK</h3>
+    <div class="value" id="sysOnline">--</div>
+    <p class="small" id="sysNetworkType">--</p>
+  </div>
 </div>
+
+<div class="section">
+  <h2 data-i18n="devicedetails">Device & Operating System</h2>
+  <div class="info"><span data-i18n="devicetype">Device Type</span><span id="sysDeviceTypeDetail">--</span></div>
+  <div class="info"><span data-i18n="manufacturer">Manufacturer</span><span id="sysManufacturer">--</span></div>
+  <div class="info"><span data-i18n="devicemodel">Device Model</span><span id="sysModel">--</span></div>
+  <div class="info"><span data-i18n="os">Operating System</span><span id="sysOS">--</span></div>
+  <div class="info"><span data-i18n="osversion">OS Version</span><span id="sysOSVersion">--</span></div>
+  <div class="info"><span data-i18n="platform">Platform</span><span id="sysPlatform">--</span></div>
+  <div class="info"><span data-i18n="architecture">Architecture</span><span id="sysArchitecture">--</span></div>
+  <div class="info"><span data-i18n="language">Browser Language</span><span id="sysLanguage">--</span></div>
+  <div class="info"><span data-i18n="timezone">Time Zone</span><span id="sysTimezone">--</span></div>
+</div>
+
+<div class="section">
+  <h2 data-i18n="displaydetails">Display & Input</h2>
+  <div class="info"><span data-i18n="screenresolution">Screen Resolution</span><span id="sysScreenSize">--</span></div>
+  <div class="info"><span data-i18n="viewport">Browser Viewport</span><span id="sysViewportDetail">--</span></div>
+  <div class="info"><span data-i18n="pixelratio">Pixel Ratio</span><span id="sysPixelRatio">--</span></div>
+  <div class="info"><span data-i18n="colordepth">Color Depth</span><span id="sysColorDepth">--</span></div>
+  <div class="info"><span data-i18n="orientation">Screen Orientation</span><span id="sysOrientation">--</span></div>
+  <div class="info"><span data-i18n="touchsupport">Touch Support</span><span id="sysTouch">--</span></div>
+</div>
+
+<div class="section">
+  <h2 data-i18n="hardwaredetails">Browser-Reported Hardware</h2>
+  <div class="info"><span data-i18n="logicalcores">Logical CPU Cores</span><span id="sysCores">--</span></div>
+  <div class="info"><span data-i18n="devicememory">Approx. Device Memory</span><span id="sysMemory">--</span></div>
+  <div class="info"><span data-i18n="max touch points">Max Touch Points</span><span id="sysTouchPoints">--</span></div>
+  <p class="small" data-i18n="hardwarehint">These values are estimates or browser-exposed capabilities, not a full hardware diagnostic.</p>
+</div>
+
+<div class="section">
+  <h2 data-i18n="connectiondetails">Connection Details</h2>
+  <div class="info"><span data-i18n="connectionstatus">Connection Status</span><span id="sysConnectionStatus">--</span></div>
+  <div class="info"><span data-i18n="connectiontype">Connection Type</span><span id="sysConnectionType">--</span></div>
+  <div class="info"><span data-i18n="downlink">Estimated Downlink</span><span id="sysDownlink">--</span></div>
+  <div class="info"><span data-i18n="latency">Estimated Latency</span><span id="sysLatency">--</span></div>
+</div>
+
+<div class="section">
+  <h2 data-i18n="batteryandstorage">Battery & Browser Storage</h2>
+  <div class="info"><span data-i18n="batterylevel">Battery Level</span><span id="sysBatteryLevel">--</span></div>
+  <div class="info"><span data-i18n="chargingstatus">Charging Status</span><span id="sysCharging">--</span></div>
+  <div class="info"><span data-i18n="storageused">Storage Used</span><span id="sysStorageUsed">--</span></div>
+  <div class="info"><span data-i18n="storagequota">Storage Quota</span><span id="sysStorageQuota">--</span></div>
+  <p class="small" data-i18n="storagehint">Storage values refer to this website's browser storage, not the device's full disk.</p>
+</div>
+
+<button class="action" id="refreshSystemInfo" type="button" data-i18n="refreshinfo">Refresh System Information</button>
+<p class="small" id="systemInfoStatus" role="status" aria-live="polite"></p>
 </section>
 
 <!-- PROCESSOR -->
@@ -234,7 +303,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <div class="info"><span data-i18n="series">Series</span><span>ZK</span></div>
 <div class="info"><span data-i18n="model">Model</span><span>ZK1100</span></div>
 <div class="info"><span data-i18n="generation">Generation</span><span>GEN 01</span></div>
-<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V1.3</span></div>
+<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V1.5</span></div>
 <div class="info"><span data-i18n="category">Category</span><span data-i18n="systemintelligence">System Intelligence</span></div>
 <div class="info"><span data-i18n="connectiontype">Connection</span><span>USB-C</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -250,7 +319,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <h2 data-i18n="application">Application</h2>
 <div class="info"><span data-i18n="applicationname">Application Name</span><span>ECSATERS Control</span></div>
 <div class="info"><span data-i18n="chipname">Chipset</span><span>ZK1100</span></div>
-<div class="info"><span data-i18n="version">Version</span><span>1.3</span></div>
+<div class="info"><span data-i18n="version">Version</span><span>1.5</span></div>
 <div class="info"><span data-i18n="theme">Theme</span><span data-i18n="darkgold">Dark / Gold</span></div>
 <div class="info"><span data-i18n="language">Language</span><span id="languageName">English</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -279,7 +348,12 @@ connection:"CHIPSET CONNECTION",notconnected:"Not Connected",waiting:"Waiting fo
 cpu:"CPU",ram:"RAM",storage:"STORAGE",systemhealth:"SYSTEM HEALTH",
 unknown:"Unknown",processorinfo:"Processor information",memoryinfo:"Memory information",storageinfo:"Storage information",healthinfo:"Health information unavailable",
 summary:"Chipset Summary",chipname:"Chipset Name",series:"Series",generation:"Generation",connectiontype:"Connection",
-systemtitle:"System Information",systemdesc:"General device information.",devicedetails:"Device Details",
+systemtitle:"System Information",systemdesc:"Live information reported by this browser and device.",devicedetails:"Device & Operating System",
+devicecategory:"DEVICE TYPE",devicecategoryhint:"Estimated from browser information",browsername:"BROWSER",screenresolution:"SCREEN RESOLUTION",networkstatus:"NETWORK",
+devicetype:"Device Type",platform:"Platform",timezone:"Time Zone",displaydetails:"Display & Input",viewport:"Browser Viewport",pixelratio:"Pixel Ratio",colordepth:"Color Depth",orientation:"Screen Orientation",touchsupport:"Touch Support",
+hardwaredetails:"Browser-Reported Hardware",logicalcores:"Logical CPU Cores",devicememory:"Approx. Device Memory", "max touch points":"Max Touch Points",hardwarehint:"These values are estimates or browser-exposed capabilities, not a full hardware diagnostic.",
+connectiondetails:"Connection Details",connectionstatus:"Connection Status",downlink:"Estimated Downlink",latency:"Estimated Latency",batteryandstorage:"Battery & Browser Storage",batterylevel:"Battery Level",chargingstatus:"Charging Status",storageused:"Storage Used",storagequota:"Storage Quota",storagehint:"Storage values refer to this website's browser storage, not the device's full disk.",refreshinfo:"Refresh System Information",
+devicename:"Device Name",manufacturer:"Manufacturer",os:"Operating System",osversion:"OS Version",devicemodel:"Device Model",charging:"Charging Port",mobilechip:"Mobile Chipset",
 devicename:"Device Name",manufacturer:"Manufacturer",os:"Operating System",osversion:"OS Version",devicemodel:"Device Model",charging:"Charging Port",mobilechip:"Mobile Chipset",
 processor:"Processor",processordesc:"CPU information and specifications.",cpumodel:"CPU MODEL",cores:"CORES",threads:"THREADS",frequency:"FREQUENCY",
 processorstatus:"Processor Status",temperature:"Temperature",usage:"Usage",architecture:"Architecture",unavailable:"Unavailable",
@@ -298,7 +372,12 @@ connection:"وضعیت اتصال چیپست",notconnected:"متصل نیست",w
 cpu:"پردازنده",ram:"حافظه RAM",storage:"فضای ذخیره‌سازی",systemhealth:"سلامت سیستم",
 unknown:"نامشخص",processorinfo:"اطلاعات پردازنده",memoryinfo:"اطلاعات حافظه",storageinfo:"اطلاعات فضای ذخیره‌سازی",healthinfo:"اطلاعات سلامت در دسترس نیست",
 summary:"خلاصه مشخصات چیپست",chipname:"نام چیپست",series:"خانواده",generation:"نسل",connectiontype:"نوع اتصال",
-systemtitle:"اطلاعات سیستم",systemdesc:"اطلاعات عمومی دستگاه",devicedetails:"مشخصات دستگاه",
+systemtitle:"اطلاعات سیستم",systemdesc:"اطلاعات زنده‌ای که مرورگر و دستگاه در اختیار برنامه می‌گذارند.",devicedetails:"دستگاه و سیستم‌عامل",
+devicecategory:"نوع دستگاه",devicecategoryhint:"تخمین بر اساس اطلاعات مرورگر",browsername:"مرورگر",screenresolution:"وضوح نمایشگر",networkstatus:"شبکه",
+devicetype:"نوع دستگاه",platform:"پلتفرم",timezone:"منطقه زمانی",displaydetails:"نمایشگر و ورودی",viewport:"ابعاد پنجره مرورگر",pixelratio:"نسبت پیکسل",colordepth:"عمق رنگ",orientation:"جهت نمایشگر",touchsupport:"پشتیبانی از لمس",
+hardwaredetails:"اطلاعات سخت‌افزاری قابل‌گزارش توسط مرورگر",logicalcores:"هسته‌های منطقی پردازنده",devicememory:"حافظه تقریبی دستگاه", "max touch points":"حداکثر نقاط لمس",hardwarehint:"این مقادیر تخمینی یا قابلیت‌های اعلام‌شده توسط مرورگر هستند و گزارش کامل سخت‌افزار نیستند.",
+connectiondetails:"جزئیات اتصال",connectionstatus:"وضعیت اتصال",downlink:"سرعت تقریبی دریافت",latency:"تأخیر تقریبی شبکه",batteryandstorage:"باتری و فضای ذخیره‌سازی مرورگر",batterylevel:"میزان باتری",chargingstatus:"وضعیت شارژ",storageused:"فضای استفاده‌شده",storagequota:"سقف فضای ذخیره‌سازی",storagehint:"این مقادیر مربوط به فضای ذخیره‌سازی سایت در مرورگر هستند، نه کل حافظه دستگاه.",refreshinfo:"به‌روزرسانی اطلاعات سیستم",
+devicename:"نام دستگاه",manufacturer:"سازنده",os:"سیستم‌عامل",osversion:"نسخه سیستم‌عامل",devicemodel:"مدل دستگاه",charging:"درگاه شارژ",mobilechip:"چیپست موبایل",
 devicename:"نام دستگاه",manufacturer:"سازنده",os:"سیستم‌عامل",osversion:"نسخه سیستم‌عامل",devicemodel:"مدل دستگاه",charging:"درگاه شارژ",mobilechip:"چیپست موبایل",
 processor:"پردازنده",processordesc:"اطلاعات و مشخصات پردازنده",cpumodel:"مدل پردازنده",cores:"تعداد هسته‌ها",threads:"تعداد رشته‌ها",frequency:"فرکانس",
 processorstatus:"وضعیت پردازنده",temperature:"دما",usage:"میزان استفاده",architecture:"معماری",unavailable:"در دسترس نیست",
@@ -385,7 +464,159 @@ function setLanguage(lang) {
   setStatus(
     lang === "fa" ? "ترجمه فارسی آماده است." : "English interface is ready."
   );
+  if (typeof updateSystemInfo === "function") updateSystemInfo();
 }
+
+// Collect only information that the browser explicitly exposes.
+const systemValue = (id, value) => {
+  const node = document.getElementById(id);
+  if (node) node.textContent = value === undefined || value === null || value === "" ? getUnavailableText() : String(value);
+};
+
+function getUnavailableText() {
+  return currentLanguage === "fa" ? "در دسترس نیست" : "Unavailable";
+}
+
+function detectBrowser(ua) {
+  const tests = [
+    ["Edge", /Edg\\//], ["Opera", /OPR\\//], ["Samsung Internet", /SamsungBrowser\\//],
+    ["Firefox", /Firefox\\//], ["Chrome", /Chrome\\//], ["Safari", /Version\\/.+Safari/]
+  ];
+  for (const [name, pattern] of tests) {
+    const match = ua.match(pattern);
+    if (match) {
+      const version = match[0].replace(/[^0-9.]/g, "");
+      return {name, version};
+    }
+  }
+  return {name: "Unknown", version: ""};
+}
+
+function detectOS(ua, platform) {
+  const source = `${platform || ""} ${ua}`;
+  let name = "Unknown", version = "";
+  let match;
+  if (/Android/i.test(source)) {
+    name = "Android"; match = ua.match(/Android[\\s-]([0-9.]+)/i); version = match?.[1] || "";
+  } else if (/iPhone|iPad|iPod/i.test(source)) {
+    name = "iOS/iPadOS"; match = ua.match(/OS ([0-9_]+)/i); version = match?.[1]?.replace(/_/g, ".") || "";
+  } else if (/Windows/i.test(source)) {
+    name = "Windows"; match = ua.match(/Windows NT ([0-9.]+)/i); version = match?.[1] || "";
+  } else if (/Mac OS X|Macintosh/i.test(source)) {
+    name = "macOS"; match = ua.match(/Mac OS X ([0-9_]+)/i); version = match?.[1]?.replace(/_/g, ".") || "";
+  } else if (/CrOS/i.test(source)) {
+    name = "ChromeOS"; match = ua.match(/CrOS [^ ]+ ([0-9.]+)/i); version = match?.[1] || "";
+  } else if (/Linux/i.test(source)) {
+    name = "Linux";
+  }
+  return {name, version};
+}
+
+function detectDeviceType(ua) {
+  if (/iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return currentLanguage === "fa" ? "تبلت" : "Tablet";
+  if (/Mobile|iPhone|iPod|Android/i.test(ua)) return currentLanguage === "fa" ? "موبایل" : "Phone";
+  return currentLanguage === "fa" ? "کامپیوتر" : "Desktop / Laptop";
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes)) return getUnavailableText();
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let value = bytes, index = 0;
+  while (value >= 1024 && index < units.length - 1) { value /= 1024; index++; }
+  return `${value.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
+}
+
+async function updateSystemInfo() {
+  const nav = navigator;
+  const ua = nav.userAgent || "";
+  const uaData = nav.userAgentData;
+  const platform = uaData?.platform || nav.platform || "";
+  const browser = detectBrowser(ua);
+  const osInfo = detectOS(ua, platform);
+  const deviceType = detectDeviceType(ua);
+  const unavailable = getUnavailableText();
+  const notExposed = currentLanguage === "fa" ? "توسط مرورگر اعلام نمی‌شود" : "Not exposed by browser";
+
+  systemValue("sysDeviceType", deviceType);
+  systemValue("sysDeviceTypeDetail", deviceType);
+  systemValue("sysBrowser", browser.name);
+  systemValue("sysBrowserVersion", browser.version ? `Version ${browser.version}` : unavailable);
+  systemValue("sysManufacturer", notExposed);
+  systemValue("sysModel", uaData?.model || notExposed);
+  systemValue("sysOS", osInfo.name);
+  systemValue("sysOSVersion", osInfo.version || unavailable);
+  systemValue("sysPlatform", platform || unavailable);
+  systemValue("sysArchitecture", uaData?.architecture || unavailable);
+  systemValue("sysLanguage", nav.language || unavailable);
+  try { systemValue("sysTimezone", Intl.DateTimeFormat().resolvedOptions().timeZone); }
+  catch { systemValue("sysTimezone", unavailable); }
+
+  const screenWidth = window.screen?.width;
+  const screenHeight = window.screen?.height;
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  systemValue("sysResolution", screenWidth && screenHeight ? `${screenWidth} × ${screenHeight}` : unavailable);
+  systemValue("sysViewport", viewportWidth && viewportHeight ? `${viewportWidth} × ${viewportHeight}` : unavailable);
+  systemValue("sysScreenSize", screenWidth && screenHeight ? `${screenWidth} × ${screenHeight} px` : unavailable);
+  systemValue("sysViewportDetail", viewportWidth && viewportHeight ? `${viewportWidth} × ${viewportHeight} px` : unavailable);
+  systemValue("sysPixelRatio", window.devicePixelRatio ? `${window.devicePixelRatio}x` : unavailable);
+  systemValue("sysColorDepth", window.screen?.colorDepth ? `${window.screen.colorDepth}-bit` : unavailable);
+  systemValue("sysOrientation", window.screen?.orientation?.type || (screenWidth >= screenHeight ? (currentLanguage === "fa" ? "افقی" : "Landscape") : (currentLanguage === "fa" ? "عمودی" : "Portrait")));
+  systemValue("sysTouch", ("ontouchstart" in window || (nav.maxTouchPoints || 0) > 0) ? (currentLanguage === "fa" ? "پشتیبانی می‌شود" : "Supported") : (currentLanguage === "fa" ? "شناسایی نشد" : "Not detected"));
+  systemValue("sysTouchPoints", nav.maxTouchPoints ?? unavailable);
+  systemValue("sysCores", nav.hardwareConcurrency ?? unavailable);
+  systemValue("sysMemory", nav.deviceMemory ? `Approx. ${nav.deviceMemory} GB` : unavailable);
+
+  const online = nav.onLine;
+  const onlineText = online ? (currentLanguage === "fa" ? "متصل" : "Online") : (currentLanguage === "fa" ? "آفلاین" : "Offline");
+  systemValue("sysOnline", onlineText);
+  systemValue("sysConnectionStatus", onlineText);
+  const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
+  systemValue("sysNetworkType", connection?.effectiveType || unavailable);
+  systemValue("sysConnectionType", connection?.type || connection?.effectiveType || unavailable);
+  systemValue("sysDownlink", Number.isFinite(connection?.downlink) ? `${connection.downlink} Mbps` : unavailable);
+  systemValue("sysLatency", Number.isFinite(connection?.rtt) ? `${connection.rtt} ms` : unavailable);
+
+  // Battery API is optional and intentionally does not block the rest of the report.
+  systemValue("sysBatteryLevel", unavailable);
+  systemValue("sysCharging", unavailable);
+  if (typeof nav.getBattery === "function") {
+    try {
+      const battery = await nav.getBattery();
+      const updateBattery = () => {
+        systemValue("sysBatteryLevel", `${Math.round(battery.level * 100)}%`);
+        systemValue("sysCharging", battery.charging
+          ? (currentLanguage === "fa" ? "در حال شارژ" : "Charging")
+          : (currentLanguage === "fa" ? "بدون شارژ" : "Not charging"));
+      };
+      updateBattery();
+    } catch { /* Battery details remain unavailable. */ }
+  }
+
+  systemValue("sysStorageUsed", unavailable);
+  systemValue("sysStorageQuota", unavailable);
+  if (nav.storage?.estimate) {
+    try {
+      const estimate = await nav.storage.estimate();
+      systemValue("sysStorageUsed", formatBytes(estimate.usage));
+      systemValue("sysStorageQuota", formatBytes(estimate.quota));
+    } catch { /* Storage estimate is optional. */ }
+  }
+
+  const status = document.getElementById("systemInfoStatus");
+  if (status) status.textContent = currentLanguage === "fa"
+    ? "اطلاعات بر اساس دسترسی‌های مرورگر به‌روزرسانی شد."
+    : "Information refreshed using browser-accessible device data.";
+}
+
+const refreshSystemInfoButton = document.getElementById("refreshSystemInfo");
+if (refreshSystemInfoButton) refreshSystemInfoButton.addEventListener("click", updateSystemInfo);
+window.addEventListener("online", updateSystemInfo);
+window.addEventListener("offline", updateSystemInfo);
+window.addEventListener("resize", () => {
+  systemValue("sysViewport", `${window.innerWidth} × ${window.innerHeight}`);
+  systemValue("sysViewportDetail", `${window.innerWidth} × ${window.innerHeight} px`);
+});
 
 navButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -420,6 +651,7 @@ applyTranslations(savedLanguage);
 setStatus(
   savedLanguage === "fa" ? "ترجمه فارسی آماده است." : "English interface is ready."
 );
+updateSystemInfo();
 </script>
 
 </body>
