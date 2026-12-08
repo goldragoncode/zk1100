@@ -212,19 +212,8 @@ html[dir="rtl"] .sidebar{border-left:0}
 <select id="languageSelect" class="language-select" aria-label="Select interface language">
 <option value="en">English</option>
 <option value="fa">فارسی</option>
-<option value="ko">한국어</option>
-<option value="zh-CN">中文（简体）</option>
-<option value="ja">日本語</option>
-<option value="ar">العربية</option>
-<option value="fr">Français</option>
-<option value="de">Deutsch</option>
-<option value="es">Español</option>
-<option value="ru">Русский</option>
-<option value="hi">हिन्दी</option>
-<option value="tr">Türkçe</option>
-<option value="pt">Português</option>
 </select>
-<p id="translationStatus" class="small" role="status" aria-live="polite">Choose an available interface language.</p>
+<p id="translationStatus" class="small" role="status" aria-live="polite">Choose English or Persian.</p>
 </div>
 </section>
 
@@ -276,23 +265,13 @@ button:"تغییر به انگلیسی",languageName:"فارسی",selectlanguage
 }
 };
 
+// Only Persian and English are supported in this version.
 const languageNames = {
   en: "English",
-  fa: "فارسی",
-  ko: "한국어",
-  "zh-CN": "中文（简体）",
-  ja: "日本語",
-  ar: "العربية",
-  fr: "Français",
-  de: "Deutsch",
-  es: "Español",
-  ru: "Русский",
-  hi: "हिन्दी",
-  tr: "Türkçe",
-  pt: "Português"
+  fa: "فارسی"
 };
 
-const rtlLanguages = new Set(["fa", "ar"]);
+const rtlLanguages = new Set(["fa"]);
 const languageSelect = document.getElementById("languageSelect");
 const translationStatus = document.getElementById("translationStatus");
 const languageName = document.getElementById("languageName");
@@ -341,13 +320,12 @@ function applyTranslations(lang) {
 
 function setLanguage(lang) {
   if (!languageNames[lang]) {
-    setStatus("This language is not supported.", true);
+    setStatus("Only English and Persian are supported.", true);
     if (languageSelect) languageSelect.value = currentLanguage;
     return;
   }
 
-  // No online translation service is used. Only languages with a
-  // complete local dictionary can currently be activated.
+  // Translation is fully local. No Google Translate, API key, or server is used.
   if (!translations[lang]) {
     setStatus(
       `${languageNames[lang]} is on the approved language list, but its local translation dictionary has not been added yet.`,
