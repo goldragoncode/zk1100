@@ -224,7 +224,7 @@ html[dir="rtl"] .sidebar{border-left:0}
 <option value="tr">Türkçe</option>
 <option value="pt">Português</option>
 </select>
-<p id="translationStatus" class="small" role="status" aria-live="polite">Choose a language.</p>
+<p id="translationStatus" class="small" role="status" aria-live="polite">Choose an available interface language.</p>
 </div>
 </section>
 
@@ -276,176 +276,126 @@ button:"تغییر به انگلیسی",languageName:"فارسی",selectlanguage
 }
 };
 
-let currentLanguage = "en";
-
-/*
-  SECURITY:
-  Keep the Google Cloud Translation API key on your server.
-  Set proxyUrl to YOUR secure backend endpoint, never to a URL containing an API key.
-  Expected backend request:
-  POST { "texts": ["text 1", "text 2"], "target": "ko", "source": "en" }
-  Expected backend response:
-  { "translations": ["translation 1", "translation 2"] }
-*/
-const TRANSLATION_CONFIG = {
-  proxyUrl: "", // Add your secure backend URL here after deploying it.
-  cachePrefix: "ecsat_zk1100_translation_v1_"
-};
-
 const languageNames = {
-  en:"English", fa:"فارسی", ko:"한국어", "zh-CN":"中文（简体）",
-  ja:"日本語", ar:"العربية", fr:"Français", de:"Deutsch",
-  es:"Español", ru:"Русский", hi:"हिन्दी", tr:"Türkçe", pt:"Português"
+  en: "English",
+  fa: "فارسی",
+  ko: "한국어",
+  "zh-CN": "中文（简体）",
+  ja: "日本語",
+  ar: "العربية",
+  fr: "Français",
+  de: "Deutsch",
+  es: "Español",
+  ru: "Русский",
+  hi: "हिन्दी",
+  tr: "Türkçe",
+  pt: "Português"
 };
 
-const rtlLanguages = new Set(["fa","ar"]);
+const rtlLanguages = new Set(["fa", "ar"]);
 const languageSelect = document.getElementById("languageSelect");
 const translationStatus = document.getElementById("translationStatus");
 const languageName = document.getElementById("languageName");
 
-function setStatus(message, isError=false){
-  if(!translationStatus) return;
+let currentLanguage = "en";
+
+function setStatus(message, isError = false) {
+  if (!translationStatus) return;
   translationStatus.textContent = message;
   translationStatus.style.color = isError ? "#e6a35c" : "#888";
 }
 
-function getCache(lang){
-  try {
-    return JSON.parse(localStorage.getItem(TRANSLATION_CONFIG.cachePrefix + lang) || "null");
-  } catch {
-    return null;
-  }
-}
-
-function saveCache(lang, dictionary){
-  try {
-    localStorage.setItem(TRANSLATION_CONFIG.cachePrefix + lang, JSON.stringify(dictionary));
-  } catch(error) {
-    console.warn("Translation cache could not be saved:", error);
-  }
-}
-
-function getEnglishEntries(){
-  const entries = Object.entries(translations.en).filter(([key]) => key !== "nav");
-  const navEntries = translations.en.nav.map((value,index) => [`__nav_${index}`, value]);
-  return [...entries, ...navEntries];
-}
-
-async function requestGoogleTranslations(lang){
-  if(!TRANSLATION_CONFIG.proxyUrl){
-    throw new Error("Translation server is not configured yet.");
-  }
-
-  const entries = getEnglishEntries();
-  const texts = entries.map(([,value]) => value);
-
-  const response = await fetch(TRANSLATION_CONFIG.proxyUrl, {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({texts, target:lang, source:"en"})
-  });
-
-  if(!response.ok){
-    throw new Error("Translation server returned HTTP " + response.status);
-  }
-
-  const result = await response.json();
-  if(!Array.isArray(result.translations) || result.translations.length !== entries.length){
-    throw new Error("Unexpected translation server response.");
-  }
-
-  const dictionary = {};
-  entries.forEach(([key],index) => dictionary[key] = result.translations[index]);
-  dictionary.nav = translations.en.nav.map((_,index) => dictionary["__nav_" + index]);
-  saveCache(lang,dictionary);
-  return dictionary;
-}
-
-function applyTranslations(lang, dictionary){
-  const t = dictionary || translations.en;
+function applyTranslations(lang) {
+  const dictionary = translations[lang];
+  if (!dictionary) return false;
 
   document.documentElement.lang = lang;
   document.documentElement.dir = rtlLanguages.has(lang) ? "rtl" : "ltr";
 
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.dataset.i18n;
-    if(t[key] !== undefined) el.textContent = t[key];
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (dictionary[key] !== undefined) {
+      element.textContent = dictionary[key];
+    }
   });
 
-  navButtons.forEach((button,index) => {
-    const icon = ["▣","◈","▤","▥","♡","⬡","⚙"][index];
-    const label = t.nav?.[index] || translations.en.nav[index];
-    button.textContent = icon + " " + label;
+  navButtons.forEach((button, index) => {
+    const icon = ["▣", "◈", "▤", "▥", "♡", "⬡", "⚙"][index];
+    const label = dictionary.nav?.[index] ?? translations.en.nav[index];
+    button.textContent = `${icon} ${label}`;
   });
 
-  if(languageName) languageName.textContent = languageNames[lang] || lang;
-  if(languageSelect) languageSelect.value = lang;
+  if (languageName) languageName.textContent = languageNames[lang] || lang;
+  if (languageSelect) languageSelect.value = lang;
+
   currentLanguage = lang;
-  try { localStorage.setItem("ecsat_zk1100_language",lang); } catch {}
-}
-
-async function setLanguage(lang){
-  if(lang === "en"){
-    applyTranslations("en", translations.en);
-    setStatus("English interface is ready.");
-    return;
-  }
-
-  if(lang === "fa"){
-    applyTranslations("fa", translations.fa);
-    setStatus("ترجمه فارسی آماده است.");
-    return;
-  }
-
-  const cached = getCache(lang);
-  if(cached){
-    applyTranslations(lang,cached);
-    setStatus("Saved translation loaded. ترجمه ذخیره‌شده بارگذاری شد.");
-    return;
-  }
-
-  if(!TRANSLATION_CONFIG.proxyUrl){
-    languageSelect.value = currentLanguage;
-    setStatus("Google Translation is not connected yet. A secure translation server must be configured first.",true);
-    return;
-  }
-
-  const previousLanguage = currentLanguage;
-  languageSelect.disabled = true;
-  setStatus("Translating interface with Google Cloud Translation…");
 
   try {
-    const dictionary = await requestGoogleTranslations(lang);
-    applyTranslations(lang,dictionary);
-    setStatus("Translation completed and saved for future use.");
-  } catch(error) {
-    console.error(error);
-    languageSelect.value = previousLanguage;
-    setStatus("Translation failed: " + error.message,true);
-  } finally {
-    languageSelect.disabled = false;
+    localStorage.setItem("ecsat_zk1100_language", lang);
+  } catch (error) {
+    console.warn("Language preference could not be saved:", error);
   }
+
+  return true;
 }
 
-navButtons.forEach(button => {
-  button.addEventListener("click",() => {
+function setLanguage(lang) {
+  if (!languageNames[lang]) {
+    setStatus("This language is not supported.", true);
+    if (languageSelect) languageSelect.value = currentLanguage;
+    return;
+  }
+
+  // No online translation service is used. Only languages with a
+  // complete local dictionary can currently be activated.
+  if (!translations[lang]) {
+    setStatus(
+      `${languageNames[lang]} is on the approved language list, but its local translation dictionary has not been added yet.`,
+      true
+    );
+    if (languageSelect) languageSelect.value = currentLanguage;
+    return;
+  }
+
+  applyTranslations(lang);
+  setStatus(
+    lang === "fa" ? "ترجمه فارسی آماده است." : "English interface is ready."
+  );
+}
+
+navButtons.forEach((button) => {
+  button.addEventListener("click", () => {
     const target = button.dataset.page;
-    navButtons.forEach(item => item.classList.remove("active"));
-    pages.forEach(page => page.classList.remove("active"));
+    const targetPage = document.getElementById(target);
+    if (!targetPage) return;
+
+    navButtons.forEach((item) => item.classList.remove("active"));
+    pages.forEach((page) => page.classList.remove("active"));
+
     button.classList.add("active");
-    document.getElementById(target).classList.add("active");
-    window.scrollTo({top:0,behavior:"smooth"});
+    targetPage.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
-languageSelect.addEventListener("change",event => setLanguage(event.target.value));
+if (languageSelect) {
+  languageSelect.addEventListener("change", (event) => {
+    setLanguage(event.target.value);
+  });
+}
 
-const savedLanguage = (() => {
-  try { return localStorage.getItem("ecsat_zk1100_language") || "en"; }
-  catch { return "en"; }
-})();
+let savedLanguage = "en";
+try {
+  savedLanguage = localStorage.getItem("ecsat_zk1100_language") || "en";
+} catch (error) {
+  console.warn("Saved language could not be read:", error);
+}
 
-setLanguage(languageNames[savedLanguage] ? savedLanguage : "en");
+if (!translations[savedLanguage]) savedLanguage = "en";
+applyTranslations(savedLanguage);
+setStatus(
+  savedLanguage === "fa" ? "ترجمه فارسی آماده است." : "English interface is ready."
+);
 </script>
 
 </body>
