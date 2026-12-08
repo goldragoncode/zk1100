@@ -46,6 +46,13 @@ html[dir="rtl"] .main{text-align:right}
 html[dir="rtl"] .info{flex-direction:row}
 html[dir="rtl"] .nav{text-align:right}
 html[dir="rtl"] .topbar{direction:rtl}
+/* Component diagnostic pages */
+.component-note{color:#8c8c8c;font-size:12px;line-height:1.8;margin-top:14px}
+.data-good{color:#9bcf8b!important}.data-warn{color:#e6b948!important}
+.component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.component-card{background:#121212;border:1px solid #292929;border-radius:12px;padding:18px;min-width:0}
+.component-card h3{font-size:12px;color:#aaa;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
+.component-card .value{font-size:20px;overflow-wrap:anywhere}
 /* System information layout */
 #system .section{overflow:hidden}
 #system .info span:last-child{overflow-wrap:anywhere}
@@ -118,7 +125,14 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <button class="nav active" data-page="dashboard">▣ Dashboard</button>
 <button class="nav" data-page="system">◈ System Info</button>
 <button class="nav" data-page="processor">▤ Processor</button>
-<button class="nav" data-page="memory">▥ Memory</button>
+<button class="nav" data-page="memory">▥ RAM</button>
+<button class="nav" data-page="storage">▰ Storage</button>
+<button class="nav" data-page="graphics">▧ Graphics</button>
+<button class="nav" data-page="motherboard">▦ Motherboard</button>
+<button class="nav" data-page="network">⌁ Network</button>
+<button class="nav" data-page="display">▣ Display</button>
+<button class="nav" data-page="audio">♫ Audio</button>
+<button class="nav" data-page="battery">▰ Battery</button>
 <button class="nav" data-page="health">♡ System Health</button>
 <button class="nav" data-page="chipset">⬡ Chipset Info</button>
 <button class="nav" data-page="settings">⚙ Settings</button>
@@ -131,7 +145,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V1.5</div>
+<div class="version">ZK SERIES · GEN 01 · V1.6</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -245,37 +259,132 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <section class="page" id="processor">
 <h1 data-i18n="processor">Processor</h1>
 <p class="desc" data-i18n="processordesc">CPU information and specifications.</p>
-<div class="grid">
-<div class="card"><h3 data-i18n="cpumodel">CPU MODEL</h3><div class="value" data-i18n="unknown">Unknown</div></div>
-<div class="card"><h3 data-i18n="cores">CORES</h3><div class="value">--</div></div>
-<div class="card"><h3 data-i18n="threads">THREADS</h3><div class="value">--</div></div>
-<div class="card"><h3 data-i18n="frequency">FREQUENCY</h3><div class="value">-- GHz</div></div>
+<div class="component-grid">
+ <div class="component-card"><h3 data-i18n="cpumodel">CPU MODEL</h3><div class="value" id="cpuModel">--</div></div>
+ <div class="component-card"><h3 data-i18n="logicalcores">Logical Cores</h3><div class="value" id="cpuCores">--</div></div>
+ <div class="component-card"><h3 data-i18n="cpuarchitecture">Architecture</h3><div class="value" id="cpuArchitecture">--</div></div>
+ <div class="component-card"><h3 data-i18n="cpubit">Bitness</h3><div class="value" id="cpuBitness">--</div></div>
 </div>
-<div class="section">
-<h2 data-i18n="processorstatus">Processor Status</h2>
-<div class="info"><span data-i18n="temperature">Temperature</span><span data-i18n="unavailable">Unavailable</span></div>
-<div class="info"><span data-i18n="usage">Usage</span><span data-i18n="unavailable">Unavailable</span></div>
-<div class="info"><span data-i18n="architecture">Architecture</span><span data-i18n="unknown">Unknown</span></div>
+<div class="section"><h2 data-i18n="cpuidentity">Processor Identification</h2>
+ <div class="info"><span data-i18n="vendor">Vendor / Brand</span><span id="cpuVendor">--</span></div>
+ <div class="info"><span data-i18n="threads">Logical Processors</span><span id="cpuThreads">--</span></div>
+ <div class="info"><span data-i18n="frequency">Clock Frequency</span><span id="cpuFrequency">--</span></div>
+ <div class="info"><span data-i18n="temperature">Temperature</span><span id="cpuTemperature">--</span></div>
+ <div class="info"><span data-i18n="usage">Current Usage</span><span id="cpuUsage">--</span></div>
 </div>
+<p class="component-note" data-i18n="cpuBrowserLimit">Browsers expose logical core count and limited architecture hints only. Exact CPU model, clock speed, temperature and live utilization require a native system service.</p>
 </section>
 
-<!-- MEMORY -->
+<!-- MEMORY / RAM -->
 <section class="page" id="memory">
-<h1 data-i18n="memorytitle">Memory & Storage</h1>
-<p class="desc" data-i18n="memorydesc">RAM and storage information.</p>
-<div class="grid">
-<div class="card"><h3 data-i18n="totalram">TOTAL RAM</h3><div class="value">-- GB</div></div>
-<div class="card"><h3 data-i18n="usedram">USED RAM</h3><div class="value">-- GB</div></div>
-<div class="card"><h3 data-i18n="freeram">FREE RAM</h3><div class="value">-- GB</div></div>
-<div class="card"><h3 data-i18n="totalstorage">TOTAL STORAGE</h3><div class="value">-- GB</div></div>
+<h1 data-i18n="ramtitle">RAM Memory</h1>
+<p class="desc" data-i18n="ramdesc">Memory capacity and browser-reported information.</p>
+<div class="component-grid">
+ <div class="component-card"><h3 data-i18n="estimatedram">Estimated Device RAM</h3><div class="value" id="ramTotal">--</div></div>
+ <div class="component-card"><h3 data-i18n="logicalcores">Logical CPU Cores</h3><div class="value" id="ramCores">--</div></div>
 </div>
-<div class="section">
-<h2 data-i18n="storagedetails">Storage Details</h2>
-<div class="info"><span data-i18n="photos">Photos</span><span data-i18n="unavailable">Unavailable</span></div>
-<div class="info"><span data-i18n="videos">Videos</span><span data-i18n="unavailable">Unavailable</span></div>
-<div class="info"><span data-i18n="applications">Applications</span><span data-i18n="unavailable">Unavailable</span></div>
-<div class="info"><span data-i18n="otherfiles">Other Files</span><span data-i18n="unavailable">Unavailable</span></div>
+<div class="section"><h2 data-i18n="ramdetails">Memory Details</h2>
+ <div class="info"><span data-i18n="estimatedram">Estimated Device RAM</span><span id="ramEstimate">--</span></div>
+ <div class="info"><span data-i18n="memoryclass">Memory API Exposure</span><span id="ramExposure">--</span></div>
+ <div class="info"><span data-i18n="memoryused">Used RAM</span><span id="ramUsed">--</span></div>
+ <div class="info"><span data-i18n="memoryfree">Free RAM</span><span id="ramFree">--</span></div>
+ <div class="info"><span data-i18n="memorytype">RAM Type (DDR)</span><span id="ramType">--</span></div>
+ <div class="info"><span data-i18n="memorychannels">Memory Channels</span><span id="ramChannels">--</span></div>
 </div>
+<p class="component-note" data-i18n="ramBrowserLimit">The browser may expose only a rounded device-memory estimate. Used/free RAM, DDR generation, frequency and channel count are not available to ordinary web pages.</p>
+</section>
+
+<!-- STORAGE -->
+<section class="page" id="storage">
+<h1 data-i18n="storagetitle">Storage Drives</h1><p class="desc" data-i18n="storagedesc">Disk and browser storage information.</p>
+<div class="component-grid">
+ <div class="component-card"><h3 data-i18n="browserstorageused">Website Storage Used</h3><div class="value" id="driveUsed">--</div></div>
+ <div class="component-card"><h3 data-i18n="browserstoragequota">Website Storage Quota</h3><div class="value" id="driveQuota">--</div></div>
+</div>
+<div class="section"><h2 data-i18n="drivedetails">Drive Details</h2>
+ <div class="info"><span data-i18n="physicaldrive">Physical Drive Model</span><span id="driveModel">--</span></div>
+ <div class="info"><span data-i18n="drivetype">Drive Type (SSD/HDD/NVMe)</span><span id="driveType">--</span></div>
+ <div class="info"><span data-i18n="filesystem">File System</span><span id="driveFilesystem">--</span></div>
+ <div class="info"><span data-i18n="browserstorageused">Website Storage Used</span><span id="driveUsedDetail">--</span></div>
+ <div class="info"><span data-i18n="browserstoragequota">Website Storage Quota</span><span id="driveQuotaDetail">--</span></div>
+</div><p class="component-note" data-i18n="driveBrowserLimit">Web pages cannot identify physical disk models, SSD/HDD type, partitions or the operating-system file system. Storage figures here belong only to this website's browser storage.</p>
+</section>
+
+<!-- GRAPHICS -->
+<section class="page" id="graphics">
+<h1 data-i18n="graphicstitle">Graphics Card</h1><p class="desc" data-i18n="graphicsdesc">Graphics adapter details exposed by the browser.</p>
+<div class="component-grid"><div class="component-card"><h3 data-i18n="gpuvendor">GPU Vendor</h3><div class="value" id="gpuVendor">--</div></div><div class="component-card"><h3 data-i18n="gpurenderer">GPU Renderer</h3><div class="value" id="gpuRenderer">--</div></div></div>
+<div class="section"><h2 data-i18n="gpudetails">Graphics Details</h2>
+ <div class="info"><span data-i18n="gpuvendor">GPU Vendor</span><span id="gpuVendorDetail">--</span></div>
+ <div class="info"><span data-i18n="gpurenderer">GPU Renderer</span><span id="gpuRendererDetail">--</span></div>
+ <div class="info"><span data-i18n="webglversion">WebGL Version</span><span id="gpuWebGL">--</span></div>
+ <div class="info"><span data-i18n="gpuapi">Graphics API</span><span id="gpuAPI">--</span></div>
+ <div class="info"><span data-i18n="dedicatedvram">Dedicated VRAM</span><span id="gpuVRAM">--</span></div>
+</div><p class="component-note" data-i18n="gpuBrowserLimit">Some browsers hide or generalize GPU names for privacy. Dedicated VRAM and exact graphics-card specifications are not provided by standard web APIs.</p>
+</section>
+
+<!-- MOTHERBOARD -->
+<section class="page" id="motherboard">
+<h1 data-i18n="motherboardtitle">Motherboard</h1><p class="desc" data-i18n="motherboarddesc">Mainboard identity and firmware details.</p>
+<div class="section"><h2 data-i18n="boarddetails">Motherboard Details</h2>
+ <div class="info"><span data-i18n="boardmanufacturer">Manufacturer</span><span id="boardManufacturer">--</span></div>
+ <div class="info"><span data-i18n="boardmodel">Board Model</span><span id="boardModel">--</span></div>
+ <div class="info"><span data-i18n="boardchipset">Chipset</span><span id="boardChipset">--</span></div>
+ <div class="info"><span data-i18n="biosversion">BIOS / UEFI Version</span><span id="boardBIOS">--</span></div>
+ <div class="info"><span data-i18n="biosmode">Firmware Mode</span><span id="boardFirmware">--</span></div>
+ <div class="info"><span data-i18n="pcisupport">PCI / Expansion Details</span><span id="boardPCI">--</span></div>
+</div><p class="component-note" data-i18n="boardBrowserLimit">A browser cannot read SMBIOS/DMI, BIOS/UEFI or motherboard model data. These fields need a trusted native diagnostic application.</p>
+</section>
+
+<!-- NETWORK -->
+<section class="page" id="network">
+<h1 data-i18n="networktitle">Network Adapter</h1><p class="desc" data-i18n="networkdesc">Connection status and browser-visible network metrics.</p>
+<div class="component-grid"><div class="component-card"><h3 data-i18n="connectionstatus">Connection Status</h3><div class="value" id="netStatus">--</div></div><div class="component-card"><h3 data-i18n="effectiveconnection">Effective Connection</h3><div class="value" id="netEffective">--</div></div></div>
+<div class="section"><h2 data-i18n="networkdetails">Network Details</h2>
+ <div class="info"><span data-i18n="connectiontype">Connection Type</span><span id="netType">--</span></div>
+ <div class="info"><span data-i18n="downlink">Estimated Download Bandwidth</span><span id="netDownlink">--</span></div>
+ <div class="info"><span data-i18n="latency">Estimated Round-trip Time</span><span id="netLatency">--</span></div>
+ <div class="info"><span data-i18n="ipaddress">Local / Public IP Address</span><span id="netIP">--</span></div>
+ <div class="info"><span data-i18n="macaddress">MAC Address</span><span id="netMAC">--</span></div>
+</div><p class="component-note" data-i18n="networkBrowserLimit">Browsers do not expose IP or MAC addresses to ordinary pages. Network speed and latency are approximate hints and may be hidden.</p>
+</section>
+
+<!-- DISPLAY -->
+<section class="page" id="display">
+<h1 data-i18n="displaytitle">Display / Monitor</h1><p class="desc" data-i18n="displaydesc">Screen dimensions and display capabilities.</p>
+<div class="component-grid"><div class="component-card"><h3 data-i18n="resolution">Resolution</h3><div class="value" id="displayResolution">--</div></div><div class="component-card"><h3 data-i18n="refreshrate">Refresh Rate</h3><div class="value" id="displayRefresh">--</div></div></div>
+<div class="section"><h2 data-i18n="displaydetails">Display Details</h2>
+ <div class="info"><span data-i18n="resolution">Resolution</span><span id="displayResolutionDetail">--</span></div>
+ <div class="info"><span data-i18n="viewport">Browser Viewport</span><span id="displayViewport">--</span></div>
+ <div class="info"><span data-i18n="pixelratio">Pixel Ratio</span><span id="displayPixelRatio">--</span></div>
+ <div class="info"><span data-i18n="colordepth">Color Depth</span><span id="displayColorDepth">--</span></div>
+ <div class="info"><span data-i18n="orientation">Orientation</span><span id="displayOrientation">--</span></div>
+ <div class="info"><span data-i18n="touchsupport">Touch Support</span><span id="displayTouch">--</span></div>
+</div><p class="component-note" data-i18n="displayBrowserLimit">The browser can report resolution and pixel ratio, but does not reliably expose monitor model, physical size, HDR capability or refresh rate.</p>
+</section>
+
+<!-- AUDIO -->
+<section class="page" id="audio">
+<h1 data-i18n="audiotitle">Audio Devices</h1><p class="desc" data-i18n="audiodesc">Audio capability and available device information.</p>
+<div class="section"><h2 data-i18n="audiodetails">Audio Details</h2>
+ <div class="info"><span data-i18n="audiooutput">Audio Output Devices</span><span id="audioOutputs">--</span></div>
+ <div class="info"><span data-i18n="audioinput">Audio Input Devices</span><span id="audioInputs">--</span></div>
+ <div class="info"><span data-i18n="audiocontext">Audio Engine</span><span id="audioEngine">--</span></div>
+ <div class="info"><span data-i18n="sampleRate">Sample Rate</span><span id="audioSampleRate">--</span></div>
+ <div class="info"><span data-i18n="audiochannels">Output Channels</span><span id="audioChannels">--</span></div>
+</div><p class="component-note" data-i18n="audioBrowserLimit">Device labels may be hidden until permission is granted. This page does not request microphone access automatically.</p>
+</section>
+
+<!-- BATTERY -->
+<section class="page" id="battery">
+<h1 data-i18n="batterydetailtitle">Battery</h1><p class="desc" data-i18n="batterydesc">Battery status when supported by the browser.</p>
+<div class="component-grid"><div class="component-card"><h3 data-i18n="batterylevel">Battery Level</h3><div class="value" id="batteryLevelCard">--</div></div><div class="component-card"><h3 data-i18n="chargingstatus">Charging Status</h3><div class="value" id="batteryChargingCard">--</div></div></div>
+<div class="section"><h2 data-i18n="batterydetails">Battery Details</h2>
+ <div class="info"><span data-i18n="batterylevel">Battery Level</span><span id="batteryLevel">--</span></div>
+ <div class="info"><span data-i18n="chargingstatus">Charging Status</span><span id="batteryCharging">--</span></div>
+ <div class="info"><span data-i18n="batterytime">Time Remaining</span><span id="batteryTime">--</span></div>
+ <div class="info"><span data-i18n="batteryhealth">Battery Health / Capacity</span><span id="batteryHealthValue">--</span></div>
+</div><p class="component-note" data-i18n="batteryBrowserLimit">Battery status is available only in some browsers. Battery health, cycle count and design capacity are not exposed by standard browser APIs.</p>
 </section>
 
 <!-- HEALTH -->
@@ -303,7 +412,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <div class="info"><span data-i18n="series">Series</span><span>ZK</span></div>
 <div class="info"><span data-i18n="model">Model</span><span>ZK1100</span></div>
 <div class="info"><span data-i18n="generation">Generation</span><span>GEN 01</span></div>
-<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V1.5</span></div>
+<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V1.6</span></div>
 <div class="info"><span data-i18n="category">Category</span><span data-i18n="systemintelligence">System Intelligence</span></div>
 <div class="info"><span data-i18n="connectiontype">Connection</span><span>USB-C</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -319,7 +428,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <h2 data-i18n="application">Application</h2>
 <div class="info"><span data-i18n="applicationname">Application Name</span><span>ECSATERS Control</span></div>
 <div class="info"><span data-i18n="chipname">Chipset</span><span>ZK1100</span></div>
-<div class="info"><span data-i18n="version">Version</span><span>1.5</span></div>
+<div class="info"><span data-i18n="version">Version</span><span>1.6</span></div>
 <div class="info"><span data-i18n="theme">Theme</span><span data-i18n="darkgold">Dark / Gold</span></div>
 <div class="info"><span data-i18n="language">Language</span><span id="languageName">English</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -390,6 +499,32 @@ button:"تغییر به انگلیسی",languageName:"فارسی",selectlanguage
 }
 };
 
+// Additional component-menu translations (English and Persian only).
+Object.assign(translations.en, {
+ nav:["Dashboard","System Info","Processor","RAM","Storage","Graphics","Motherboard","Network","Display","Audio","Battery","System Health","Chipset Info","Settings"],
+ ramtitle:"RAM Memory",ramdesc:"Memory capacity and browser-reported information.",estimatedram:"Estimated Device RAM",ramdetails:"Memory Details",memoryclass:"Memory API Exposure",memoryused:"Used RAM",memoryfree:"Free RAM",memorytype:"RAM Type (DDR)",memorychannels:"Memory Channels",ramBrowserLimit:"The browser may expose only a rounded device-memory estimate. Used/free RAM, DDR generation, frequency and channel count are not available to ordinary web pages.",
+ cpuidentity:"Processor Identification",cpuarchitecture:"Architecture",cpubit:"Instruction Set Bitness",vendor:"Vendor / Brand",cpuBrowserLimit:"Browsers expose logical core count and limited architecture hints only. Exact CPU model, clock speed, temperature and live utilization require a native system service.",
+ storagetitle:"Storage Drives",storagedesc:"Disk and browser storage information.",browserstorageused:"Website Storage Used",browserstoragequota:"Website Storage Quota",drivedetails:"Drive Details",physicaldrive:"Physical Drive Model",drivetype:"Drive Type (SSD/HDD/NVMe)",filesystem:"File System",driveBrowserLimit:"Web pages cannot identify physical disk models, SSD/HDD type, partitions or the operating-system file system. Storage figures here belong only to this website's browser storage.",
+ graphicstitle:"Graphics Card",graphicsdesc:"Graphics adapter details exposed by the browser.",gpuvendor:"GPU Vendor",gpurenderer:"GPU Renderer",gpudetails:"Graphics Details",webglversion:"WebGL Version",gpuapi:"Graphics API",dedicatedvram:"Dedicated VRAM",gpuBrowserLimit:"Some browsers hide or generalize GPU names for privacy. Dedicated VRAM and exact graphics-card specifications are not provided by standard web APIs.",
+ motherboardtitle:"Motherboard",motherboarddesc:"Mainboard identity and firmware details.",boarddetails:"Motherboard Details",boardmanufacturer:"Manufacturer",boardmodel:"Board Model",boardchipset:"Chipset",biosversion:"BIOS / UEFI Version",biosmode:"Firmware Mode",pcisupport:"PCI / Expansion Details",boardBrowserLimit:"A browser cannot read SMBIOS/DMI, BIOS/UEFI or motherboard model data. These fields need a trusted native diagnostic application.",
+ networktitle:"Network Adapter",networkdesc:"Connection status and browser-visible network metrics.",effectiveconnection:"Effective Connection",networkdetails:"Network Details",ipaddress:"Local / Public IP Address",macaddress:"MAC Address",networkBrowserLimit:"Browsers do not expose IP or MAC addresses to ordinary pages. Network speed and latency are approximate hints and may be hidden.",
+ displaytitle:"Display / Monitor",displaydesc:"Screen dimensions and display capabilities.",resolution:"Resolution",refreshrate:"Refresh Rate",displayBrowserLimit:"The browser can report resolution and pixel ratio, but does not reliably expose monitor model, physical size, HDR capability or refresh rate.",
+ audiotitle:"Audio Devices",audiodesc:"Audio capability and available device information.",audiodetails:"Audio Details",audiooutput:"Audio Output Devices",audioinput:"Audio Input Devices",audiocontext:"Audio Engine",sampleRate:"Sample Rate",audiochannels:"Output Channels",audioBrowserLimit:"Device labels may be hidden until permission is granted. This page does not request microphone access automatically.",
+ batterydetailtitle:"Battery",batterydesc:"Battery status when supported by the browser.",batterydetails:"Battery Details",batterytime:"Time Remaining",batteryBrowserLimit:"Battery status is available only in some browsers. Battery health, cycle count and design capacity are not exposed by standard browser APIs."
+});
+Object.assign(translations.fa, {
+ nav:["داشبورد","اطلاعات سیستم","پردازنده","رم","هارد و SSD","کارت گرافیک","مادربرد","شبکه","نمایشگر","صدا","باتری","سلامت سیستم","اطلاعات چیپست","تنظیمات"],
+ ramtitle:"حافظه RAM",ramdesc:"ظرفیت حافظه و اطلاعاتی که مرورگر گزارش می‌کند.",estimatedram:"حافظه تقریبی دستگاه",ramdetails:"جزئیات حافظه",memoryclass:"دسترسی مرورگر به اطلاعات RAM",memoryused:"RAM مصرف‌شده",memoryfree:"RAM آزاد",memorytype:"نوع RAM (DDR)",memorychannels:"کانال‌های حافظه",ramBrowserLimit:"مرورگر ممکن است فقط تخمینی گرد‌شده از حافظه دستگاه ارائه کند. مقدار RAM مصرف‌شده و آزاد، نسل DDR، فرکانس و تعداد کانال‌ها در صفحات وب معمولی قابل دریافت نیستند.",
+ cpuidentity:"مشخصات شناسایی پردازنده",cpuarchitecture:"معماری",cpubit:"نوع معماری (بیت)",vendor:"سازنده / برند",cpuBrowserLimit:"مرورگر فقط تعداد هسته‌های منطقی و اطلاعات محدودی از معماری را ارائه می‌کند. مدل دقیق CPU، فرکانس، دما و میزان استفاده زنده به برنامه تشخیصی بومی سیستم نیاز دارند.",
+ storagetitle:"درایوهای ذخیره‌سازی",storagedesc:"اطلاعات دیسک و فضای ذخیره‌سازی مرورگر.",browserstorageused:"فضای مصرف‌شده توسط سایت",browserstoragequota:"سقف فضای ذخیره‌سازی سایت",drivedetails:"جزئیات درایو",physicaldrive:"مدل فیزیکی هارد یا SSD",drivetype:"نوع درایو (SSD/HDD/NVMe)",filesystem:"سیستم فایل",driveBrowserLimit:"صفحات وب نمی‌توانند مدل فیزیکی دیسک، نوع SSD یا HDD، پارتیشن‌ها یا سیستم فایل ویندوز را شناسایی کنند. اعداد این بخش فقط مربوط به فضای ذخیره‌سازی همین سایت در مرورگر هستند.",
+ graphicstitle:"کارت گرافیک",graphicsdesc:"اطلاعات آداپتور گرافیکی که مرورگر در اختیار می‌گذارد.",gpuvendor:"سازنده GPU",gpurenderer:"مدل یا رندرکننده GPU",gpudetails:"جزئیات گرافیک",webglversion:"نسخه WebGL",gpuapi:"رابط گرافیکی",dedicatedvram:"حافظه اختصاصی VRAM",gpuBrowserLimit:"بعضی مرورگرها برای حفظ حریم خصوصی نام GPU را مخفی یا عمومی می‌کنند. مقدار VRAM اختصاصی و مشخصات کامل کارت گرافیک از طریق APIهای استاندارد وب ارائه نمی‌شود.",
+ motherboardtitle:"مادربرد",motherboarddesc:"هویت برد اصلی و اطلاعات میان‌افزار.",boarddetails:"جزئیات مادربرد",boardmanufacturer:"سازنده",boardmodel:"مدل مادربرد",boardchipset:"چیپست",biosversion:"نسخه BIOS / UEFI",biosmode:"حالت میان‌افزار",pcisupport:"جزئیات PCI و توسعه",boardBrowserLimit:"مرورگر نمی‌تواند اطلاعات SMBIOS/DMI، نسخه BIOS/UEFI یا مدل مادربرد را بخواند. این اطلاعات به یک برنامه تشخیصی بومی و مورداعتماد نیاز دارند.",
+ networktitle:"کارت شبکه",networkdesc:"وضعیت اتصال و شاخص‌های شبکه قابل مشاهده برای مرورگر.",effectiveconnection:"کیفیت مؤثر اتصال",networkdetails:"جزئیات شبکه",ipaddress:"نشانی IP محلی / عمومی",macaddress:"نشانی MAC",networkBrowserLimit:"مرورگر نشانی IP یا MAC را در اختیار صفحات معمولی قرار نمی‌دهد. سرعت و تأخیر شبکه تخمینی هستند و ممکن است مخفی باشند.",
+ displaytitle:"نمایشگر / مانیتور",displaydesc:"ابعاد صفحه و قابلیت‌های نمایشگر.",resolution:"وضوح تصویر",refreshrate:"نرخ نوسازی",displayBrowserLimit:"مرورگر وضوح و نسبت پیکسل را گزارش می‌کند، اما مدل مانیتور، اندازه فیزیکی، HDR و نرخ نوسازی را به‌طور قابل‌اعتماد ارائه نمی‌دهد.",
+ audiotitle:"دستگاه‌های صوتی",audiodesc:"قابلیت‌های صدا و اطلاعات دستگاه‌های صوتی.",audiodetails:"جزئیات صدا",audiooutput:"دستگاه‌های خروجی صدا",audioinput:"دستگاه‌های ورودی صدا",audiocontext:"موتور صوتی",sampleRate:"نرخ نمونه‌برداری",audiochannels:"کانال‌های خروجی",audioBrowserLimit:"ممکن است نام دستگاه‌ها تا زمان اعطای مجوز مخفی باشد. این صفحه به‌صورت خودکار درخواست دسترسی به میکروفون نمی‌کند.",
+ batterydetailtitle:"باتری",batterydesc:"وضعیت باتری در مرورگرهای پشتیبانی‌شده.",batterydetails:"جزئیات باتری",batterytime:"زمان باقی‌مانده",batteryBrowserLimit:"وضعیت باتری فقط در بعضی مرورگرها قابل دسترسی است. سلامت باتری، تعداد چرخه‌ها و ظرفیت طراحی‌شده از طریق API استاندارد مرورگر ارائه نمی‌شوند."
+});
+
 // Only Persian and English are supported in this version.
 const languageNames = {
   en: "English",
@@ -424,7 +559,7 @@ function applyTranslations(lang) {
   });
 
   navButtons.forEach((button, index) => {
-    const icon = ["▣", "◈", "▤", "▥", "♡", "⬡", "⚙"][index];
+    const icon = ["▣", "◈", "▤", "▥", "▰", "▧", "▦", "⌁", "▣", "♫", "▰", "♡", "⬡", "⚙"][index] || "•";
     const label = dictionary.nav?.[index] ?? translations.en.nav[index];
     button.textContent = `${icon} ${label}`;
   });
@@ -530,83 +665,171 @@ async function updateSystemInfo() {
   const nav = navigator;
   const ua = nav.userAgent || "";
   const uaData = nav.userAgentData;
+  let high = {};
+  if (uaData?.getHighEntropyValues) {
+    try { high = await uaData.getHighEntropyValues(["architecture", "bitness", "model", "platformVersion", "fullVersionList"]); }
+    catch { high = {}; }
+  }
   const platform = uaData?.platform || nav.platform || "";
   const browser = detectBrowser(ua);
-  const osInfo = detectOS(ua, platform);
+  let osInfo = detectOS(ua, platform);
   const deviceType = detectDeviceType(ua);
   const unavailable = getUnavailableText();
-  const notExposed = currentLanguage === "fa" ? "توسط مرورگر اعلام نمی‌شود" : "Not exposed by browser";
+  const hidden = currentLanguage === "fa" ? "توسط مرورگر اعلام نمی‌شود" : "Not exposed by browser";
+
+  // Windows UA strings commonly report NT 10.0 for both Windows 10 and 11.
+  // Prefer Chromium Client Hints platformVersion; never guess if it is absent.
+  if (/Windows/i.test(`${platform} ${ua}`)) {
+    const pv = String(high.platformVersion || "");
+    const major = Number(pv.split(".")[0]);
+    if (pv && Number.isFinite(major)) {
+      if (major >= 13) osInfo = {name:"Windows", version: currentLanguage === "fa" ? "11 (تشخیص از Client Hints)" : "11 (Client Hints)"};
+      else if (major >= 10) osInfo = {name:"Windows", version: currentLanguage === "fa" ? "10 (تشخیص از Client Hints)" : "10 (Client Hints)"};
+      else osInfo = {name:"Windows", version:pv};
+    } else {
+      const nt = (ua.match(/Windows NT ([0-9.]+)/i) || [])[1] || "";
+      const map = {"10.0":"" ,"6.3":"8.1","6.2":"8","6.1":"7","6.0":"Vista","5.1":"XP"};
+      if (nt && map[nt]) osInfo.version = map[nt];
+      else if (nt === "10.0") osInfo.version = currentLanguage === "fa" ? "10 یا 11 (نسخه دقیق مخفی است)" : "10 or 11 (exact version hidden)";
+    }
+  }
 
   systemValue("sysDeviceType", deviceType);
   systemValue("sysDeviceTypeDetail", deviceType);
   systemValue("sysBrowser", browser.name);
   systemValue("sysBrowserVersion", browser.version ? `Version ${browser.version}` : unavailable);
-  systemValue("sysManufacturer", notExposed);
-  systemValue("sysModel", uaData?.model || notExposed);
+  systemValue("sysManufacturer", hidden);
+  systemValue("sysModel", high.model || uaData?.model || hidden);
   systemValue("sysOS", osInfo.name);
-  systemValue("sysOSVersion", osInfo.version || unavailable);
+  systemValue("sysOSVersion", osInfo.version || hidden);
   systemValue("sysPlatform", platform || unavailable);
-  systemValue("sysArchitecture", uaData?.architecture || unavailable);
+  systemValue("sysArchitecture", high.architecture || uaData?.architecture || hidden);
   systemValue("sysLanguage", nav.language || unavailable);
-  try { systemValue("sysTimezone", Intl.DateTimeFormat().resolvedOptions().timeZone); }
-  catch { systemValue("sysTimezone", unavailable); }
+  try { systemValue("sysTimezone", Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { systemValue("sysTimezone", unavailable); }
 
-  const screenWidth = window.screen?.width;
-  const screenHeight = window.screen?.height;
-  const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
-  systemValue("sysResolution", screenWidth && screenHeight ? `${screenWidth} × ${screenHeight}` : unavailable);
-  systemValue("sysViewport", viewportWidth && viewportHeight ? `${viewportWidth} × ${viewportHeight}` : unavailable);
-  systemValue("sysScreenSize", screenWidth && screenHeight ? `${screenWidth} × ${screenHeight} px` : unavailable);
-  systemValue("sysViewportDetail", viewportWidth && viewportHeight ? `${viewportWidth} × ${viewportHeight} px` : unavailable);
+  const sw = window.screen?.width, sh = window.screen?.height;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const resolution = sw && sh ? `${sw} × ${sh}` : unavailable;
+  const viewport = vw && vh ? `${vw} × ${vh}` : unavailable;
+  systemValue("sysResolution", resolution); systemValue("sysViewport", viewport);
+  systemValue("sysScreenSize", sw && sh ? `${resolution} px` : unavailable);
+  systemValue("sysViewportDetail", vw && vh ? `${viewport} px` : unavailable);
   systemValue("sysPixelRatio", window.devicePixelRatio ? `${window.devicePixelRatio}x` : unavailable);
   systemValue("sysColorDepth", window.screen?.colorDepth ? `${window.screen.colorDepth}-bit` : unavailable);
-  systemValue("sysOrientation", window.screen?.orientation?.type || (screenWidth >= screenHeight ? (currentLanguage === "fa" ? "افقی" : "Landscape") : (currentLanguage === "fa" ? "عمودی" : "Portrait")));
-  systemValue("sysTouch", ("ontouchstart" in window || (nav.maxTouchPoints || 0) > 0) ? (currentLanguage === "fa" ? "پشتیبانی می‌شود" : "Supported") : (currentLanguage === "fa" ? "شناسایی نشد" : "Not detected"));
+  const orient = window.screen?.orientation?.type || (sw >= sh ? "Landscape" : "Portrait");
+  systemValue("sysOrientation", orient);
+  const touch = ("ontouchstart" in window || (nav.maxTouchPoints || 0) > 0);
+  systemValue("sysTouch", touch ? (currentLanguage === "fa" ? "پشتیبانی می‌شود" : "Supported") : (currentLanguage === "fa" ? "شناسایی نشد" : "Not detected"));
   systemValue("sysTouchPoints", nav.maxTouchPoints ?? unavailable);
   systemValue("sysCores", nav.hardwareConcurrency ?? unavailable);
   systemValue("sysMemory", nav.deviceMemory ? `Approx. ${nav.deviceMemory} GB` : unavailable);
 
-  const online = nav.onLine;
-  const onlineText = online ? (currentLanguage === "fa" ? "متصل" : "Online") : (currentLanguage === "fa" ? "آفلاین" : "Offline");
-  systemValue("sysOnline", onlineText);
-  systemValue("sysConnectionStatus", onlineText);
+  const onlineText = nav.onLine ? (currentLanguage === "fa" ? "متصل" : "Online") : (currentLanguage === "fa" ? "آفلاین" : "Offline");
+  systemValue("sysOnline", onlineText); systemValue("sysConnectionStatus", onlineText);
   const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
   systemValue("sysNetworkType", connection?.effectiveType || unavailable);
   systemValue("sysConnectionType", connection?.type || connection?.effectiveType || unavailable);
   systemValue("sysDownlink", Number.isFinite(connection?.downlink) ? `${connection.downlink} Mbps` : unavailable);
   systemValue("sysLatency", Number.isFinite(connection?.rtt) ? `${connection.rtt} ms` : unavailable);
 
-  // Battery API is optional and intentionally does not block the rest of the report.
-  systemValue("sysBatteryLevel", unavailable);
-  systemValue("sysCharging", unavailable);
+  // CPU section: browser-exposed information only.
+  systemValue("cpuModel", hidden); systemValue("cpuVendor", hidden);
+  systemValue("cpuCores", nav.hardwareConcurrency ?? unavailable);
+  systemValue("cpuThreads", nav.hardwareConcurrency ?? unavailable);
+  systemValue("cpuArchitecture", high.architecture || hidden);
+  systemValue("cpuBitness", high.bitness ? `${high.bitness}-bit` : hidden);
+  systemValue("cpuFrequency", hidden); systemValue("cpuTemperature", hidden); systemValue("cpuUsage", hidden);
+
+  // RAM: deviceMemory is a privacy-rounded estimate, not exact installed RAM.
+  const ramEstimate = nav.deviceMemory ? `Approx. ${nav.deviceMemory} GB` : hidden;
+  systemValue("ramTotal", ramEstimate); systemValue("ramEstimate", ramEstimate);
+  systemValue("ramCores", nav.hardwareConcurrency ?? unavailable);
+  systemValue("ramExposure", nav.deviceMemory ? (currentLanguage === "fa" ? "تخمین تقریبی در دسترس" : "Approximate estimate available") : hidden);
+  systemValue("ramUsed", hidden); systemValue("ramFree", hidden); systemValue("ramType", hidden); systemValue("ramChannels", hidden);
+
+  // Browser storage is not the computer's physical disk capacity.
+  systemValue("driveModel", hidden); systemValue("driveType", hidden); systemValue("driveFilesystem", hidden);
+  let storageUsed = unavailable, storageQuota = unavailable;
+  if (nav.storage?.estimate) {
+    try { const estimate = await nav.storage.estimate(); storageUsed = formatBytes(estimate.usage); storageQuota = formatBytes(estimate.quota); } catch {}
+  }
+  systemValue("driveUsed", storageUsed); systemValue("driveUsedDetail", storageUsed);
+  systemValue("driveQuota", storageQuota); systemValue("driveQuotaDetail", storageQuota);
+  systemValue("sysStorageUsed", storageUsed); systemValue("sysStorageQuota", storageQuota);
+
+  // GPU renderer: WebGL may return a masked or generic value.
+  let gpuVendor = hidden, gpuRenderer = hidden, webglVersion = hidden;
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    if (gl) {
+      webglVersion = gl.getParameter(gl.VERSION) || hidden;
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      if (ext) { gpuVendor = gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) || hidden; gpuRenderer = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || hidden; }
+      else { gpuVendor = gl.getParameter(gl.VENDOR) || hidden; gpuRenderer = gl.getParameter(gl.RENDERER) || hidden; }
+    }
+  } catch {}
+  systemValue("gpuVendor", gpuVendor); systemValue("gpuVendorDetail", gpuVendor);
+  systemValue("gpuRenderer", gpuRenderer); systemValue("gpuRendererDetail", gpuRenderer);
+  systemValue("gpuWebGL", webglVersion); systemValue("gpuAPI", webglVersion === hidden ? hidden : "WebGL"); systemValue("gpuVRAM", hidden);
+
+  // Browser cannot inspect SMBIOS/DMI or firmware tables.
+  ["boardManufacturer","boardModel","boardChipset","boardBIOS","boardFirmware","boardPCI"].forEach(id => systemValue(id, hidden));
+
+  // Network: no IP/MAC access; only coarse Network Information API hints.
+  systemValue("netStatus", onlineText); systemValue("netEffective", connection?.effectiveType || hidden);
+  systemValue("netType", connection?.type || connection?.effectiveType || hidden);
+  systemValue("netDownlink", Number.isFinite(connection?.downlink) ? `${connection.downlink} Mbps` : hidden);
+  systemValue("netLatency", Number.isFinite(connection?.rtt) ? `${connection.rtt} ms` : hidden);
+  systemValue("netIP", hidden); systemValue("netMAC", hidden);
+
+  // Display page.
+  systemValue("displayResolution", resolution); systemValue("displayResolutionDetail", resolution);
+  systemValue("displayRefresh", hidden); systemValue("displayViewport", viewport);
+  systemValue("displayPixelRatio", window.devicePixelRatio ? `${window.devicePixelRatio}x` : hidden);
+  systemValue("displayColorDepth", window.screen?.colorDepth ? `${window.screen.colorDepth}-bit` : hidden);
+  systemValue("displayOrientation", orient); systemValue("displayTouch", touch ? "Supported" : "Not detected");
+
+  // Audio capability without requesting microphone permission.
+  systemValue("audioOutputs", hidden); systemValue("audioInputs", hidden);
+  systemValue("audioEngine", typeof window.AudioContext === "function" ? "Web Audio API" : hidden);
+  systemValue("audioSampleRate", hidden); systemValue("audioChannels", hidden);
+  try {
+    if (nav.mediaDevices?.enumerateDevices) {
+      const devices = await nav.mediaDevices.enumerateDevices();
+      const outputs = devices.filter(d => d.kind === "audiooutput").length;
+      const inputs = devices.filter(d => d.kind === "audioinput").length;
+      if (outputs || inputs) {
+        systemValue("audioOutputs", outputs); systemValue("audioInputs", inputs);
+      }
+    }
+    if (window.AudioContext) {
+      const ctx = new AudioContext();
+      systemValue("audioSampleRate", `${ctx.sampleRate} Hz`);
+      systemValue("audioChannels", ctx.destination.maxChannelCount);
+      await ctx.close();
+    }
+  } catch {}
+
+  // Battery API is optional and not available in every browser.
+  ["sysBatteryLevel","sysCharging","batteryLevelCard","batteryChargingCard","batteryLevel","batteryCharging","batteryTime","batteryHealthValue"].forEach(id => systemValue(id, hidden));
   if (typeof nav.getBattery === "function") {
     try {
       const battery = await nav.getBattery();
-      const updateBattery = () => {
-        systemValue("sysBatteryLevel", `${Math.round(battery.level * 100)}%`);
-        systemValue("sysCharging", battery.charging
-          ? (currentLanguage === "fa" ? "در حال شارژ" : "Charging")
-          : (currentLanguage === "fa" ? "بدون شارژ" : "Not charging"));
-      };
-      updateBattery();
-    } catch { /* Battery details remain unavailable. */ }
-  }
-
-  systemValue("sysStorageUsed", unavailable);
-  systemValue("sysStorageQuota", unavailable);
-  if (nav.storage?.estimate) {
-    try {
-      const estimate = await nav.storage.estimate();
-      systemValue("sysStorageUsed", formatBytes(estimate.usage));
-      systemValue("sysStorageQuota", formatBytes(estimate.quota));
-    } catch { /* Storage estimate is optional. */ }
+      const level = `${Math.round(battery.level * 100)}%`;
+      const charging = battery.charging ? (currentLanguage === "fa" ? "در حال شارژ" : "Charging") : (currentLanguage === "fa" ? "در حال شارژ نیست" : "Not charging");
+      const time = Number.isFinite(battery.charging ? battery.chargingTime : battery.dischargingTime) && (battery.charging ? battery.chargingTime : battery.dischargingTime) !== Infinity
+        ? `${Math.round((battery.charging ? battery.chargingTime : battery.dischargingTime)/60)} min` : hidden;
+      ["sysBatteryLevel","batteryLevelCard","batteryLevel"].forEach(id => systemValue(id, level));
+      ["sysCharging","batteryChargingCard","batteryCharging"].forEach(id => systemValue(id, charging));
+      systemValue("batteryTime", time); systemValue("batteryHealthValue", hidden);
+    } catch {}
   }
 
   const status = document.getElementById("systemInfoStatus");
   if (status) status.textContent = currentLanguage === "fa"
-    ? "اطلاعات بر اساس دسترسی‌های مرورگر به‌روزرسانی شد."
-    : "Information refreshed using browser-accessible device data.";
+    ? "اطلاعات قابل‌دسترسی مرورگر به‌روزرسانی شد؛ مقادیر مخفی‌شده حدس زده نمی‌شوند."
+    : "Browser-accessible information updated; hidden hardware values are not guessed.";
 }
 
 const refreshSystemInfoButton = document.getElementById("refreshSystemInfo");
