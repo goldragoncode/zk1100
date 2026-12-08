@@ -53,6 +53,13 @@ html[dir="rtl"] .topbar{direction:rtl}
 .component-card{background:#121212;border:1px solid #292929;border-radius:12px;padding:18px;min-width:0}
 .component-card h3{font-size:12px;color:#aaa;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
 .component-card .value{font-size:20px;overflow-wrap:anywhere}
+/* System health diagnostic panel */
+#health .component-card .value{font-size:19px;line-height:1.5}
+#health .component-note{line-height:1.9}
+#health .info span:last-child{font-weight:600}
+#health .health-good{color:#9bcf8b!important}
+#health .health-warn{color:#e6b948!important}
+#health .health-bad{color:#ef8585!important}
 /* System information layout */
 #system .section{overflow:hidden}
 #system .info span:last-child{overflow-wrap:anywhere}
@@ -390,15 +397,29 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <!-- HEALTH -->
 <section class="page" id="health">
 <h1 data-i18n="healthtitle">System Health</h1>
-<p class="desc" data-i18n="healthdesc">Device condition and health metrics.</p>
-<div class="grid">
-<div class="card"><h3 data-i18n="batteryhealth">BATTERY HEALTH</h3><div class="value">--%</div><p class="small" data-i18n="notavailable">Not available</p></div>
-<div class="card"><h3 data-i18n="storagehealth">STORAGE HEALTH</h3><div class="value">--%</div><p class="small" data-i18n="notavailable">Not available</p></div>
-<div class="card"><h3 data-i18n="memorystatus">MEMORY STATUS</h3><div class="value" data-i18n="unknown">Unknown</div><p class="small" data-i18n="notavailable">Not available</p></div>
+<p class="desc" data-i18n="healthdesc">Live health checks based only on information exposed by this browser.</p>
+<div class="component-grid">
+ <div class="component-card"><h3 data-i18n="overallstatus">OVERALL STATUS</h3><div class="value" id="healthOverall">--</div><p class="small" id="healthOverallHint">--</p></div>
+ <div class="component-card"><h3 data-i18n="connectivity">CONNECTIVITY</h3><div class="value" id="healthNetwork">--</div><p class="small" id="healthNetworkHint">--</p></div>
+ <div class="component-card"><h3 data-i18n="batterycondition">BATTERY CONDITION</h3><div class="value" id="healthBattery">--</div><p class="small" id="healthBatteryHint">--</p></div>
+ <div class="component-card"><h3 data-i18n="webstorage">BROWSER STORAGE</h3><div class="value" id="healthStorage">--</div><p class="small" id="healthStorageHint">--</p></div>
+ <div class="component-card"><h3 data-i18n="memoryavailability">MEMORY AVAILABILITY</h3><div class="value" id="healthMemory">--</div><p class="small" id="healthMemoryHint">--</p></div>
+ <div class="component-card"><h3 data-i18n="graphicsapi">GRAPHICS API</h3><div class="value" id="healthGraphics">--</div><p class="small" id="healthGraphicsHint">--</p></div>
 </div>
 <div class="section">
-<h2 data-i18n="healthreport">Health Report</h2>
-<p class="small" data-i18n="healthreportdesc">Health measurements will appear here when supported hardware data is available.</p>
+ <h2 data-i18n="healthchecks">Diagnostic Checks</h2>
+ <div class="info"><span data-i18n="networkcheck">Internet connection</span><span id="checkNetwork">--</span></div>
+ <div class="info"><span data-i18n="storagecheck">Website storage quota</span><span id="checkStorage">--</span></div>
+ <div class="info"><span data-i18n="batterycheck">Battery level</span><span id="checkBattery">--</span></div>
+ <div class="info"><span data-i18n="memorycheck">Device memory estimate</span><span id="checkMemory">--</span></div>
+ <div class="info"><span data-i18n="graphicscheck">WebGL graphics support</span><span id="checkGraphics">--</span></div>
+ <div class="info"><span data-i18n="lastscan">Last scan</span><span id="healthLastScan">--</span></div>
+ <button class="action" type="button" id="refreshHealth" data-i18n="refreshhealth">Run Health Check</button>
+ <p class="component-note" id="healthReport" aria-live="polite">--</p>
+</div>
+<div class="section">
+ <h2 data-i18n="healthlimits">Important limitations</h2>
+ <p class="component-note" data-i18n="healthlimitations">A web page cannot reliably measure physical SSD/HDD health, battery wear, CPU temperature, fan speed, exact RAM usage or motherboard condition. Those require a trusted native diagnostic application. This panel does not invent a health percentage.</p>
 </div>
 </section>
 
@@ -525,6 +546,19 @@ Object.assign(translations.fa, {
  batterydetailtitle:"باتری",batterydesc:"وضعیت باتری در مرورگرهای پشتیبانی‌شده.",batterydetails:"جزئیات باتری",batterytime:"زمان باقی‌مانده",batteryBrowserLimit:"وضعیت باتری فقط در بعضی مرورگرها قابل دسترسی است. سلامت باتری، تعداد چرخه‌ها و ظرفیت طراحی‌شده از طریق API استاندارد مرورگر ارائه نمی‌شوند."
 });
 
+Object.assign(translations.en, {
+ overallstatus:"SYSTEM STATUS", connectivity:"CONNECTIVITY", batterycondition:"BATTERY STATUS", webstorage:"BROWSER STORAGE", memoryavailability:"MEMORY INFORMATION", graphicsapi:"GRAPHICS SUPPORT",
+ healthchecks:"Diagnostic Checks", networkcheck:"Internet connection", storagecheck:"Website storage quota", batterycheck:"Battery level", memorycheck:"Device memory estimate", graphicscheck:"WebGL graphics support", lastscan:"Last scan", refreshhealth:"Run Health Check", healthlimits:"Important limitations",
+ healthlimitations:"A web page cannot reliably measure physical SSD/HDD health, battery wear, CPU temperature, fan speed, exact RAM usage or motherboard condition. Those require a trusted native diagnostic application. This panel does not invent a health percentage.",
+ healthOnline:"Online", healthOffline:"Offline", healthGood:"Normal", healthWarning:"Needs attention", healthUnknown:"Not available", healthNoBattery:"Battery API unavailable", healthNoStorage:"Storage estimate unavailable", healthStorageLow:"Browser storage usage is high", healthStorageOK:"Browser storage usage is within the available quota", healthBatteryLow:"Battery level is low", healthBatteryOK:"Battery level is adequate", healthMemoryEstimate:"Approximate device memory", healthGraphicsOK:"WebGL is available", healthGraphicsNo:"WebGL is unavailable", healthReportOK:"Checks completed. No supported metric currently indicates a critical issue.", healthReportWarn:"Checks completed. Review the warning items above.", healthReportLimited:"Checks completed with limited browser data. Hardware health cannot be fully verified from a web page."
+});
+Object.assign(translations.fa, {
+ overallstatus:"وضعیت کلی سیستم", connectivity:"اتصال شبکه", batterycondition:"وضعیت باتری", webstorage:"فضای مرورگر", memoryavailability:"اطلاعات حافظه", graphicsapi:"پشتیبانی گرافیکی",
+ healthchecks:"بررسی‌های تشخیصی", networkcheck:"اتصال اینترنت", storagecheck:"سقف فضای ذخیره‌سازی سایت", batterycheck:"سطح باتری", memorycheck:"تخمین حافظه دستگاه", graphicscheck:"پشتیبانی WebGL", lastscan:"آخرین بررسی", refreshhealth:"اجرای بررسی سلامت", healthlimits:"محدودیت‌های مهم",
+ healthlimitations:"یک صفحه وب نمی‌تواند سلامت فیزیکی SSD یا HDD، فرسودگی باتری، دمای پردازنده، سرعت فن، مصرف دقیق RAM یا وضعیت مادربرد را با اطمینان اندازه‌گیری کند. این اطلاعات به برنامه تشخیصی بومی و مورداعتماد نیاز دارند. این پنل درصد سلامت ساختگی تولید نمی‌کند.",
+ healthOnline:"متصل", healthOffline:"قطع", healthGood:"عادی", healthWarning:"نیازمند توجه", healthUnknown:"در دسترس نیست", healthNoBattery:"رابط باتری در دسترس نیست", healthNoStorage:"تخمین فضای ذخیره‌سازی در دسترس نیست", healthStorageLow:"مصرف فضای مرورگر بالاست", healthStorageOK:"مصرف فضای مرورگر در محدوده مجاز است", healthBatteryLow:"سطح باتری پایین است", healthBatteryOK:"سطح باتری مناسب است", healthMemoryEstimate:"حافظه تقریبی دستگاه", healthGraphicsOK:"WebGL در دسترس است", healthGraphicsNo:"WebGL در دسترس نیست", healthReportOK:"بررسی انجام شد. هیچ شاخص قابل‌دسترسی، مشکل بحرانی را نشان نمی‌دهد.", healthReportWarn:"بررسی انجام شد. موارد هشدار را بررسی کنید.", healthReportLimited:"بررسی با داده‌های محدود مرورگر انجام شد. سلامت کامل سخت‌افزار از طریق صفحه وب قابل تأیید نیست."
+});
+
 // Only Persian and English are supported in this version.
 const languageNames = {
   en: "English",
@@ -600,6 +634,7 @@ function setLanguage(lang) {
     lang === "fa" ? "ترجمه فارسی آماده است." : "English interface is ready."
   );
   if (typeof updateSystemInfo === "function") updateSystemInfo();
+  if (typeof updateSystemHealth === "function") updateSystemHealth();
 }
 
 // Collect only information that the browser explicitly exposes.
@@ -832,6 +867,89 @@ async function updateSystemInfo() {
     : "Browser-accessible information updated; hidden hardware values are not guessed.";
 }
 
+function setHealthValue(id, value, state="") {
+ const el=document.getElementById(id); if(!el) return;
+ el.textContent=value;
+ el.classList.remove("health-good","health-warn","health-bad");
+ if(state) el.classList.add(state);
+}
+function healthText(key){ return translations[currentLanguage]?.[key] || translations.en[key] || key; }
+async function updateSystemHealth(){
+ const fa=currentLanguage==="fa";
+ const nav=navigator;
+ const alerts=[]; let limited=false;
+ const online=nav.onLine;
+ const onlineLabel=online?healthText("healthOnline"):healthText("healthOffline");
+ setHealthValue("healthNetwork",onlineLabel,online?"health-good":"health-bad");
+ setHealthValue("healthNetworkHint",online?healthText("healthGood"):healthText("healthWarning"));
+ setHealthValue("checkNetwork",online?healthText("healthGood"):healthText("healthWarning"),online?"health-good":"health-bad");
+ if(!online) alerts.push("network");
+
+ let storageRatio=null;
+ try{
+  if(nav.storage?.estimate){
+   const est=await nav.storage.estimate();
+   if(Number.isFinite(est.usage)&&Number.isFinite(est.quota)&&est.quota>0) storageRatio=est.usage/est.quota;
+  }
+ }catch{}
+ if(storageRatio===null){
+  setHealthValue("healthStorage",healthText("healthUnknown"));
+  setHealthValue("healthStorageHint",healthText("healthNoStorage"));
+  setHealthValue("checkStorage",healthText("healthUnknown")); limited=true;
+ }else{
+  const pct=Math.round(storageRatio*100);
+  const warn=storageRatio>=0.9;
+  setHealthValue("healthStorage",`${pct}%`,warn?"health-warn":"health-good");
+  setHealthValue("healthStorageHint",healthText(warn?"healthStorageLow":"healthStorageOK"));
+  setHealthValue("checkStorage",`${pct}% ${warn?"— "+healthText("healthWarning"):"— "+healthText("healthGood")}`,warn?"health-warn":"health-good");
+  if(warn) alerts.push("storage");
+ }
+
+ let battery=null;
+ try{ if(typeof nav.getBattery==="function") battery=await nav.getBattery(); }catch{}
+ if(!battery){
+  setHealthValue("healthBattery",healthText("healthUnknown"));
+  setHealthValue("healthBatteryHint",healthText("healthNoBattery"));
+  setHealthValue("checkBattery",healthText("healthUnknown")); limited=true;
+ }else{
+  const pct=Math.round(battery.level*100); const low=pct<=20&&!battery.charging;
+  setHealthValue("healthBattery",`${pct}%`,low?"health-warn":"health-good");
+  setHealthValue("healthBatteryHint",healthText(low?"healthBatteryLow":"healthBatteryOK"));
+  setHealthValue("checkBattery",`${pct}% · ${battery.charging?(fa?"در حال شارژ":"Charging"):(fa?"بدون شارژ":"Not charging")}`,low?"health-warn":"health-good");
+  if(low) alerts.push("battery");
+ }
+
+ if(nav.deviceMemory){
+  const ram=`${nav.deviceMemory} GB`;
+  setHealthValue("healthMemory",ram);
+  setHealthValue("healthMemoryHint",healthText("healthMemoryEstimate"));
+  setHealthValue("checkMemory",ram);
+ }else{
+  setHealthValue("healthMemory",healthText("healthUnknown"));
+  setHealthValue("healthMemoryHint",healthText("healthUnknown"));
+  setHealthValue("checkMemory",healthText("healthUnknown")); limited=true;
+ }
+
+ let webgl=false;
+ try{const c=document.createElement("canvas");webgl=!!(c.getContext("webgl")||c.getContext("experimental-webgl"));}catch{}
+ setHealthValue("healthGraphics",webgl?(fa?"فعال":"Available"):(fa?"غیرفعال":"Unavailable"),webgl?"health-good":"health-warn");
+ setHealthValue("healthGraphicsHint",healthText(webgl?"healthGraphicsOK":"healthGraphicsNo"));
+ setHealthValue("checkGraphics",webgl?healthText("healthGood"):healthText("healthWarning"),webgl?"health-good":"health-warn");
+ if(!webgl) alerts.push("graphics");
+
+ const overall=alerts.length?healthText("healthWarning"):limited?healthText("healthUnknown"):healthText("healthGood");
+ setHealthValue("healthOverall",overall,alerts.length?"health-warn":limited?"":"health-good");
+ setHealthValue("healthOverallHint",alerts.length?(fa?"حداقل یک هشدار قابل‌بررسی وجود دارد":"One or more checks need attention"):limited?(fa?"برخی شاخص‌ها توسط مرورگر ارائه نمی‌شوند":"Some metrics are not exposed by this browser"):(fa?"همه بررسی‌های قابل‌دسترسی عادی هستند":"All available checks are normal"));
+ const report=alerts.length?healthText("healthReportWarn"):limited?healthText("healthReportLimited"):healthText("healthReportOK");
+ setHealthValue("healthReport",report);
+ const now=new Date();
+ setHealthValue("healthLastScan",now.toLocaleString(fa?"fa-IR":"en-US"));
+}
+const refreshHealthButton=document.getElementById("refreshHealth");
+if(refreshHealthButton) refreshHealthButton.addEventListener("click",updateSystemHealth);
+window.addEventListener("online",updateSystemHealth);
+window.addEventListener("offline",updateSystemHealth);
+
 const refreshSystemInfoButton = document.getElementById("refreshSystemInfo");
 if (refreshSystemInfoButton) refreshSystemInfoButton.addEventListener("click", updateSystemInfo);
 window.addEventListener("online", updateSystemInfo);
@@ -875,6 +993,7 @@ setStatus(
   savedLanguage === "fa" ? "ترجمه فارسی آماده است." : "English interface is ready."
 );
 updateSystemInfo();
+updateSystemHealth();
 </script>
 
 </body>
