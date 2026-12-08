@@ -162,6 +162,27 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
   .info{align-items:flex-start;flex-direction:column}
   html[dir="rtl"] .info{flex-direction:column}
 }
+
+/* Utility suite */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.tool-box{background:#121212;border:1px solid #302b20;border-radius:12px;padding:18px;min-width:0}
+.tool-box h2{font-size:16px;color:#d6aa39;margin-bottom:13px}
+.tool-box p,.tool-note{font-size:12px;color:#999;line-height:1.8;margin:8px 0}
+.tool-input,.tool-select,.tool-area{width:100%;background:#090909;color:#eee;border:1px solid #4a4029;border-radius:8px;padding:11px;margin:6px 0;font:inherit}
+.tool-area{min-height:150px;resize:vertical}
+.tool-btn{background:#d6aa39;color:#111;border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer;margin:5px 4px 5px 0}
+.tool-btn.secondary{background:#242424;color:#e6c875;border:1px solid #66501e}
+.tool-btn.danger{background:#642c2c;color:#fff}
+.drop-zone{border:2px dashed #725b2b;border-radius:12px;padding:28px 14px;text-align:center;color:#c9ad65;background:#17140e;cursor:pointer;margin:12px 0;line-height:1.8}
+.drop-zone.dragover{background:#28200e;border-color:#e9bd50}
+.tool-status{font-size:12px;color:#b9b9b9;line-height:1.8;margin-top:10px;overflow-wrap:anywhere}
+.tool-preview{width:100%;max-height:460px;object-fit:contain;background:#080808;border:1px solid #333;border-radius:9px;margin-top:12px}
+.calc{max-width:380px}.calc-display{width:100%;padding:18px;background:#080808;color:#e8c568;border:1px solid #55451e;border-radius:9px;text-align:end;font-size:25px;margin-bottom:10px}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc-keys button{padding:16px 8px;border:1px solid #3b3425;background:#1a1a1a;color:#eee;border-radius:8px;font-size:17px;cursor:pointer}.calc-keys button.op{color:#e9bd50}.calc-keys button.equal{background:#d6aa39;color:#111;font-weight:bold}
+.file-list{display:grid;gap:8px;margin-top:10px}.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px;background:#1a1a1a;border:1px solid #333;border-radius:8px;font-size:12px}
+#browserFrame{width:100%;height:520px;background:white;border:1px solid #444;border-radius:10px;margin-top:12px}
+@media(max-width:560px){.tool-grid{grid-template-columns:1fr}.calc{max-width:none}.calc-keys button{padding:14px 5px}#browserFrame{height:420px}}
+
 </style>
 </head>
 
@@ -187,6 +208,13 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <button class="nav" data-page="health">♡ System Health</button>
 <button class="nav" data-page="security">⛨ Security Center</button>
 <button class="nav" data-page="keyboard">⌨ Keyboard Control</button>
+<button class="nav" data-page="calculator">🧮 Calculator</button>
+<button class="nav" data-page="notes">▤ Notes</button>
+<button class="nav" data-page="converter">⇄ File Converter</button>
+<button class="nav" data-page="fileviewer">▧ File Viewer</button>
+<button class="nav" data-page="browser">◎ Browser in Browser</button>
+<button class="nav" data-page="installer">⬇ File Installer</button>
+<button class="nav" data-page="filedelete">▣ File Remover</button>
 <button class="nav" data-page="chipset">⬡ Chipset Info</button>
 <button class="nav" data-page="settings">⚙ Settings</button>
 </nav>
@@ -198,7 +226,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V2.0</div>
+<div class="version">ZK SERIES · GEN 01 · V2.1</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -536,7 +564,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <div class="info"><span data-i18n="series">Series</span><span>ZK</span></div>
 <div class="info"><span data-i18n="model">Model</span><span>ZK1100</span></div>
 <div class="info"><span data-i18n="generation">Generation</span><span>GEN 01</span></div>
-<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V1.6</span></div>
+<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V2.1</span></div>
 <div class="info"><span data-i18n="category">Category</span><span data-i18n="systemintelligence">System Intelligence</span></div>
 <div class="info"><span data-i18n="connectiontype">Connection</span><span>USB-C</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -599,6 +627,58 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 </div>
 </section>
 
+
+<!-- CALCULATOR -->
+<section class="page" id="calculator">
+<h1 data-i18n="calcTitle">Calculator</h1><p class="desc" data-i18n="calcDesc">A simple calculator that runs locally in this page.</p>
+<div class="tool-box calc"><input id="calcDisplay" class="calc-display" value="0" readonly aria-label="Calculator display"><div class="calc-keys">
+<button data-calc="clear" class="op">C</button><button data-calc="back" class="op">⌫</button><button data-calc="(" class="op">(</button><button data-calc=")" class="op">)</button>
+<button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="/" class="op">÷</button>
+<button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="*" class="op">×</button>
+<button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="-" class="op">−</button>
+<button data-calc="0">0</button><button data-calc=".">.</button><button data-calc="equal" class="equal">=</button><button data-calc="+" class="op">+</button>
+</div><p class="tool-note" data-i18n="calcNote">Keyboard input is also supported when this page is active.</p></div>
+</section>
+
+<!-- NOTES -->
+<section class="page" id="notes">
+<h1 data-i18n="notesTitle">Notes</h1><p class="desc" data-i18n="notesDesc">Create and save notes in this browser.</p>
+<div class="tool-box"><input id="noteTitle" class="tool-input" placeholder="Note title"><textarea id="noteBody" class="tool-area" placeholder="Write your note..."></textarea><button class="tool-btn" id="saveNote" data-i18n="saveNote">Save note</button><button class="tool-btn secondary" id="newNote" data-i18n="newNote">New note</button><div id="notesStatus" class="tool-status" aria-live="polite"></div><div id="notesList" class="file-list"></div><p class="tool-note" data-i18n="notesLocal">Notes are stored in this browser's local storage, not synced to other devices.</p></div>
+</section>
+
+<!-- FILE CONVERTER -->
+<section class="page" id="converter">
+<h1 data-i18n="converterTitle">File Converter</h1><p class="desc" data-i18n="converterDesc">Drop a file here or choose it from your device. Available conversions depend on the file format.</p>
+<div class="tool-box"><div class="drop-zone" id="convertDrop" tabindex="0" data-i18n="dropConvert">Drop a file here or click to choose</div><input type="file" id="convertInput" hidden>
+<div id="convertFileInfo" class="tool-status" data-i18n="noFile">No file selected.</div>
+<label for="convertFormat" class="tool-note" data-i18n="convertTo">Convert to</label><select id="convertFormat" class="tool-select"><option value="png">PNG image</option><option value="jpeg">JPEG image</option><option value="webp">WebP image</option><option value="txt">TXT text</option><option value="json">JSON</option><option value="csv">CSV</option><option value="html">HTML</option><option value="md">Markdown</option></select>
+<button class="tool-btn" id="convertRun" data-i18n="convertNow">Convert and download</button><div id="convertStatus" class="tool-status" aria-live="polite"></div><p class="tool-note" data-i18n="convertLimits">Image conversions: PNG, JPEG and WebP. Text conversions: TXT, JSON, CSV, HTML and Markdown when the source is text. Other formats need dedicated codecs or trusted conversion software; unsupported conversions are not faked. Files are processed locally in your browser.</p><img id="convertPreview" class="tool-preview" hidden alt="Converted image preview"></div>
+</section>
+
+<!-- FILE VIEWER -->
+<section class="page" id="fileviewer">
+<h1 data-i18n="viewerTitle">File Viewer</h1><p class="desc" data-i18n="viewerDesc">Open supported files from your device or drag them into the drop area.</p>
+<div class="tool-box"><div class="drop-zone" id="viewDrop" tabindex="0" data-i18n="dropView">Drop files here or click to choose</div><input type="file" id="viewInput" multiple hidden><div id="viewFiles" class="file-list"></div><div id="viewPreview" class="tool-status" aria-live="polite"></div></div>
+</section>
+
+<!-- BROWSER IN BROWSER -->
+<section class="page" id="browser">
+<h1 data-i18n="browserTitle">Browser in Browser</h1><p class="desc" data-i18n="browserDesc">Open websites inside this panel when the website allows embedding.</p>
+<div class="tool-box"><div class="kb-row"><input id="browserUrl" class="tool-input" style="flex:1" value="https://example.com" placeholder="https://example.com"><button class="tool-btn" id="browserGo" data-i18n="browserGo">Go</button><button class="tool-btn secondary" id="browserExternal" data-i18n="browserExternal">Open new tab</button></div><iframe id="browserFrame" title="Embedded browser" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-downloads" referrerpolicy="no-referrer"></iframe><p class="tool-note" data-i18n="browserLimit">Some sites block iframe embedding for security. If a site refuses to load, use Open new tab. This is an embedded web view, not a separate full browser or private network tunnel.</p></div>
+</section>
+
+<!-- FILE INSTALLER -->
+<section class="page" id="installer">
+<h1 data-i18n="installerTitle">File Installer</h1><p class="desc" data-i18n="installerDesc">Inspect an installer package and get safe Windows installation guidance.</p>
+<div class="tool-box"><div class="drop-zone" id="installDrop" tabindex="0" data-i18n="dropInstall">Drop an installer file here or click to choose</div><input type="file" id="installInput" hidden><div id="installInfo" class="tool-status" data-i18n="noInstaller">No installer selected.</div><button class="tool-btn" id="installSettings" data-i18n="openAppsSettings">Open Windows Apps settings</button><p class="tool-note" data-i18n="installerLimit">A webpage cannot execute or install EXE, MSI, MSIX or driver packages. ECSATERS can identify the selected file and guide you, but you must run trusted installers yourself in Windows. Never run unknown files; verify the publisher and scan the file with Microsoft Defender first.</p></div>
+</section>
+
+<!-- FILE REMOVER -->
+<section class="page" id="filedelete">
+<h1 data-i18n="deleteTitle">File Remover</h1><p class="desc" data-i18n="deleteDesc">Choose a folder, inspect its files, and remove a selected file only after confirmation.</p>
+<div class="tool-box"><button class="tool-btn" id="chooseDeleteFolder" data-i18n="chooseFolder">Choose folder</button><div id="deleteFolderStatus" class="tool-status" data-i18n="noFolder">No folder selected.</div><div id="deleteFiles" class="file-list"></div><p class="tool-note" data-i18n="deleteLimit">Folder access works in supported browsers (usually Chromium) and requires your permission. Deletion is permanent and does not use the Windows Recycle Bin. ECSATERS cannot browse or delete files without your explicit folder selection and permission.</p></div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="settings">
 <h1 data-i18n="settingstitle">Settings</h1>
@@ -607,7 +687,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <h2 data-i18n="application">Application</h2>
 <div class="info"><span data-i18n="applicationname">Application Name</span><span>ECSATERS Control</span></div>
 <div class="info"><span data-i18n="chipname">Chipset</span><span>ZK1100</span></div>
-<div class="info"><span data-i18n="version">Version</span><span>1.6</span></div>
+<div class="info"><span data-i18n="version">Version</span><span>2.1</span></div>
 <div class="info"><span data-i18n="theme">Theme</span><span data-i18n="darkgold">Dark / Gold</span></div>
 <div class="info"><span data-i18n="language">Language</span><span id="languageName">English</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -740,12 +820,33 @@ Object.assign(translations.fa, {
 
 // Keyboard Control Center translations (English and Persian).
 Object.assign(translations.en, {
- nav:["Dashboard","System Info","Processor","RAM","Storage","Graphics","Motherboard","Network","Display","Audio","Battery","System Health","Security Center","Keyboard Control","Chipset Info","Settings"],
+ nav:["Dashboard","System Info","Processor","RAM","Storage","Graphics","Motherboard","Network","Display","Audio","Battery","System Health","Security Center","Keyboard Control","Calculator","Notes","File Converter","File Viewer","Browser in Browser","File Installer","File Remover","Chipset Info","Settings"],
  kbTitle:"Keyboard Control Center",kbDesc:"Manage saved keyboard layouts and create key-remapping profiles.",kbLanguages:"Keyboard language layouts",kbCurrent:"Selected layout in this panel",kbSelectLayout:"Select layout",kbAdd:"Add to panel",kbRemove:"Remove selected",kbWindowsSettings:"Open Windows language settings",kbLanguageNote:"The list above is this panel's saved layout list. Adding or removing an item here does not install or uninstall a language in Windows. Use Windows Settings to install real keyboard layouts. Win + Space usually switches installed layouts.",kbRemapTitle:"Key remapping studio",kbRemapDesc:"Capture two keys, then choose whether the first key should become the second or whether the two keys should exchange places.",kbCaptureFirst:"Capture first key",kbCaptureSecond:"Capture second key",kbWaiting:"Choose a capture button, then press a key or key combination.",kbReplace:"Map first key to second",kbSwap:"Swap both keys",kbNoMappings:"No remapping rules saved yet.",kbExport:"Export profile (JSON)",kbClear:"Clear profile",kbRemapLimit:"Important: these are ECSATERS profile rules only. A webpage cannot intercept keys across Windows or change the physical keyboard mapping. To apply remaps system-wide, use Microsoft PowerToys Keyboard Manager or a dedicated Windows utility. Exported JSON is an ECSATERS profile, not a PowerToys import file.",kbTesterTitle:"Keyboard test area",kbTesterDesc:"Click the field and type to test which keys the browser receives. Browser and operating-system shortcuts may be intercepted before they reach this page.",kbLastKey:"Last detected key",kbNotSet:"Not set",kbAdded:"Layout added to this panel.",kbExists:"That layout is already in the list.",kbRemoved:"Selected layout removed from this panel.",kbNeedTwo:"Capture both keys first.",kbSaved:"Remapping rule saved.",kbCleared:"Profile cleared.",kbCaptureNow:"Press a key or key combination now…",kbCaptureDone:"Captured",kbCannotRemove:"At least one layout must remain.",kbProfileName:"ECSATERS keyboard profile",kbRemoveRule:"Remove",kbNoSelection:"Select a layout first."
 });
 Object.assign(translations.fa, {
- nav:["داشبورد","اطلاعات سیستم","پردازنده","رم","هارد و SSD","کارت گرافیک","مادربرد","شبکه","نمایشگر","صدا","باتری","سلامت سیستم","مرکز امنیت","کنترل کیبورد","اطلاعات چیپست","تنظیمات"],
+ nav:["داشبورد","اطلاعات سیستم","پردازنده","رم","هارد و SSD","کارت گرافیک","مادربرد","شبکه","نمایشگر","صدا","باتری","سلامت سیستم","مرکز امنیت","کنترل کیبورد","ماشین حساب","یادداشت‌ها","تبدیل‌کننده فایل","بازکننده فایل","مرورگر داخلی","نصب‌کننده فایل","حذف‌کننده فایل","اطلاعات چیپست","تنظیمات"],
  kbTitle:"مرکز کنترل کیبورد",kbDesc:"مدیریت چیدمان زبان‌های کیبورد و ساخت پروفایل تغییر عملکرد کلیدها.",kbLanguages:"زبان‌ها و چیدمان‌های کیبورد",kbCurrent:"چیدمان انتخاب‌شده در این پنل",kbSelectLayout:"انتخاب چیدمان",kbAdd:"افزودن به پنل",kbRemove:"حذف انتخاب‌شده",kbWindowsSettings:"باز کردن تنظیمات زبان ویندوز",kbLanguageNote:"فهرست بالا فقط فهرست ذخیره‌شده در همین پنل است. افزودن یا حذف از اینجا زبان را در ویندوز نصب یا حذف نمی‌کند. برای نصب چیدمان واقعی از تنظیمات ویندوز استفاده کن. میانبر Win + Space معمولاً زبان‌های نصب‌شده را جابه‌جا می‌کند.",kbRemapTitle:"بخش تغییر عملکرد کلیدها",kbRemapDesc:"دو کلید را ثبت کن؛ سپس انتخاب کن کلید اول به کلید دوم تبدیل شود یا جای دو کلید با هم عوض شود.",kbCaptureFirst:"ثبت کلید اول",kbCaptureSecond:"ثبت کلید دوم",kbWaiting:"یکی از دکمه‌های ثبت را بزن و سپس یک کلید یا ترکیب کلیدها را فشار بده.",kbReplace:"تبدیل کلید اول به دوم",kbSwap:"جابه‌جایی دو کلید با هم",kbNoMappings:"هنوز قانونی برای تغییر کلیدها ذخیره نشده است.",kbExport:"خروجی گرفتن از پروفایل (JSON)",kbClear:"پاک کردن پروفایل",kbRemapLimit:"نکته مهم: این قوانین فقط در پروفایل ECSATERS ذخیره می‌شوند. یک صفحه وب نمی‌تواند کلیدها را در تمام ویندوز کنترل کند یا چیدمان فیزیکی کیبورد را تغییر دهد. برای اعمال سراسری تغییرات از Microsoft PowerToys Keyboard Manager یا ابزار مخصوص ویندوز استفاده کن. فایل JSON خروجی، پروفایل ECSATERS است و فایل قابل ورود مستقیم به PowerToys نیست.",kbTesterTitle:"محیط آزمایش کیبورد",kbTesterDesc:"داخل کادر کلیک و تایپ کن تا کلیدهایی که مرورگر دریافت می‌کند آزمایش شوند. ممکن است میانبرهای مرورگر یا ویندوز پیش از رسیدن به این صفحه اجرا شوند.",kbLastKey:"آخرین کلید شناسایی‌شده",kbNotSet:"ثبت نشده",kbAdded:"چیدمان به فهرست پنل اضافه شد.",kbExists:"این چیدمان از قبل در فهرست وجود دارد.",kbRemoved:"چیدمان انتخاب‌شده از فهرست پنل حذف شد.",kbNeedTwo:"ابتدا هر دو کلید را ثبت کن.",kbSaved:"قانون تغییر کلید ذخیره شد.",kbCleared:"پروفایل پاک شد.",kbCaptureNow:"حالا یک کلید یا ترکیب کلیدها را فشار بده…",kbCaptureDone:"ثبت شد",kbCannotRemove:"حداقل یک چیدمان باید در فهرست باقی بماند.",kbProfileName:"پروفایل کیبورد ECSATERS",kbRemoveRule:"حذف",kbNoSelection:"ابتدا یک چیدمان انتخاب کن."
+});
+
+
+// Utility suite labels (English and Persian).
+Object.assign(translations.en,{
+ calcTitle:"Calculator",calcDesc:"A simple calculator that runs locally in this page.",calcNote:"Keyboard input is also supported when this page is active.",
+ notesTitle:"Notes",notesDesc:"Create and save notes in this browser.",saveNote:"Save note",newNote:"New note",notesLocal:"Notes are stored in this browser's local storage, not synced to other devices.",noteSaved:"Note saved.",noteDeleted:"Note removed from this panel.",noteEmpty:"Enter a title or note text first.",
+ converterTitle:"File Converter",converterDesc:"Drop a file here or choose it from your device. Available conversions depend on the file format.",dropConvert:"Drop a file here or click to choose",noFile:"No file selected.",convertTo:"Convert to",convertNow:"Convert and download",convertSelect:"Choose a file first.",convertUnsupported:"This source/target combination is not supported by the built-in local converter.",convertDone:"Conversion completed. Download started.",convertLimits:"Image conversions: PNG, JPEG and WebP. Text conversions: TXT, JSON, CSV, HTML and Markdown when the source is text. Other formats need dedicated codecs or trusted conversion software; unsupported conversions are not faked. Files are processed locally in your browser.",
+ viewerTitle:"File Viewer",viewerDesc:"Open supported files from your device or drag them into the drop area.",dropView:"Drop files here or click to choose",viewerUnsupported:"Preview is not supported for this file type. The file is selected but not executed.",
+ browserTitle:"Browser in Browser",browserDesc:"Open websites inside this panel when the website allows embedding.",browserGo:"Go",browserExternal:"Open new tab",browserBadUrl:"Enter a valid http:// or https:// address.",browserLimit:"Some sites block iframe embedding for security. If a site refuses to load, use Open new tab. This is an embedded web view, not a separate full browser or private network tunnel.",
+ installerTitle:"File Installer",installerDesc:"Inspect an installer package and get safe Windows installation guidance.",dropInstall:"Drop an installer file here or click to choose",noInstaller:"No installer selected.",openAppsSettings:"Open Windows Apps settings",installerLimit:"A webpage cannot execute or install EXE, MSI, MSIX or driver packages. ECSATERS can identify the selected file and guide you, but you must run trusted installers yourself in Windows. Never run unknown files; verify the publisher and scan the file with Microsoft Defender first.",
+ deleteTitle:"File Remover",deleteDesc:"Choose a folder, inspect its files, and remove a selected file only after confirmation.",chooseFolder:"Choose folder",noFolder:"No folder selected.",deleteLimit:"Folder access works in supported browsers (usually Chromium) and requires your permission. Deletion is permanent and does not use the Windows Recycle Bin. ECSATERS cannot browse or delete files without your explicit folder selection and permission.",deleteConfirm:"Permanently delete this file? This cannot be undone.",deleteDone:"File deleted.",deleteUnsupported:"This browser does not support folder access. Use File Explorer to delete files.",deleteFailed:"Could not delete this file. Check folder permission and try again."
+});
+Object.assign(translations.fa,{
+ calcTitle:"ماشین حساب",calcDesc:"ماشین حساب ساده با اجرای محلی در همین صفحه.",calcNote:"وقتی این صفحه فعال است، ورود عدد از صفحه‌کلید هم پشتیبانی می‌شود.",
+ notesTitle:"یادداشت‌ها",notesDesc:"یادداشت بساز و در همین مرورگر ذخیره کن.",saveNote:"ذخیره یادداشت",newNote:"یادداشت جدید",notesLocal:"یادداشت‌ها در حافظه همین مرورگر ذخیره می‌شوند و بین دستگاه‌ها همگام نیستند.",noteSaved:"یادداشت ذخیره شد.",noteDeleted:"یادداشت از این پنل حذف شد.",noteEmpty:"ابتدا عنوان یا متن یادداشت را وارد کن.",
+ converterTitle:"تبدیل‌کننده فایل",converterDesc:"فایل را بکش و اینجا رها کن یا از حافظه دستگاه انتخاب کن. نوع تبدیل به قالب فایل بستگی دارد.",dropConvert:"فایل را اینجا رها کن یا برای انتخاب کلیک کن",noFile:"فایلی انتخاب نشده است.",convertTo:"تبدیل به",convertNow:"تبدیل و دریافت فایل",convertSelect:"ابتدا یک فایل انتخاب کن.",convertUnsupported:"تبدیل این قالب مبدأ به قالب مقصد با مبدل داخلی و محلی پشتیبانی نمی‌شود.",convertDone:"تبدیل انجام شد و دریافت فایل آغاز شد.",convertLimits:"تبدیل تصویر: PNG، JPEG و WebP. تبدیل متن: TXT، JSON، CSV، HTML و Markdown در صورت متنی بودن فایل مبدأ. قالب‌های دیگر به کدک اختصاصی یا نرم‌افزار معتبر نیاز دارند؛ تبدیل غیرواقعی نمایش داده نمی‌شود. پردازش فایل‌ها داخل مرورگر انجام می‌شود.",
+ viewerTitle:"بازکننده فایل",viewerDesc:"فایل‌های پشتیبانی‌شده را از دستگاه باز کن یا داخل کادر رها کن.",dropView:"فایل‌ها را اینجا رها کن یا برای انتخاب کلیک کن",viewerUnsupported:"پیش‌نمایش این نوع فایل پشتیبانی نمی‌شود. فایل فقط انتخاب شده و اجرا نشده است.",
+ browserTitle:"مرورگر در مرورگر",browserDesc:"وب‌سایت‌ها را در همین پنل باز کن؛ به شرطی که اجازه نمایش در قاب داخلی را بدهند.",browserGo:"برو",browserExternal:"باز کردن در زبانه جدید",browserBadUrl:"یک نشانی معتبر با http:// یا https:// وارد کن.",browserLimit:"بعضی وب‌سایت‌ها به دلایل امنیتی نمایش در قاب داخلی را مسدود می‌کنند. اگر سایتی باز نشد از گزینه زبانه جدید استفاده کن. این قابلیت یک نمایشگر وب داخلی است، نه مرورگر مستقل کامل یا تونل شبکه خصوصی.",
+ installerTitle:"نصب‌کننده فایل",installerDesc:"فایل نصب را بررسی کن و راهنمای نصب امن ویندوز را ببین.",dropInstall:"فایل نصب را اینجا رها کن یا برای انتخاب کلیک کن",noInstaller:"فایل نصبی انتخاب نشده است.",openAppsSettings:"باز کردن تنظیمات برنامه‌های ویندوز",installerLimit:"صفحه وب نمی‌تواند فایل‌های EXE، MSI، MSIX یا درایور را اجرا یا نصب کند. ECSATERS می‌تواند فایل انتخاب‌شده را شناسایی و راهنمایی کند؛ اما نصب‌کننده معتبر را باید خودت در ویندوز اجرا کنی. فایل ناشناس را اجرا نکن؛ ناشر را بررسی و ابتدا با Microsoft Defender اسکن کن.",
+ deleteTitle:"حذف‌کننده فایل",deleteDesc:"یک پوشه انتخاب کن، فایل‌هایش را ببین و فقط پس از تأیید، فایل موردنظر را حذف کن.",chooseFolder:"انتخاب پوشه",noFolder:"پوشه‌ای انتخاب نشده است.",deleteLimit:"دسترسی به پوشه در مرورگرهای پشتیبانی‌شده (معمولاً Chromium) کار می‌کند و به اجازه تو نیاز دارد. حذف دائمی است و به سطل بازیافت ویندوز منتقل نمی‌شود. ECSATERS بدون انتخاب صریح پوشه و اجازه تو نمی‌تواند فایل‌ها را ببیند یا حذف کند.",deleteConfirm:"این فایل برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",deleteDone:"فایل حذف شد.",deleteUnsupported:"این مرورگر از دسترسی پوشه پشتیبانی نمی‌کند. برای حذف فایل از File Explorer استفاده کن.",deleteFailed:"حذف فایل انجام نشد. مجوز پوشه را بررسی و دوباره تلاش کن."
 });
 
 // Only Persian and English are supported in this version.
@@ -782,7 +883,7 @@ function applyTranslations(lang) {
   });
 
   navButtons.forEach((button, index) => {
-    const icon = ["▣", "◈", "▤", "▥", "▰", "▧", "▦", "⌁", "▣", "♫", "▰", "♡", "⛨", "⌨", "⬡", "⚙"][index] || "•";
+    const icon = ["▣", "◈", "▤", "▥", "▰", "▧", "▦", "⌁", "▣", "♫", "▰", "♡", "⛨", "⌨", "🧮", "▤", "⇄", "▧", "◎", "⬇", "▣", "⬡", "⚙"][index] || "•";
     const label = dictionary.nav?.[index] ?? translations.en.nav[index];
     button.textContent = `${icon} ${label}`;
   });
@@ -1328,6 +1429,61 @@ setStatus(
 updateSystemInfo();
 updateSystemHealth();
 updateDashboard();
+
+
+// ECSATERS Utility Suite
+(function initUtilities(){
+ const $=id=>document.getElementById(id);
+ const msg=k=>(translations[currentLanguage]||translations.en)[k]||translations.en[k]||k;
+ const fmtSize=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`;
+ const download=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)};
+ // Calculator: only arithmetic tokens are evaluated; no arbitrary code.
+ const display=$('calcDisplay');let expression='0';
+ const renderCalc=()=>{if(display)display.value=expression};
+ const calculate=()=>{try{if(!/^[0-9+\-*/().\s]+$/.test(expression))throw Error();const result=Function('"use strict";return ('+expression+')')();if(!Number.isFinite(result))throw Error();expression=String(Number(result.toPrecision(12)));}catch{expression='Error'}renderCalc()};
+ document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.calc;if(v==='clear')expression='0';else if(v==='back')expression=expression.length>1?expression.slice(0,-1):'0';else if(v==='equal'){calculate();return;}else if(expression==='Error')expression=v;else expression=expression==='0'&&/[0-9.]/.test(v)?v:expression+v;renderCalc()}));
+ document.addEventListener('keydown',e=>{if(!document.getElementById('calculator')?.classList.contains('active'))return;if(/^[0-9()+\-*/.]$/.test(e.key)){expression=expression==='0'?e.key:expression+e.key;renderCalc()}else if(e.key==='Enter'){e.preventDefault();calculate()}else if(e.key==='Backspace'){expression=expression.slice(0,-1)||'0';renderCalc()}else if(e.key==='Escape'){expression='0';renderCalc()}});
+ // Notes, local to this browser.
+ let notes=[];try{notes=JSON.parse(localStorage.getItem('ecsat_zk1100_notes')||'[]');if(!Array.isArray(notes))notes=[]}catch{}
+ let activeNote=null;const notesList=$('notesList');
+ const saveNotes=()=>{try{localStorage.setItem('ecsat_zk1100_notes',JSON.stringify(notes))}catch{$('notesStatus').textContent='Browser storage is unavailable or full.'}};
+ const renderNotes=()=>{if(!notesList)return;notesList.innerHTML='';notes.forEach(n=>{const row=document.createElement('div');row.className='file-item';const label=document.createElement('span');label.textContent=n.title||'(Untitled)';const actions=document.createElement('span');const open=document.createElement('button');open.className='tool-btn secondary';open.textContent='Open';open.onclick=()=>{$('noteTitle').value=n.title;$('noteBody').value=n.body;activeNote=n.id};const del=document.createElement('button');del.className='tool-btn danger';del.textContent='Delete';del.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);saveNotes();renderNotes();$('notesStatus').textContent=msg('noteDeleted')};actions.append(open,del);row.append(label,actions);notesList.append(row)})};
+ $('saveNote')?.addEventListener('click',()=>{const title=$('noteTitle').value.trim(),body=$('noteBody').value;if(!title&&!body){$('notesStatus').textContent=msg('noteEmpty');return}const item={id:activeNote||String(Date.now()),title,body,updatedAt:new Date().toISOString()};const i=notes.findIndex(x=>x.id===item.id);if(i>=0)notes[i]=item;else notes.unshift(item);activeNote=item.id;saveNotes();renderNotes();$('notesStatus').textContent=msg('noteSaved')});
+ $('newNote')?.addEventListener('click',()=>{activeNote=null;$('noteTitle').value='';$('noteBody').value='';$('notesStatus').textContent=''});renderNotes();
+ // Drag/drop helper
+ const wireDrop=(zone,input,onFile,multiple=false)=>{if(!zone||!input)return;zone.addEventListener('click',()=>input.click());zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});input.addEventListener('change',()=>{const f=multiple?Array.from(input.files||[]):input.files?.[0];if(f)onFile(f)});['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('dragover')}));['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('dragover')}));zone.addEventListener('drop',e=>{const files=Array.from(e.dataTransfer?.files||[]);if(files.length)onFile(multiple?files:files[0])})};
+ // Converter: actual image encoding and plain-text format conversion only.
+ let convertFile=null;const convertInfo=$('convertFileInfo'),convertStatus=$('convertStatus');
+ wireDrop($('convertDrop'),$('convertInput'),f=>{convertFile=f;convertInfo.textContent=`${f.name} · ${f.type||'unknown type'} · ${fmtSize(f.size)}`;convertStatus.textContent='';$('convertPreview').hidden=true});
+ $('convertRun')?.addEventListener('click',async()=>{if(!convertFile){convertStatus.textContent=msg('convertSelect');return}const target=$('convertFormat').value,ext=(convertFile.name.split('.').pop()||'').toLowerCase(),base=convertFile.name.replace(/\.[^.]+$/,'');
+ try{
+  if(['png','jpeg','webp'].includes(target)){
+   if(!convertFile.type.startsWith('image/'))throw Error('unsupported');
+   const bitmap=await createImageBitmap(convertFile);const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');if(target==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}ctx.drawImage(bitmap,0,0);bitmap.close?.();const mime=target==='jpeg'?'image/jpeg':`image/${target}`;const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.92));if(!blob)throw Error('unsupported');download(blob,`${base}.${target==='jpeg'?'jpg':target}`);const preview=$('convertPreview');preview.src=URL.createObjectURL(blob);preview.hidden=false;
+  }else if(['txt','json','csv','html','md'].includes(target)){
+   if(!(convertFile.type.startsWith('text/')||['txt','json','csv','html','htm','md','xml','log'].includes(ext)))throw Error('unsupported');
+   let text=await convertFile.text();if(target==='json'){const parsed=JSON.parse(text);text=JSON.stringify(parsed,null,2)}else if(target==='html'&&ext!=='html'&&ext!=='htm'){text='<!doctype html><html><head><meta charset="utf-8"><title>'+base.replace(/[&<>"']/g,'')+'</title></head><body><pre>'+text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</pre></body></html>'}else if(target==='md'&&ext==='html'){const doc=new DOMParser().parseFromString(text,'text/html');text=doc.body.innerText}
+   download(new Blob([text],{type:target==='html'?'text/html':'text/plain;charset=utf-8'}),`${base}.${target}`);
+  }else throw Error('unsupported');
+  convertStatus.textContent=msg('convertDone');
+ }catch(e){convertStatus.textContent=msg(e instanceof SyntaxError?'convertUnsupported':'convertUnsupported')}
+ });
+ // File viewer supports image, text, PDF and audio/video preview. Other formats are not executed.
+ let viewerUrls=[];const viewFiles=$('viewFiles'),viewPreview=$('viewPreview');
+ const showViewer=f=>{if(Array.isArray(f)){f.forEach(showViewer);return}const row=document.createElement('div');row.className='file-item';const label=document.createElement('span');label.textContent=`${f.name} · ${fmtSize(f.size)}`;const open=document.createElement('button');open.className='tool-btn secondary';open.textContent='Preview';open.onclick=()=>{viewerUrls.forEach(URL.revokeObjectURL);viewerUrls=[];viewPreview.innerHTML='';const url=URL.createObjectURL(f);viewerUrls.push(url);if(f.type.startsWith('image/')){const img=document.createElement('img');img.src=url;img.className='tool-preview';viewPreview.append(img)}else if(f.type==='application/pdf'){const frame=document.createElement('iframe');frame.src=url;frame.style='width:100%;height:560px;border:0';viewPreview.append(frame)}else if(f.type.startsWith('audio/')||f.type.startsWith('video/')){const media=document.createElement(f.type.startsWith('audio/')?'audio':'video');media.controls=true;media.src=url;media.className='tool-preview';viewPreview.append(media)}else if(f.type.startsWith('text/')||/\.(txt|json|csv|md|html?|xml|log)$/i.test(f.name)){const pre=document.createElement('pre');pre.style='white-space:pre-wrap;overflow-wrap:anywhere;background:#090909;padding:14px;border-radius:8px;max-height:520px;overflow:auto';f.text().then(t=>pre.textContent=t.slice(0,500000));viewPreview.append(pre)}else viewPreview.textContent=msg('viewerUnsupported')};row.append(label,open);viewFiles.append(row)};
+ wireDrop($('viewDrop'),$('viewInput'),showViewer,true);
+ // Embedded browser: URL validation, iframe restrictions are enforced by remote sites.
+ const goBrowser=()=>{let value=$('browserUrl').value.trim();try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw Error();$('browserFrame').src=u.href;$('browserUrl').value=u.href}catch{$('browserFrame').src='about:blank';$('browserUrl').setCustomValidity(msg('browserBadUrl'));$('browserUrl').reportValidity();$('browserUrl').setCustomValidity('')}};
+ $('browserGo')?.addEventListener('click',goBrowser);$('browserUrl')?.addEventListener('keydown',e=>{if(e.key==='Enter')goBrowser()});$('browserExternal')?.addEventListener('click',()=>{let value=$('browserUrl').value.trim();try{const u=new URL(value);if(['http:','https:'].includes(u.protocol))window.open(u.href,'_blank','noopener,noreferrer')}catch{goBrowser()}});goBrowser();
+ // Installer helper: inspect only; never executes the selected file.
+ wireDrop($('installDrop'),$('installInput'),f=>{const ext=f.name.split('.').pop().toLowerCase();const kinds={exe:'Windows executable',msi:'Windows Installer package',msix:'Windows app package',appx:'Windows app package',zip:'Compressed archive','7z':'Compressed archive',rar:'Compressed archive',inf:'Driver information file',sys:'Windows driver/system file'};$('installInfo').textContent=`${f.name} · ${kinds[ext]||'Unknown package type'} · ${fmtSize(f.size)} · ${f.type||'MIME type unavailable'}`});
+ $('installSettings')?.addEventListener('click',()=>{window.location.href='ms-settings:appsfeatures'});
+ // File remover: explicit directory picker, visible list, explicit confirmation.
+ let deleteDir=null;const delList=$('deleteFiles');
+ $('chooseDeleteFolder')?.addEventListener('click',async()=>{if(!window.showDirectoryPicker){$('deleteFolderStatus').textContent=msg('deleteUnsupported');return}try{deleteDir=await window.showDirectoryPicker({mode:'readwrite'});$('deleteFolderStatus').textContent=`Selected folder: ${deleteDir.name}`;await renderDeleteList()}catch(e){if(e.name!=='AbortError')$('deleteFolderStatus').textContent=msg('deleteFailed')}});
+ async function renderDeleteList(){if(!delList||!deleteDir)return;delList.innerHTML='';try{for await(const [name,handle] of deleteDir.entries()){if(handle.kind!=='file')continue;const row=document.createElement('div');row.className='file-item';const label=document.createElement('span');label.textContent=name;const del=document.createElement('button');del.className='tool-btn danger';del.textContent=msg('kbRemoveRule');del.onclick=async()=>{if(!window.confirm(`${msg('deleteConfirm')}\n\n${name}`))return;try{await deleteDir.removeEntry(name);$('deleteFolderStatus').textContent=msg('deleteDone');await renderDeleteList()}catch(e){$('deleteFolderStatus').textContent=msg('deleteFailed')}};row.append(label,del);delList.append(row)}}catch(e){$('deleteFolderStatus').textContent=msg('deleteFailed')}}
+})();
+
 </script>
 
 </body>
