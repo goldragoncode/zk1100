@@ -61,6 +61,13 @@ html[dir="rtl"] .topbar{direction:rtl}
 #health .health-warn{color:#e6b948!important}
 #health .health-bad{color:#ef8585!important}
 
+/* Security center */
+.security-result{background:#121212;border:1px solid #292929;border-radius:10px;padding:15px;margin:10px 0}
+.security-result h3{font-size:14px;margin-bottom:7px;color:#e4c16a}
+.security-result p{font-size:12px;line-height:1.8;color:#aaa;overflow-wrap:anywhere}
+.security-result .security-location{color:#d6aa39;margin-top:5px}
+.security-result.good{border-color:#35533a}.security-result.warn{border-color:#66501e}.security-result.bad{border-color:#713838}
+#securityFindings{margin-top:14px}
 /* Dashboard overview */
 .dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px;background:linear-gradient(115deg,#211a0b,#121212 68%);border:1px solid #59451b;border-radius:14px;margin:18px 0 22px}
 .hero-kicker{font-size:11px;letter-spacing:.12em;color:#c7a34a;font-weight:700}
@@ -161,6 +168,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <button class="nav" data-page="audio">♫ Audio</button>
 <button class="nav" data-page="battery">▰ Battery</button>
 <button class="nav" data-page="health">♡ System Health</button>
+<button class="nav" data-page="security">⛨ Security Center</button>
 <button class="nav" data-page="chipset">⬡ Chipset Info</button>
 <button class="nav" data-page="settings">⚙ Settings</button>
 </nav>
@@ -172,7 +180,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V1.8</div>
+<div class="version">ZK SERIES · GEN 01 · V1.9</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -475,6 +483,31 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 </div>
 </section>
 
+<!-- SECURITY CENTER -->
+<section class="page" id="security">
+<h1 data-i18n="securityTitle">Security Center</h1>
+<p class="desc" data-i18n="securityDesc">Browser-visible security checks. This is not a full antivirus scan.</p>
+<div class="dashboard-hero">
+ <div><div class="hero-kicker" data-i18n="securityKicker">ECSATERS SECURITY ANALYSIS</div><div class="hero-title" id="securityStatus">Not scanned</div><p class="hero-sub" id="securityLastScan">--</p></div>
+ <button class="action" type="button" id="runSecurityScan" data-i18n="runSecurityScan">Run Security Analysis</button>
+</div>
+<div class="component-grid">
+ <div class="component-card"><h3 data-i18n="securityChecks">CHECKS COMPLETED</h3><div class="value" id="securityChecksCount">0</div></div>
+ <div class="component-card"><h3 data-i18n="securityFindingsCount">FINDINGS</h3><div class="value" id="securityFindingsCountValue">0</div></div>
+ <div class="component-card"><h3 data-i18n="securityExternal">EXTERNAL RESOURCES</h3><div class="value" id="securityExternalCount">--</div></div>
+</div>
+<div class="section">
+ <h2 data-i18n="securityResults">Analysis Results</h2>
+ <p class="component-note" data-i18n="securityScope">The analysis checks this webpage's transport security, loaded resources, links and browser permissions. It cannot inspect Windows files, running processes, startup items, registry entries or other drives.</p>
+ <div id="securityFindings" aria-live="polite"><p class="component-note" data-i18n="securityNotRun">Run the analysis to see findings.</p></div>
+</div>
+<div class="section">
+ <h2 data-i18n="fullWindowsScan">Full Windows Malware Scan</h2>
+ <p class="component-note" data-i18n="fullWindowsScanText">For a real whole-device scan, use the built-in Microsoft Defender Antivirus in Windows Security. Open Start, search for Windows Security, select Virus & threat protection, then Scan options and Full scan. Review Protection history for detected items and follow Defender's recommended action.</p>
+ <p class="component-note" data-i18n="securityNoFalseClaims">ECSATERS does not claim that malware is absent based on a browser-only check.</p>
+</div>
+</section>
+
 <!-- CHIPSET -->
 <section class="page" id="chipset">
 <h1 data-i18n="chipsettitle">Chipset Information</h1>
@@ -574,7 +607,7 @@ button:"تغییر به انگلیسی",languageName:"فارسی",selectlanguage
 
 // Additional component-menu translations (English and Persian only).
 Object.assign(translations.en, {
- nav:["Dashboard","System Info","Processor","RAM","Storage","Graphics","Motherboard","Network","Display","Audio","Battery","System Health","Chipset Info","Settings"],
+ nav:["Dashboard","System Info","Processor","RAM","Storage","Graphics","Motherboard","Network","Display","Audio","Battery","System Health","Security Center","Chipset Info","Settings"],
  ramtitle:"RAM Memory",ramdesc:"Memory capacity and browser-reported information.",estimatedram:"Estimated Device RAM",ramdetails:"Memory Details",memoryclass:"Memory API Exposure",memoryused:"Used RAM",memoryfree:"Free RAM",memorytype:"RAM Type (DDR)",memorychannels:"Memory Channels",ramBrowserLimit:"The browser may expose only a rounded device-memory estimate. Used/free RAM, DDR generation, frequency and channel count are not available to ordinary web pages.",
  cpuidentity:"Processor Identification",cpuarchitecture:"Architecture",cpubit:"Instruction Set Bitness",vendor:"Vendor / Brand",cpuBrowserLimit:"Browsers expose logical core count and limited architecture hints only. Exact CPU model, clock speed, temperature and live utilization require a native system service.",
  storagetitle:"Storage Drives",storagedesc:"Disk and browser storage information.",browserstorageused:"Website Storage Used",browserstoragequota:"Website Storage Quota",drivedetails:"Drive Details",physicaldrive:"Physical Drive Model",drivetype:"Drive Type (SSD/HDD/NVMe)",filesystem:"File System",driveBrowserLimit:"Web pages cannot identify physical disk models, SSD/HDD type, partitions or the operating-system file system. Storage figures here belong only to this website's browser storage.",
@@ -586,7 +619,7 @@ Object.assign(translations.en, {
  batterydetailtitle:"Battery",batterydesc:"Battery status when supported by the browser.",batterydetails:"Battery Details",batterytime:"Time Remaining",batteryBrowserLimit:"Battery status is available only in some browsers. Battery health, cycle count and design capacity are not exposed by standard browser APIs."
 });
 Object.assign(translations.fa, {
- nav:["داشبورد","اطلاعات سیستم","پردازنده","رم","هارد و SSD","کارت گرافیک","مادربرد","شبکه","نمایشگر","صدا","باتری","سلامت سیستم","اطلاعات چیپست","تنظیمات"],
+ nav:["داشبورد","اطلاعات سیستم","پردازنده","رم","هارد و SSD","کارت گرافیک","مادربرد","شبکه","نمایشگر","صدا","باتری","سلامت سیستم","مرکز امنیت","اطلاعات چیپست","تنظیمات"],
  ramtitle:"حافظه RAM",ramdesc:"ظرفیت حافظه و اطلاعاتی که مرورگر گزارش می‌کند.",estimatedram:"حافظه تقریبی دستگاه",ramdetails:"جزئیات حافظه",memoryclass:"دسترسی مرورگر به اطلاعات RAM",memoryused:"RAM مصرف‌شده",memoryfree:"RAM آزاد",memorytype:"نوع RAM (DDR)",memorychannels:"کانال‌های حافظه",ramBrowserLimit:"مرورگر ممکن است فقط تخمینی گرد‌شده از حافظه دستگاه ارائه کند. مقدار RAM مصرف‌شده و آزاد، نسل DDR، فرکانس و تعداد کانال‌ها در صفحات وب معمولی قابل دریافت نیستند.",
  cpuidentity:"مشخصات شناسایی پردازنده",cpuarchitecture:"معماری",cpubit:"نوع معماری (بیت)",vendor:"سازنده / برند",cpuBrowserLimit:"مرورگر فقط تعداد هسته‌های منطقی و اطلاعات محدودی از معماری را ارائه می‌کند. مدل دقیق CPU، فرکانس، دما و میزان استفاده زنده به برنامه تشخیصی بومی سیستم نیاز دارند.",
  storagetitle:"درایوهای ذخیره‌سازی",storagedesc:"اطلاعات دیسک و فضای ذخیره‌سازی مرورگر.",browserstorageused:"فضای مصرف‌شده توسط سایت",browserstoragequota:"سقف فضای ذخیره‌سازی سایت",drivedetails:"جزئیات درایو",physicaldrive:"مدل فیزیکی هارد یا SSD",drivetype:"نوع درایو (SSD/HDD/NVMe)",filesystem:"سیستم فایل",driveBrowserLimit:"صفحات وب نمی‌توانند مدل فیزیکی دیسک، نوع SSD یا HDD، پارتیشن‌ها یا سیستم فایل ویندوز را شناسایی کنند. اعداد این بخش فقط مربوط به فضای ذخیره‌سازی همین سایت در مرورگر هستند.",
@@ -609,6 +642,14 @@ Object.assign(translations.fa, {
  healthchecks:"بررسی‌های تشخیصی", networkcheck:"اتصال اینترنت", storagecheck:"سقف فضای ذخیره‌سازی سایت", batterycheck:"سطح باتری", memorycheck:"تخمین حافظه دستگاه", graphicscheck:"پشتیبانی WebGL", lastscan:"آخرین بررسی", refreshhealth:"اجرای بررسی سلامت", healthlimits:"محدودیت‌های مهم",
  healthlimitations:"یک صفحه وب نمی‌تواند سلامت فیزیکی SSD یا HDD، فرسودگی باتری، دمای پردازنده، سرعت فن، مصرف دقیق RAM یا وضعیت مادربرد را با اطمینان اندازه‌گیری کند. این اطلاعات به برنامه تشخیصی بومی و مورداعتماد نیاز دارند. این پنل درصد سلامت ساختگی تولید نمی‌کند.",
  healthOnline:"متصل", healthOffline:"قطع", healthGood:"عادی", healthWarning:"نیازمند توجه", healthUnknown:"در دسترس نیست", healthNoBattery:"رابط باتری در دسترس نیست", healthNoStorage:"تخمین فضای ذخیره‌سازی در دسترس نیست", healthStorageLow:"مصرف فضای مرورگر بالاست", healthStorageOK:"مصرف فضای مرورگر در محدوده مجاز است", healthBatteryLow:"سطح باتری پایین است", healthBatteryOK:"سطح باتری مناسب است", healthMemoryEstimate:"حافظه تقریبی دستگاه", healthGraphicsOK:"WebGL در دسترس است", healthGraphicsNo:"WebGL در دسترس نیست", healthReportOK:"بررسی انجام شد. هیچ شاخص قابل‌دسترسی، مشکل بحرانی را نشان نمی‌دهد.", healthReportWarn:"بررسی انجام شد. موارد هشدار را بررسی کنید.", healthReportLimited:"بررسی با داده‌های محدود مرورگر انجام شد. سلامت کامل سخت‌افزار از طریق صفحه وب قابل تأیید نیست."
+});
+
+// Security Center labels (English and Persian only).
+Object.assign(translations.en, {
+ securityTitle:"Security Center",securityDesc:"Browser-visible security checks. This is not a full antivirus scan.",securityKicker:"ECSATERS SECURITY ANALYSIS",runSecurityScan:"Run Security Analysis",securityChecks:"CHECKS COMPLETED",securityFindingsCount:"FINDINGS",securityExternal:"EXTERNAL RESOURCES",securityResults:"Analysis Results",securityScope:"The analysis checks this webpage's transport security, loaded resources, links and browser permissions. It cannot inspect Windows files, running processes, startup items, registry entries or other drives.",securityNotRun:"Run the analysis to see findings.",fullWindowsScan:"Full Windows Malware Scan",fullWindowsScanText:"For a real whole-device scan, use the built-in Microsoft Defender Antivirus in Windows Security. Open Start, search for Windows Security, select Virus & threat protection, then Scan options and Full scan. Review Protection history for detected items and follow Defender's recommended action.",securityNoFalseClaims:"ECSATERS does not claim that malware is absent based on a browser-only check.",securitySafe:"No issue found in the checks this page can perform",securityLimited:"Analysis completed with browser limitations",securityInsecurePage:"This page is not using HTTPS. Avoid entering sensitive information here and use a trusted HTTPS copy of the site.",securityMixedContent:"An insecure HTTP resource was detected on this HTTPS page. Replace it with an HTTPS resource or remove it.",securityExternalScript:"This page loads a script from another origin. Confirm that you trust the provider and that the script is necessary.",securityNewTab:"A link opens a new tab without a protective rel attribute. Add rel=\"noopener noreferrer\".",securityPermission:"A browser permission is already granted. Review whether this site should retain that access in browser settings.",securityFormHttp:"A form sends data to an HTTP address. Change its destination to HTTPS before submitting sensitive data.",securityLocation:"Location",securityFix:"Suggested action",securityPermissionName:"Permission",securityScanTime:"Scan time",securityNoFindings:"No detectable issue was found in the limited checks. This is not proof that the device is malware-free.",securityUnknownPermission:"Permission status could not be checked by this browser."
+});
+Object.assign(translations.fa, {
+ securityTitle:"مرکز امنیت",securityDesc:"بررسی امنیتی موارد قابل مشاهده برای مرورگر؛ این بخش آنتی‌ویروس کامل نیست.",securityKicker:"تحلیل امنیتی ECSATERS",runSecurityScan:"اجرای تحلیل امنیتی",securityChecks:"تعداد بررسی‌ها",securityFindingsCount:"موارد قابل بررسی",securityExternal:"منابع خارجی",securityResults:"نتایج تحلیل",securityScope:"این تحلیل امنیت انتقال اطلاعات، منابع بارگذاری‌شده، پیوندها و مجوزهای مرورگر را بررسی می‌کند. امکان بررسی فایل‌های ویندوز، پردازش‌های در حال اجرا، برنامه‌های شروع خودکار، رجیستری یا درایوهای دیگر را ندارد.",securityNotRun:"برای مشاهده نتایج، تحلیل را اجرا کنید.",fullWindowsScan:"اسکن کامل بدافزار در ویندوز",fullWindowsScanText:"برای اسکن واقعی کل دستگاه، از Microsoft Defender Antivirus داخل Windows Security استفاده کن. منوی Start را باز کن، Windows Security را جست‌وجو کن، وارد Virus & threat protection شو، سپس Scan options و Full scan را انتخاب کن. برای مشاهده موارد شناسایی‌شده، Protection history را بررسی کن و اقدام پیشنهادی Defender را انجام بده.",securityNoFalseClaims:"ECSATERS بر اساس بررسی محدود مرورگر ادعا نمی‌کند که دستگاه عاری از بدافزار است.",securitySafe:"در بررسی‌های قابل انجام این صفحه، موردی پیدا نشد",securityLimited:"تحلیل انجام شد؛ داده‌های مرورگر محدود هستند",securityInsecurePage:"این صفحه از HTTPS استفاده نمی‌کند. اطلاعات حساس را در این صفحه وارد نکن و از نسخه معتبر HTTPS استفاده کن.",securityMixedContent:"یک منبع HTTP ناامن در این صفحه HTTPS پیدا شد. نشانی آن را به HTTPS تغییر بده یا منبع را حذف کن.",securityExternalScript:"این صفحه اسکریپتی از یک مبدأ دیگر بارگذاری می‌کند. معتبر بودن ارائه‌دهنده و ضرورت اسکریپت را بررسی کن.",securityNewTab:"یک پیوند بدون ویژگی محافظتی مناسب در زبانه جدید باز می‌شود. ویژگی rel=\"noopener noreferrer\" را اضافه کن.",securityPermission:"یکی از مجوزهای مرورگر از قبل فعال است. در تنظیمات مرورگر بررسی کن که آیا این سایت واقعاً به این دسترسی نیاز دارد.",securityFormHttp:"یک فرم اطلاعات را به نشانی HTTP می‌فرستد. پیش از ارسال اطلاعات حساس، مقصد را به HTTPS تغییر بده.",securityLocation:"محل",securityFix:"راهکار پیشنهادی",securityPermissionName:"مجوز",securityScanTime:"زمان تحلیل",securityNoFindings:"در بررسی‌های محدود، مشکل قابل تشخیصی پیدا نشد؛ این نتیجه ثابت نمی‌کند که دستگاه از بدافزار پاک است.",securityUnknownPermission:"این مرورگر امکان بررسی وضعیت این مجوز را نداد."
 });
 
 // Dashboard labels (English and Persian).
@@ -761,6 +802,30 @@ function formatBytes(bytes) {
   return `${value.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
 }
 
+async function detectOSAccurate(ua, platform) {
+  const base = detectOS(ua, platform);
+  const isWindows = /Windows/i.test(`${platform || ""} ${ua || ""}`);
+  if (!isWindows) return base;
+  let platformVersion = "";
+  try {
+    const data = navigator.userAgentData;
+    if (data?.getHighEntropyValues) {
+      const values = await data.getHighEntropyValues(["platformVersion"]);
+      platformVersion = String(values.platformVersion || "");
+    }
+  } catch {}
+  const major = Number(platformVersion.split(".")[0]);
+  if (platformVersion && Number.isFinite(major)) {
+    if (major >= 13) return {name:"Windows", version: currentLanguage === "fa" ? "11 (تشخیص از اطلاعات تکمیلی مرورگر)" : "11 (Client Hints)"};
+    if (major >= 10) return {name:"Windows", version: currentLanguage === "fa" ? "10 (تشخیص از اطلاعات تکمیلی مرورگر)" : "10 (Client Hints)"};
+  }
+  const nt = (String(ua || "").match(/Windows NT ([0-9.]+)/i) || [])[1] || "";
+  const legacy = {"6.3":"8.1","6.2":"8","6.1":"7","6.0":"Vista","5.1":"XP"};
+  if (legacy[nt]) return {name:"Windows", version:legacy[nt]};
+  if (nt === "10.0") return {name:"Windows", version:currentLanguage === "fa" ? "10 یا 11 (نسخه دقیق توسط مرورگر مخفی شده)" : "10 or 11 (exact version hidden by browser)"};
+  return {name:"Windows", version:currentLanguage === "fa" ? "نسخه نامشخص" : "Version unknown"};
+}
+
 async function updateSystemInfo() {
   const nav = navigator;
   const ua = nav.userAgent || "";
@@ -772,27 +837,10 @@ async function updateSystemInfo() {
   }
   const platform = uaData?.platform || nav.platform || "";
   const browser = detectBrowser(ua);
-  let osInfo = detectOS(ua, platform);
+  let osInfo = await detectOSAccurate(ua, platform);
   const deviceType = detectDeviceType(ua);
   const unavailable = getUnavailableText();
   const hidden = currentLanguage === "fa" ? "توسط مرورگر اعلام نمی‌شود" : "Not exposed by browser";
-
-  // Windows UA strings commonly report NT 10.0 for both Windows 10 and 11.
-  // Prefer Chromium Client Hints platformVersion; never guess if it is absent.
-  if (/Windows/i.test(`${platform} ${ua}`)) {
-    const pv = String(high.platformVersion || "");
-    const major = Number(pv.split(".")[0]);
-    if (pv && Number.isFinite(major)) {
-      if (major >= 13) osInfo = {name:"Windows", version: currentLanguage === "fa" ? "11 (تشخیص از Client Hints)" : "11 (Client Hints)"};
-      else if (major >= 10) osInfo = {name:"Windows", version: currentLanguage === "fa" ? "10 (تشخیص از Client Hints)" : "10 (Client Hints)"};
-      else osInfo = {name:"Windows", version:pv};
-    } else {
-      const nt = (ua.match(/Windows NT ([0-9.]+)/i) || [])[1] || "";
-      const map = {"10.0":"" ,"6.3":"8.1","6.2":"8","6.1":"7","6.0":"Vista","5.1":"XP"};
-      if (nt && map[nt]) osInfo.version = map[nt];
-      else if (nt === "10.0") osInfo.version = currentLanguage === "fa" ? "10 یا 11 (نسخه دقیق مخفی است)" : "10 or 11 (exact version hidden)";
-    }
-  }
 
   systemValue("sysDeviceType", deviceType);
   systemValue("sysDeviceTypeDetail", deviceType);
@@ -1013,7 +1061,7 @@ async function updateSystemHealth(){
 async function updateDashboard(){
  const fa=currentLanguage==="fa", nav=navigator, ua=nav.userAgent||"";
  const platform=nav.userAgentData?.platform||nav.platform||"";
- const os=detectOS(ua,platform), browser=detectBrowser(ua);
+ const os=await detectOSAccurate(ua,platform), browser=detectBrowser(ua);
  const unavailable=getUnavailableText();
  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=(value===undefined||value===null||value==="")?unavailable:String(value);};
  const device=detectDeviceType(ua);
@@ -1039,6 +1087,63 @@ async function updateDashboard(){
  put("dashOverall",nav.onLine?(fa?"وضعیت مرورگر عادی":"Browser status normal"):(fa?"اتصال شبکه قطع است":"Network is offline"));
  const now=new Date();put("dashUpdated",`${fa?"آخرین به‌روزرسانی":"Last updated"}: ${now.toLocaleString(fa?"fa-IR":"en-US")}`);
 }
+
+function addSecurityFinding(container, severity, title, detail, location, fix){
+ const card=document.createElement("article");card.className=`security-result ${severity}`;
+ const h=document.createElement("h3");h.textContent=title;card.appendChild(h);
+ const d=document.createElement("p");d.textContent=detail;card.appendChild(d);
+ const l=document.createElement("p");l.className="security-location";l.textContent=`${healthText("securityLocation")}: ${location}`;card.appendChild(l);
+ const f=document.createElement("p");f.textContent=`${healthText("securityFix")}: ${fix}`;card.appendChild(f);
+ container.appendChild(card);
+}
+async function runSecurityAnalysis(){
+ const fa=currentLanguage==="fa";
+ const root=document.getElementById("securityFindings"); if(!root)return;
+ root.replaceChildren();
+ let checks=0, findings=0, external=0;
+ const add=(severity,title,detail,location,fix)=>{findings++;addSecurityFinding(root,severity,title,detail,location,fix);};
+ checks++;
+ if(location.protocol!=="https:" && location.protocol!=="file:" && location.hostname!=="localhost" && location.hostname!=="127.0.0.1"){
+  add("bad",healthText("securityInsecurePage"),healthText("securityInsecurePage"),location.href,fa?"سایت را روی HTTPS معتبر میزبانی کن.":"Host the site over valid HTTPS.");
+ }
+ const scripts=[...document.scripts].filter(x=>x.src);
+ external=scripts.filter(x=>{try{return new URL(x.src,location.href).origin!==location.origin}catch{return false}}).length;
+ checks++;
+ for(const script of scripts){
+  let u;try{u=new URL(script.src,location.href)}catch{continue}
+  if(location.protocol==="https:"&&u.protocol==="http:") add("bad",healthText("securityMixedContent"),u.href,`script[src] → ${u.href}`,fa?"نشانی منبع را HTTPS کن یا اسکریپت را حذف کن.":"Use HTTPS or remove the script.");
+  else if(u.origin!==location.origin) add("warn",healthText("securityExternalScript"),u.href,`script[src] → ${u.href}`,fa?"منبع را دستی اعتبارسنجی و در صورت عدم نیاز حذف کن.":"Verify the provider and remove it if unnecessary.");
+ }
+ checks++;
+ [...document.querySelectorAll('a[target="_blank"]')].forEach((a,i)=>{
+  if(!/(^|\s)noopener(\s|$)/i.test(a.rel)&&!/(^|\s)noreferrer(\s|$)/i.test(a.rel)) add("warn",healthText("securityNewTab"),a.href||"(empty href)",`a[target=_blank] #${i+1}`,`Add rel="noopener noreferrer" to this link.`);
+ });
+ checks++;
+ [...document.forms].forEach((form,i)=>{
+  const action=form.getAttribute("action")||location.href;
+  let u;try{u=new URL(action,location.href)}catch{return}
+  if(u.protocol==="http:"&&location.protocol==="https:") add("bad",healthText("securityFormHttp"),u.href,`form #${i+1} → action="${action}"`,fa?"مقصد فرم را به HTTPS تغییر بده.":"Change the form destination to HTTPS.");
+ });
+ checks++;
+ let permissionApi=!!navigator.permissions?.query;
+ if(permissionApi){
+  for(const name of ["camera","microphone","geolocation","notifications"]){
+   try{const result=await navigator.permissions.query({name});if(result.state==="granted")add("warn",healthText("securityPermission"),`${name}: granted`,`${name} permission`,fa?"اگر لازم نیست، دسترسی این سایت را از تنظیمات مجوزهای مرورگر لغو کن.":"Revoke this site's permission in browser settings if it is not needed.");}
+   catch{}
+  }
+ }
+ checks++;
+ const status=document.getElementById("securityStatus");
+ if(status)status.textContent=findings?(fa?`${findings} مورد برای بررسی`:`${findings} item(s) to review`):healthText("securitySafe");
+ const count=document.getElementById("securityChecksCount");if(count)count.textContent=String(checks);
+ const fc=document.getElementById("securityFindingsCountValue");if(fc)fc.textContent=String(findings);
+ const ec=document.getElementById("securityExternalCount");if(ec)ec.textContent=String(external);
+ const last=document.getElementById("securityLastScan");if(last)last.textContent=`${healthText("securityScanTime")}: ${new Date().toLocaleString(fa?"fa-IR":"en-US")}`;
+ if(!findings){const p=document.createElement("p");p.className="component-note";p.textContent=healthText("securityNoFindings");root.appendChild(p);}
+ const note=document.createElement("p");note.className="component-note";note.textContent=healthText("securityLimited");root.appendChild(note);
+}
+const securityScanButton=document.getElementById("runSecurityScan");
+if(securityScanButton)securityScanButton.addEventListener("click",runSecurityAnalysis);
 
 const refreshHealthButton=document.getElementById("refreshHealth");
 if(refreshHealthButton) refreshHealthButton.addEventListener("click",updateSystemHealth);
