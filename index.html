@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ECSATERS ZK1100</title>
+<title>ECSATERS ZK1100 · V3.2 Final Edition</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -208,14 +208,101 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 .process-metric strong{display:block;color:#e8c568;font-size:18px;margin-top:5px}
 @media(max-width:560px){#codeEditor{min-height:340px!important;font-size:12px!important}.process-metric{min-width:0}}
 
+
+/* V3.0 Theme Studio overrides */
+:root{--ecsat-bg:#090909;--ecsat-panel:#121212;--ecsat-accent:#d6aa39;--ecsat-text:#eeeeee;--ecsat-muted:#999999}
+body{background:var(--ecsat-bg);color:var(--ecsat-text)}
+.sidebar,.card,.section,.tool-box,.tool-panel{background-color:var(--ecsat-panel)}
+.logo,.topbar span,.section h2,.value,.status{color:var(--ecsat-accent)}
+.nav:hover,.nav.active{background:color-mix(in srgb,var(--ecsat-accent) 18%,var(--ecsat-panel));color:var(--ecsat-accent)}
+.action,.tool-btn:not(.secondary){background:var(--ecsat-accent);border-color:var(--ecsat-accent)}
+.desc,.small,.tool-note,.nav-title{color:var(--ecsat-muted)}
+
+
+/* V3.2: final utility modules */
+.key-tester-board{display:grid;grid-template-columns:repeat(10,minmax(34px,1fr));gap:7px;margin-top:14px}
+.key-cap{min-height:42px;border:1px solid #55431c;border-radius:7px;background:#171717;color:#ddd;padding:7px 3px;font-size:12px;overflow:hidden}
+.key-cap.pressed{background:#d6aa39;color:#111;border-color:#f4d477;transform:translateY(1px)}
+.key-cap.wide{grid-column:span 2}
+.key-cap.xwide{grid-column:span 4}
+.key-cap.space{grid-column:span 5}
+.kb-last{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kb-chip{background:#252014;border:1px solid #5a471d;border-radius:7px;padding:8px 11px;color:#e8c66f}
+.backup-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.backup-stat{padding:13px;border:1px solid #393027;border-radius:9px;background:#141414}
+.backup-stat strong{display:block;color:#e6bd58;font-size:20px;margin-top:5px}
+.update-step{padding:12px;border:1px solid #383027;border-radius:9px;margin:8px 0;background:#141414}
+@media(max-width:700px){.key-tester-board{grid-template-columns:repeat(5,minmax(34px,1fr))}}
+
+/* V3.2 visual polish */
+:root{--ecs-gold:#d6aa39;--ecs-glow:rgba(214,170,57,.22)}
+body{background:radial-gradient(ellipse at 80% 0%,rgba(125,87,17,.10),transparent 38%),#090909}
+.sidebar{box-shadow:8px 0 35px rgba(0,0,0,.22)}
+.logo{text-shadow:0 0 18px rgba(214,170,57,.25);letter-spacing:.5px}
+.nav{position:relative;overflow:hidden}
+.nav:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--ecs-gold);transform:scaleY(0);transition:transform .25s}
+.nav:hover:before,.nav.active:before{transform:scaleY(1)}
+.card,.section,.tool-box{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.tool-box:hover{transform:translateY(-2px);border-color:#66501f;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.tool-btn,.dash-link{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.tool-btn:hover,.dash-link:hover{filter:brightness(1.12);box-shadow:0 0 18px var(--ecs-glow)}
+.tool-btn:active,.dash-link:active{transform:scale(.97)}
+.page.active{animation:pageEnter .42s cubic-bezier(.2,.75,.25,1)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(13px) scale(.995);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.topbar{align-items:center}
+.power-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.power-btn{border:1px solid #614b1c;border-radius:8px;padding:9px 13px;background:#17130a;color:#e9c66e;cursor:pointer;font-weight:700;transition:.2s}
+.power-btn:hover{background:#30230c;box-shadow:0 0 18px var(--ecs-glow);transform:translateY(-1px)}
+.power-btn.danger{border-color:#63302b;color:#ff9c8e;background:#1d1110}
+.power-screen{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#241b0b 0%,#0b0b0b 48%,#030303 100%);color:#f5e5b5;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.power-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.boot-panel{width:min(560px,90vw);text-align:center;padding:38px 30px;border:1px solid rgba(214,170,57,.32);border-radius:22px;background:rgba(12,12,12,.78);box-shadow:0 25px 90px rgba(0,0,0,.65),0 0 55px rgba(214,170,57,.08);backdrop-filter:blur(14px)}
+.boot-orbit{width:112px;height:112px;border:1px solid rgba(214,170,57,.35);border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;position:relative;animation:orbitSpin 8s linear infinite;box-shadow:0 0 35px rgba(214,170,57,.12),inset 0 0 25px rgba(214,170,57,.08)}
+.boot-orbit:before,.boot-orbit:after{content:"";position:absolute;border:1px solid rgba(214,170,57,.45);border-radius:50%;inset:12px;transform:rotate(-28deg) scaleX(1.55)}
+.boot-orbit:after{inset:25px;transform:rotate(48deg) scaleX(1.8);border-color:rgba(255,225,151,.28)}
+.boot-core{font-size:35px;color:#f2cb68;text-shadow:0 0 22px rgba(242,203,104,.6);animation:corePulse 1.8s ease-in-out infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes corePulse{50%{transform:scale(1.13);text-shadow:0 0 32px rgba(242,203,104,.9)}}
+.boot-brand{font-size:12px;letter-spacing:5px;color:#b9974b;margin-bottom:9px}
+.boot-title{font-size:clamp(23px,5vw,31px);font-weight:800;letter-spacing:1px;margin-bottom:9px}
+.boot-subtitle{font-size:12px;color:#a89b7c;margin-bottom:26px}
+.boot-track{height:5px;background:#282216;border-radius:99px;overflow:hidden;margin:0 auto 13px;max-width:390px}
+.boot-progress{height:100%;width:0;background:linear-gradient(90deg,#8f681c,#f5d47d,#b98726);border-radius:99px;box-shadow:0 0 18px rgba(245,212,125,.5)}
+.boot-status{font-size:12px;color:#c8b887;min-height:18px}
+.boot-percent{font-size:11px;color:#8e805f;margin-top:8px;font-variant-numeric:tabular-nums}
+.boot-power-on{display:none;margin-top:24px;border:1px solid #98752d;border-radius:9px;padding:11px 20px;background:#241b0b;color:#f5d47d;cursor:pointer;font-weight:bold}
+.power-screen.is-shutdown .boot-orbit,.power-screen.is-shutdown .boot-track,.power-screen.is-shutdown .boot-percent{display:none}
+.power-screen.is-shutdown .boot-power-on{display:inline-block}
+.power-screen.is-shutdown .boot-status{margin-top:16px;color:#d4bd82}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:18px 0}
+.about-card{background:#14120d;border:1px solid #3b301a;border-radius:12px;padding:17px}
+.about-card h3{font-size:14px;color:#e5c16b;margin-bottom:9px}
+.about-card p,.about-card li{font-size:12px;color:#bdb6a5;line-height:1.85}
+.about-card ul{padding-inline-start:18px}
+.about-callout{border-inline-start:3px solid #d6aa39;padding:13px 15px;background:#17140d;border-radius:8px;color:#d5c69e;font-size:12px;line-height:1.9;margin:15px 0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:700px){.power-actions{width:100%}.power-btn{flex:1}.boot-panel{padding:30px 18px}}
+
 </style>
 </head>
 
 <body>
+<div class="power-screen" id="ecsPowerScreen" role="dialog" aria-modal="true" aria-label="ECSATERS startup screen">
+ <div class="boot-panel">
+  <div class="boot-orbit"><div class="boot-core">✦</div></div>
+  <div class="boot-brand">GOLD DRAGON PRESENTS</div>
+  <div class="boot-title">ECSATERS <span style="color:#e7bd55">ZK1100</span></div>
+  <div class="boot-subtitle" id="bootSubtitle">NEXT-GENERATION CHIPSET INTERFACE</div>
+  <div class="boot-track"><div class="boot-progress" id="bootProgress"></div></div>
+  <div class="boot-status" id="bootStatus" aria-live="polite">Initializing system interface...</div>
+  <div class="boot-percent" id="bootPercent">0% · STARTING</div>
+  <button class="boot-power-on" type="button" id="bootPowerOn">⏻ Power on ECSATERS</button>
+ </div>
+</div>
 
 <aside class="sidebar">
 <div class="logo">GOLD DRAGON</div>
-<div class="sublogo">ECSATERS ZK1100 CONTROL · V2.9</div>
+<div class="sublogo">ECSATERS ZK1100 CONTROL · V3.2</div>
 <div class="nav-title" data-i18n="menu">MAIN MENU</div>
 
 <nav>
@@ -244,6 +331,7 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 <button class="nav" data-page="chipset">⬡ Chipset Info</button>
 <button class="nav" data-page="about">ⓘ About</button>
 <button class="nav" data-page="settings">⚙ Settings</button>
+<button class="nav" data-page="themestudio">🎨 Theme Studio</button>
 <button class="nav" data-page="shortcuts">⌘ Shortcut Bank</button>
 <button class="nav" data-page="monitor">◉ System Monitor</button>
 <button class="nav" data-page="benchmark">▥ Hardware Benchmark</button>
@@ -257,6 +345,9 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 <button class="nav" data-page="loganalyzer">▤ Log Analyzer</button>
 <button class="nav" data-page="designtoolkit">◉ Design Toolkit</button>
 <button class="nav" data-page="processexplorer">▥ Process Explorer</button>
+<button class="nav" data-page="keyboardtester">⌨ Keyboard Tester</button>
+<button class="nav" data-page="backupmanager">▣ Backup Manager</button>
+<button class="nav" data-page="updatecenter">↻ Update Center</button>
 </nav>
 
 <div class="footer">GOLD DRAGON © 2026</div>
@@ -266,7 +357,11 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V2.9</div>
+<div class="power-actions">
+ <div class="version">ZK SERIES · GEN 01 · V3.2</div>
+ <button class="power-btn" type="button" id="chipsetRestart" title="Restart ECSATERS interface">⟳ Restart</button>
+ <button class="power-btn danger" type="button" id="chipsetShutdown" title="Shut down ECSATERS interface">⏻ Shut down</button>
+</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -604,7 +699,7 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 <div class="info"><span data-i18n="series">Series</span><span>ZK</span></div>
 <div class="info"><span data-i18n="model">Model</span><span>ZK1100</span></div>
 <div class="info"><span data-i18n="generation">Generation</span><span>GEN 01</span></div>
-<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V2.5</span></div>
+<div class="info"><span data-i18n="softwareversion">Software Version</span><span>V3.0</span></div>
 <div class="info"><span data-i18n="category">Category</span><span data-i18n="systemintelligence">System Intelligence</span></div>
 <div class="info"><span data-i18n="connectiontype">Connection</span><span>USB-C</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -926,17 +1021,50 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 <section class="page" id="processexplorer"><h1 data-v29="processTitle">Process Explorer</h1><p class="desc" data-v29="processDesc">Inspect this browser tab's available performance and resource information.</p>
 <div class="tool-box"><div class="tool-grid" id="processMetrics"></div><button class="tool-btn" id="processRefresh">Refresh browser diagnostics</button><h2 data-v29="processResourcesTitle">Page resources</h2><div class="file-list" id="processResources"></div><p class="tool-note" data-v29="processLimit">A normal webpage cannot enumerate or terminate Windows/Linux/macOS processes. This tool only shows browser-exposed page resource timings and memory estimates when available; it is not a native Task Manager.</p></div></section>
 
+<!-- THEME STUDIO -->
+<section class="page" id="themestudio">
+<h1>Theme Studio</h1>
+<p class="desc">Customize the ECSATERS interface colors. Your theme is saved in this browser and can be restored to the original black-and-gold look at any time.</p>
+<div class="tool-grid">
+ <div class="tool-box"><h2>Accent color</h2><input type="color" id="themeAccent" value="#d6aa39"><p class="tool-note">Buttons, highlights and active menu items.</p></div>
+ <div class="tool-box"><h2>Page background</h2><input type="color" id="themeBackground" value="#090909"><p class="tool-note">Main application background.</p></div>
+ <div class="tool-box"><h2>Panel color</h2><input type="color" id="themePanel" value="#121212"><p class="tool-note">Cards, panels and sidebar.</p></div>
+ <div class="tool-box"><h2>Text color</h2><input type="color" id="themeText" value="#eeeeee"><p class="tool-note">Primary text across the application.</p></div>
+ <div class="tool-box"><h2>Secondary text</h2><input type="color" id="themeMuted" value="#999999"><p class="tool-note">Descriptions and less prominent labels.</p></div>
+ </div>
+ <div class="tool-box"><h2>Theme preview</h2><div id="themePreview" style="padding:20px;border-radius:10px;background:#121212;color:#eee;border:1px solid #d6aa39"><strong>ECSATERS ZK1100</strong><p style="margin:10px 0">Preview of your selected theme.</p><button type="button" class="tool-btn">Sample action</button></div>
+ <div class="kb-row" style="margin-top:16px"><button class="tool-btn" id="themeApply">Apply theme</button><button class="tool-btn secondary" id="themeReset">Reset to Default</button></div><div class="tool-status" id="themeStatus" aria-live="polite">Original black-and-gold theme is active.</div>
+ <p class="tool-note">Theme colors affect only the ECSATERS webpage, not Windows, Linux or macOS system-wide appearance.</p></div>
+</section>
+
 <!-- ABOUT -->
 <section class="page" id="about">
 <h1 data-i18n="aboutTitle">About ECSATERS ZK1100</h1>
-<p class="desc" data-i18n="aboutDesc">Application information and capabilities.</p>
+<p class="desc" data-i18n="aboutDesc">The story, architecture, features and technical scope of the ZK1100 platform.</p>
 <div class="section">
- <div class="info"><span data-i18n="aboutName">Application</span><span>ECSATERS ZK1100</span></div>
- <div class="info"><span data-i18n="version">Version</span><span>2.9</span></div>
- <div class="info"><span data-i18n="aboutDeveloper">Developer / Brand</span><span>GOLD DRAGON</span></div>
- <div class="info"><span data-i18n="aboutType">Application type</span><span data-i18n="aboutTypeValue">Browser-based local utility suite</span></div>
- <p class="tool-note" data-i18n="aboutLimit">ECSATERS ZK1100 is currently a browser-based interface. It does not directly connect to a physical chipset or access all Windows hardware and system functions. Features depend on browser support and permissions.</p>
+ <div class="info"><span>Product</span><strong>ECSATERS ZK1100</strong></div>
+ <div class="info"><span>Release</span><strong>V3.2 · FINAL EDITION</strong></div>
+ <div class="info"><span>Developer / Brand</span><strong>GOLD DRAGON</strong></div>
+ <div class="info"><span>Platform family</span><strong>ZK Series · Generation 01</strong></div>
+ <div class="info"><span>Application type</span><strong>Standalone browser-based interface</strong></div>
 </div>
+<div class="about-callout"><strong>فارسی:</strong> ECSATERS ZK1100 یک محیط مدیریتی و ابزارهای نرم‌افزاری با هویت بصری اختصاصی GOLD DRAGON است. این نسخه نهایی شامل داشبورد، ابزارهای بررسی اطلاعات قابل‌دسترسی مرورگر، ابزارهای مهندسی، مدیریت فایل‌های انتخاب‌شده، سازگاری قطعات، محیط کدنویسی و ابزارهای مدیریتی است.
+<br><strong>English:</strong> ECSATERS ZK1100 is a GOLD DRAGON-branded control interface that brings system insights, engineering utilities, hardware-planning tools and browser-based workspace features into one application.</div>
+<div class="about-grid">
+ <article class="about-card"><h3>01 · System & Hardware</h3><ul><li>System overview and browser-reported device information</li><li>Processor, memory, storage, graphics, motherboard, display, audio and network sections</li><li>System health, security overview and chipset identity panel</li><li>Hardware compatibility planner with selected component and game estimates</li></ul></article>
+ <article class="about-card"><h3>02 · Engineering & Development</h3><ul><li>Code Studio with HTML, CSS, JavaScript and JSON preview workflows</li><li>Engineering calculator and file-integrity hashing tools</li><li>Log analysis, design utilities and hardware benchmark experiments</li><li>Keyboard tester and configurable shortcut reference</li></ul></article>
+ <article class="about-card"><h3>03 · Files & Productivity</h3><ul><li>Notes, calculator, file viewer and selected-format converter</li><li>Video audio capture where browser codecs permit</li><li>File installer guidance and user-selected file management</li><li>Local settings backup and restore, theme studio and update information</li></ul></article>
+ <article class="about-card"><h3>04 · Interface & Control</h3><ul><li>Animated 12-second startup sequence</li><li>Restart and simulated shutdown / power-on controls</li><li>Responsive navigation, page transitions and dark-gold visual theme</li><li>English and Persian interface support where translations are provided</li></ul></article>
+</div>
+<div class="section">
+ <h2>Technical scope & transparency</h2>
+ <p class="tool-note">ECSATERS ZK1100 in this release is a standalone HTML application running inside a web browser. It does not physically connect to, control, reset or power off a real chipset, motherboard or computer. The Restart and Shut down buttons control only this webpage's simulated interface state.</p>
+ <p class="tool-note">Browser security restrictions prevent this application from reading every hardware sensor, exact CPU/GPU temperature, fan speed, full operating-system process list, disk SMART data or all installed software. Any unavailable readings are shown as unavailable or estimated rather than presented as verified hardware measurements.</p>
+ <p class="tool-note">Compatibility results and game performance figures are planning estimates based on the built-in component database. They are not guaranteed compatibility certifications or measured FPS results. File operations require user selection and browser permission; the app cannot silently access the whole computer.</p>
+ <p class="tool-note">Backups cover ECSATERS settings stored in this browser only. The Update Center provides manual update guidance; automatic online updates require a separately configured release server. Keep independent copies of important files.</p>
+</div>
+<div class="about-callout"><strong>GOLD DRAGON</strong> · Built around the idea of bringing useful system tools, engineering workflows and a distinctive chipset-inspired interface together in one place.<br>
+<strong>فارسی:</strong> این برنامه یک شبیه‌ساز رابط مدیریتی و مجموعه ابزار است؛ نه فریمور، درایور یا کنترلر سخت‌افزاری واقعی چیپست.</div>
 </section>
 
 <!-- BROWSER IN BROWSER -->
@@ -965,7 +1093,7 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 <h2 data-i18n="application">Application</h2>
 <div class="info"><span data-i18n="applicationname">Application Name</span><span>ECSATERS Control</span></div>
 <div class="info"><span data-i18n="chipname">Chipset</span><span>ZK1100</span></div>
-<div class="info"><span data-i18n="version">Version</span><span>2.5</span></div>
+<div class="info"><span data-i18n="version">Version</span><span>3.2</span></div>
 <div class="info"><span data-i18n="theme">Theme</span><span data-i18n="darkgold">Dark / Gold</span></div>
 <div class="info"><span data-i18n="language">Language</span><span id="languageName">English</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -982,6 +1110,61 @@ html.ecsat-custom-cursor,html.ecsat-custom-cursor body,html.ecsat-custom-cursor 
 <p id="translationStatus" class="small" role="status" aria-live="polite">Choose English or Persian.</p>
 </div>
 </section>
+
+<!-- KEYBOARD TESTER -->
+<section class="page" id="keyboardtester">
+<h1>Keyboard Tester</h1>
+<p class="desc">Test physical keyboard input in this page. Press keys to highlight them; no keystrokes are stored or transmitted.</p>
+<div class="tool-box">
+ <div class="tool-grid">
+  <div><h2>Live key status</h2><div class="tool-status" id="ktStatus" aria-live="polite">Press any key while this page is active.</div></div>
+  <div><h2>Test summary</h2><div class="tool-status" id="ktCount">0 unique keys detected</div><button class="tool-btn secondary" id="ktReset">Reset test</button></div>
+ </div>
+ <div class="key-tester-board" id="ktBoard">
+  <button class="key-cap" data-key="Escape">Esc</button><button class="key-cap" data-key="F1">F1</button><button class="key-cap" data-key="F2">F2</button><button class="key-cap" data-key="F3">F3</button><button class="key-cap" data-key="F4">F4</button><button class="key-cap" data-key="F5">F5</button><button class="key-cap" data-key="F6">F6</button><button class="key-cap" data-key="F7">F7</button><button class="key-cap" data-key="F8">F8</button><button class="key-cap" data-key="F9">F9</button>
+  <button class="key-cap" data-key="F10">F10</button><button class="key-cap" data-key="F11">F11</button><button class="key-cap" data-key="F12">F12</button><button class="key-cap" data-key="PrintScreen">PrtSc</button><button class="key-cap" data-key="Delete">Del</button>
+  <button class="key-cap" data-key="Backquote">` ~</button><button class="key-cap" data-key="Digit1">1</button><button class="key-cap" data-key="Digit2">2</button><button class="key-cap" data-key="Digit3">3</button><button class="key-cap" data-key="Digit4">4</button><button class="key-cap" data-key="Digit5">5</button><button class="key-cap" data-key="Digit6">6</button><button class="key-cap" data-key="Digit7">7</button><button class="key-cap" data-key="Digit8">8</button><button class="key-cap" data-key="Digit9">9</button><button class="key-cap" data-key="Digit0">0</button><button class="key-cap" data-key="Minus">-</button><button class="key-cap" data-key="Equal">=</button><button class="key-cap wide" data-key="Backspace">Backspace</button>
+  <button class="key-cap wide" data-key="Tab">Tab</button><button class="key-cap" data-key="KeyQ">Q</button><button class="key-cap" data-key="KeyW">W</button><button class="key-cap" data-key="KeyE">E</button><button class="key-cap" data-key="KeyR">R</button><button class="key-cap" data-key="KeyT">T</button><button class="key-cap" data-key="KeyY">Y</button><button class="key-cap" data-key="KeyU">U</button><button class="key-cap" data-key="KeyI">I</button><button class="key-cap" data-key="KeyO">O</button><button class="key-cap" data-key="KeyP">P</button><button class="key-cap" data-key="BracketLeft">[</button><button class="key-cap" data-key="BracketRight">]</button><button class="key-cap" data-key="Enter">Enter</button>
+  <button class="key-cap wide" data-key="CapsLock">Caps</button><button class="key-cap" data-key="KeyA">A</button><button class="key-cap" data-key="KeyS">S</button><button class="key-cap" data-key="KeyD">D</button><button class="key-cap" data-key="KeyF">F</button><button class="key-cap" data-key="KeyG">G</button><button class="key-cap" data-key="KeyH">H</button><button class="key-cap" data-key="KeyJ">J</button><button class="key-cap" data-key="KeyK">K</button><button class="key-cap" data-key="KeyL">L</button><button class="key-cap" data-key="Semicolon">;</button><button class="key-cap" data-key="Quote">'</button>
+  <button class="key-cap wide" data-key="ShiftLeft">Shift</button><button class="key-cap" data-key="KeyZ">Z</button><button class="key-cap" data-key="KeyX">X</button><button class="key-cap" data-key="KeyC">C</button><button class="key-cap" data-key="KeyV">V</button><button class="key-cap" data-key="KeyB">B</button><button class="key-cap" data-key="KeyN">N</button><button class="key-cap" data-key="KeyM">M</button><button class="key-cap" data-key="Comma">,</button><button class="key-cap" data-key="Period">.</button><button class="key-cap" data-key="Slash">/</button><button class="key-cap wide" data-key="ShiftRight">Shift</button>
+  <button class="key-cap" data-key="ControlLeft">Ctrl</button><button class="key-cap" data-key="MetaLeft">Win</button><button class="key-cap" data-key="AltLeft">Alt</button><button class="key-cap space" data-key="Space">Space</button><button class="key-cap" data-key="AltRight">Alt</button><button class="key-cap" data-key="MetaRight">Win</button><button class="key-cap" data-key="ContextMenu">Menu</button><button class="key-cap" data-key="ControlRight">Ctrl</button>
+ </div>
+ <div class="kb-last" id="ktRecent"></div>
+ <p class="tool-note">Browser and operating-system shortcuts may be intercepted before this page receives them. Some laptop function keys require Fn and may not be exposed. This is a browser-based test, not a hardware diagnostic.</p>
+</div></section>
+
+<!-- BACKUP MANAGER -->
+<section class="page" id="backupmanager">
+<h1>Backup Manager</h1>
+<p class="desc">Export and restore ECSATERS settings and locally saved application data in this browser.</p>
+<div class="tool-box">
+ <div class="backup-summary" id="bmSummary"></div>
+ <button class="tool-btn" id="bmExport">Create backup file</button>
+ <label class="small" for="bmImportFile">Restore from a backup JSON file</label>
+ <input class="tool-input" id="bmImportFile" type="file" accept=".json,application/json">
+ <button class="tool-btn secondary" id="bmImport">Validate and restore backup</button>
+ <button class="tool-btn secondary" id="bmRefresh">Refresh backup inventory</button>
+ <div class="tool-status" id="bmStatus" aria-live="polite">Backup includes ECSATERS localStorage entries only.</div>
+ <p class="tool-note">Backups are stored as downloadable JSON files. Restoring replaces matching ECSATERS local settings in this browser. It does not back up operating-system files, installed programs, passwords, browser history or files outside this web app. Review a backup before restoring it.</p>
+</div></section>
+
+<!-- UPDATE CENTER -->
+<section class="page" id="updatecenter">
+<h1>Update Center</h1>
+<p class="desc">Version information, release notes and a safe manual update workflow.</p>
+<div class="tool-box">
+ <div class="backup-summary">
+  <div class="backup-stat">Installed version<strong>V3.2</strong></div>
+  <div class="backup-stat">Release channel<strong>Stable</strong></div>
+  <div class="backup-stat">Update method<strong>Manual</strong></div>
+ </div>
+ <h2>Current release: V3.2</h2>
+ <div class="update-step"><strong>V3.2 · Final tools</strong><p>Added Keyboard Tester, Backup Manager and Update Center. Added matching app shortcuts and updated shortcut bank entries.</p></div>
+ <div class="update-step"><strong>How to update</strong><p>Download a newer official ECSATERS HTML file, keep a backup of your settings, then open the new file in your browser. Your local settings may not transfer between different browser profiles or origins.</p></div>
+ <button class="tool-btn" id="ucCheck">Check installed version</button>
+ <div class="tool-status" id="ucStatus" aria-live="polite">This standalone build has no update server configured.</div>
+ <p class="tool-note">Automatic online update checks require a published release endpoint or server. This page does not claim to scan the internet or silently download software.</p>
+</div></section>
 
 <div class="footer" data-i18n="footer">ECSATERS ZK1100 · ZK SERIES · POWERED BY GOLD DRAGON</div>
 </main>
@@ -1178,7 +1361,7 @@ function setStatus(message, isError = false) {
 }
 
 Object.assign(translations.en,{
- shortcutAllPlatforms:"All platforms",shortcutWindows:"Windows (XP–11)",shortcutMac:"macOS / MacBook",shortcutLinux:"Linux desktop",shortcutBrowsers:"Web browsers",shortcutWebApps:"Web applications",shortcutEcsat:"ECSATERS controls",shortcutAllCategories:"All categories",shortcutSystem:"System & windows",shortcutFiles:"Files & folders",shortcutText:"Text editing",shortcutNavigation:"Navigation",shortcutBrowserCat:"Browser",shortcutWebControls:"Web app controls",shortcutAccessibility:"Accessibility",shortcutMedia:"Media & screenshots",shortcutTitle:"Shortcut Bank",shortcutDesc:"Search keyboard shortcuts for operating systems, browsers and web applications.",shortcutPlatform:"Platform",shortcutCategory:"Category",shortcutCaveat:"Shortcuts can vary by OS release, keyboard layout, desktop environment, browser and app settings. Some combinations are intercepted by the operating system and cannot be captured by a webpage.",ecsatHotkeysTitle:"ECSATERS quick navigation",ecsatHotkeysDesc:"Use Ctrl + Alt + Shift + a number to open these ECSATERS pages. These are app-only shortcuts and do not change Windows or macOS settings."
+ shortcutAllPlatforms:"All platforms",shortcutWindows:"Windows (XP–11)",shortcutMac:"macOS / MacBook",shortcutLinux:"Linux desktop",shortcutBrowsers:"Web browsers",shortcutWebApps:"Web applications",shortcutEcsat:"ECSATERS controls",shortcutAllCategories:"All categories",shortcutSystem:"System & windows",shortcutFiles:"Files & folders",shortcutText:"Text editing",shortcutNavigation:"Navigation",shortcutBrowserCat:"Browser",shortcutWebControls:"Web app controls",shortcutAccessibility:"Accessibility",shortcutMedia:"Media & screenshots",shortcutTitle:"Shortcut Bank",shortcutDesc:"Search keyboard shortcuts for operating systems, browsers and web applications.",shortcutPlatform:"Platform",shortcutCategory:"Category",shortcutCaveat:"Shortcuts can vary by OS release, keyboard layout, desktop environment, browser and app settings. Some combinations are intercepted by the operating system and cannot be captured by a webpage.",ecsatHotkeysTitle:"ECSATERS quick navigation",ecsatHotkeysDesc:"Use Ctrl + Alt + Shift + a number or letter to open ECSATERS pages. These are app-only shortcuts and do not change operating-system settings."
 });
 Object.assign(translations.fa,{
  shortcutAllPlatforms:"همه پلتفرم‌ها",shortcutWindows:"ویندوز (XP تا ۱۱)",shortcutMac:"مک‌اواس / مک‌بوک",shortcutLinux:"دسکتاپ لینوکس",shortcutBrowsers:"مرورگرهای وب",shortcutWebApps:"برنامه‌های وب",shortcutEcsat:"کنترل‌های ECSATERS",shortcutAllCategories:"همه دسته‌ها",shortcutSystem:"سیستم و پنجره‌ها",shortcutFiles:"فایل‌ها و پوشه‌ها",shortcutText:"ویرایش متن",shortcutNavigation:"ناوبری",shortcutBrowserCat:"مرورگر",shortcutWebControls:"کنترل برنامه وب",shortcutAccessibility:"دسترس‌پذیری",shortcutMedia:"رسانه و تصویر صفحه",shortcutTitle:"بانک میانبرها",shortcutDesc:"جست‌وجوی میانبرهای صفحه‌کلید سیستم‌عامل‌ها، مرورگرها و برنامه‌های وب.",shortcutPlatform:"سیستم‌عامل / پلتفرم",shortcutCategory:"دسته‌بندی",shortcutCaveat:"میانبرها ممکن است با توجه به نسخه سیستم‌عامل، چیدمان صفحه‌کلید، محیط دسکتاپ، مرورگر و تنظیمات برنامه متفاوت باشند. بعضی ترکیب‌ها پیش از رسیدن به صفحه وب توسط سیستم‌عامل دریافت می‌شوند.",ecsatHotkeysTitle:"میانبرهای دسترسی سریع ECSATERS",ecsatHotkeysDesc:"برای بازکردن این بخش‌ها از Ctrl + Alt + Shift به‌همراه عدد یا M/B/C استفاده کن. این میانبرها فقط داخل ECSATERS کار می‌کنند."
@@ -1865,6 +2048,7 @@ updateDashboard();
     else if(target==='html'){o=/\.html?$/i.test(convertFile.name)?t:`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(base)}</title></head><body><pre>${escHtml(t)}</pre><script>
 
 <\/script>
+
 </body></html>`;mime='text/html;charset=utf-8'}
     else if(target==='md'){if(ext==='html'||ext==='htm')o=new DOMParser().parseFromString(t,'text/html').body.innerText;else if(ext==='json')o='```json\n'+JSON.stringify(JSON.parse(t),null,2)+'\n```';mime='text/markdown;charset=utf-8'}
     else if(target==='xml'){if(ext==='json'){const obj=JSON.parse(t);const walk=(v,k='item')=>Array.isArray(v)?v.map(x=>walk(x,k)).join(''):v&&typeof v==='object'?Object.entries(v).map(([a,b])=>{a=a.replace(/[^\w.-]/g,'_');return `<${a}>${walk(b,a)}</${a}>`}).join():`<${k}>${escHtml(String(v??''))}</${k}>`;o='<?xml version="1.0"?><root>'+walk(obj)+'</root>'}else o='<?xml version="1.0"?>\n<document><![CDATA['+t.replace(/]]>/g,']]]]><![CDATA[>')+']]></document>';mime='application/xml;charset=utf-8'}
@@ -2036,7 +2220,7 @@ updateDashboard();
  ].forEach(x=>add(V,x[4],x[0],x[1],x[2],x[3]));
  // ECSATERS app-only shortcuts.
  const E='ecsat';
- const appPages=[['1','Dashboard','dashboard'],['2','System Info','system'],['3','Processor','processor'],['4','RAM','memory'],['5','Storage','storage'],['6','Graphics','graphics'],['7','Keyboard Control','keyboard'],['8','File Converter','converter'],['9','File Viewer','fileviewer'],['0','Shortcut Bank','shortcuts'],['M','System Monitor','monitor'],['B','Hardware Benchmark','benchmark'],['C','Hardware Compatibility','compatibility']];
+ const appPages=[['1','Dashboard','dashboard'],['2','System Info','system'],['3','Processor','processor'],['4','RAM','memory'],['5','Storage','storage'],['6','Graphics','graphics'],['7','Keyboard Control','keyboard'],['8','File Converter','converter'],['9','File Viewer','fileviewer'],['0','Shortcut Bank','shortcuts'],['M','System Monitor','monitor'],['B','Hardware Benchmark','benchmark'],['C','Hardware Compatibility','compatibility'],['Q','Storage Analyzer','storageanalyzer'],['W','Network Toolkit','networktoolkit'],['E','Code Studio','codestudio'],['R','System Compatibility','systemcompat'],['T','Engineering Calculator','engineeringcalc'],['Y','File Integrity','fileintegrity'],['U','Log Analyzer','loganalyzer'],['I','Design Toolkit','designtoolkit'],['O','Process Explorer','processexplorer'],['P','Theme Studio','themestudio'],['A','Keyboard Tester','keyboardtester'],['D','Backup Manager','backupmanager'],['F','Update Center','updatecenter']];
  appPages.forEach(([n,name,id])=>add(E,'navigation','Ctrl + Alt + Shift + '+n,'Open '+name+' page','Navigate directly to the '+name+' page inside ECSATERS ZK1100.','ECSATERS V2.6; browser may intercept some key combinations.'));
  add(E,'navigation','Ctrl + Alt + Shift + K','Focus shortcut search','Open the Shortcut Bank and focus its search field.','ECSATERS V2.6');
  const $=id=>document.getElementById(id);
@@ -2194,6 +2378,88 @@ updateDashboard();
  document.addEventListener('keydown',e=>{if(!document.getElementById('codestudio')?.classList.contains('active'))return;if(e.ctrlKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveDraft()}if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();runCode()}if(e.ctrlKey&&e.key.toLowerCase()==='f'){e.preventDefault();$('codeFind').focus()}});
  // Refresh compatibility/game counts in the UI and make database totals visible.
  const gameCounter=document.querySelector('[for="scGameSearch"]');if(gameCounter)gameCounter.textContent=say(`Search a game (${document.querySelectorAll('#scGameSelect option').length-1}+ titles)`,`جست‌وجوی بازی (بیش از ${document.querySelectorAll('#scGameSelect option').length-1} عنوان)`);
+})();
+</script>
+
+<script>
+(function initThemeStudio(){
+ const ids={accent:'themeAccent',background:'themeBackground',panel:'themePanel',text:'themeText',muted:'themeMuted'};
+ const defaults={accent:'#d6aa39',background:'#090909',panel:'#121212',text:'#eeeeee',muted:'#999999'};
+ const $=id=>document.getElementById(id);
+ const say=(en,fa)=>document.documentElement.lang==='fa'?fa:en;
+ const read=()=>{const o={};for(const k in ids)o[k]=$(ids[k])?.value||defaults[k];return o};
+ function preview(t){const p=$('themePreview');if(!p)return;p.style.background=t.panel;p.style.color=t.text;p.style.borderColor=t.accent;const b=p.querySelector('button');if(b){b.style.background=t.accent;b.style.color='#111';b.style.borderColor=t.accent}}
+ function apply(t,save){const root=document.documentElement;root.style.setProperty('--ecsat-accent',t.accent);root.style.setProperty('--ecsat-bg',t.background);root.style.setProperty('--ecsat-panel',t.panel);root.style.setProperty('--ecsat-text',t.text);root.style.setProperty('--ecsat-muted',t.muted);Object.entries(ids).forEach(([k,id])=>{if($(id))$(id).value=t[k]});preview(t);if(save){try{localStorage.setItem('ecsat_theme_v30',JSON.stringify(t))}catch{}}}
+ let initial={...defaults};try{const saved=JSON.parse(localStorage.getItem('ecsat_theme_v30')||'null');if(saved&&Object.keys(defaults).every(k=>/^#[0-9a-f]{6}$/i.test(saved[k]||'')))initial=saved}catch{}
+ apply(initial,false);
+ Object.values(ids).forEach(id=>$(id)?.addEventListener('input',()=>preview(read())));
+ $('themeApply')?.addEventListener('click',()=>{const t=read();apply(t,true);$('themeStatus').textContent=say('Theme applied and saved in this browser.','پوسته اعمال شد و در همین مرورگر ذخیره شد.')});
+ $('themeReset')?.addEventListener('click',()=>{try{localStorage.removeItem('ecsat_theme_v30')}catch{}apply(defaults,false);$('themeStatus').textContent=say('Restored the original black-and-gold theme.','پوسته اولیه مشکی و طلایی بازیابی شد.')});
+})();
+</script>
+
+<script>
+(function initKeyboardTester(){
+ const board=document.getElementById('ktBoard');if(!board)return;
+ const seen=new Set(),recent=[];
+ const status=document.getElementById('ktStatus'),count=document.getElementById('ktCount'),recentBox=document.getElementById('ktRecent');
+ function paint(code,on){const key=board.querySelector('[data-key="'+CSS.escape(code)+'"]');if(key)key.classList.toggle('pressed',on)}
+ function render(){count.textContent=seen.size+' unique keys detected';recentBox.innerHTML='';recent.slice(-12).reverse().forEach(k=>{const x=document.createElement('span');x.className='kb-chip';x.textContent=k;recentBox.append(x)})}
+ document.addEventListener('keydown',e=>{if(!document.getElementById('keyboardtester').classList.contains('active'))return;const code=e.code||e.key;seen.add(code);if(!recent.includes(code))recent.push(code);paint(code,true);status.textContent='Pressed: '+(e.key===' '?'Space':e.key)+' · Code: '+code;render()});
+ document.addEventListener('keyup',e=>paint(e.code||e.key,false));
+ window.addEventListener('blur',()=>board.querySelectorAll('.pressed').forEach(x=>x.classList.remove('pressed')));
+ document.getElementById('ktReset').addEventListener('click',()=>{seen.clear();recent.length=0;board.querySelectorAll('.pressed').forEach(x=>x.classList.remove('pressed'));status.textContent='Press any key while this page is active.';render()});
+ board.querySelectorAll('[data-key]').forEach(k=>k.addEventListener('click',()=>{const c=k.dataset.key;seen.add(c);recent.push(c);k.classList.add('pressed');setTimeout(()=>k.classList.remove('pressed'),180);status.textContent='Selected key: '+c;render()}));
+})();
+(function initBackupManager(){
+ const $=id=>document.getElementById(id),prefixes=['ecsat','ecsat_','ecsat-','ECSATERS'];
+ function allowed(k){return prefixes.some(p=>k.toLowerCase().startsWith(p.toLowerCase()))}
+ function collect(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&allowed(k))data[k]=localStorage.getItem(k)}return data}
+ function inventory(){const d=collect(),keys=Object.keys(d),bytes=new Blob([JSON.stringify(d)]).size; $('bmSummary').innerHTML='';[['Saved entries',keys.length],['Approx. backup size',(bytes/1024).toFixed(1)+' KB'],['Storage','This browser']].forEach(([a,b])=>{const x=document.createElement('div');x.className='backup-stat';x.textContent=a;const y=document.createElement('strong');y.textContent=b;x.append(y);$('bmSummary').append(x)});return d}
+ $('bmRefresh').addEventListener('click',()=>{inventory();$('bmStatus').textContent='Backup inventory refreshed.'});
+ $('bmExport').addEventListener('click',()=>{const payload={app:'ECSATERS ZK1100',format:1,createdAt:new Date().toISOString(),data:collect()},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ECSATERS_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);$('bmStatus').textContent='Backup file created. Keep it somewhere safe.';inventory()});
+ $('bmImport').addEventListener('click',async()=>{const f=$('bmImportFile').files[0];if(!f){$('bmStatus').textContent='Choose a backup JSON file first.';return}try{const obj=JSON.parse(await f.text());if(obj.app!=='ECSATERS ZK1100'||obj.format!==1||!obj.data||typeof obj.data!=='object'||Array.isArray(obj.data))throw new Error('Unsupported or invalid backup format');const entries=Object.entries(obj.data);if(entries.length>500||entries.some(([k,v])=>!allowed(k)||typeof v!=='string'))throw new Error('Backup contains unsupported keys or values');if(!confirm('Restore '+entries.length+' ECSATERS entries? Existing matching settings will be overwritten.'))return;entries.forEach(([k,v])=>localStorage.setItem(k,v));$('bmStatus').textContent='Restore complete. Reload the page to apply all restored settings.';inventory()}catch(e){$('bmStatus').textContent='Restore failed: '+e.message}});
+ inventory();
+})();
+(function initUpdateCenter(){document.getElementById('ucCheck')?.addEventListener('click',()=>{document.getElementById('ucStatus').textContent='You are running ECSATERS ZK1100 V3.2. No online release endpoint is configured, so automatic latest-version verification is unavailable.'})})();
+</script>
+
+<script>
+/* ECSATERS ZK1100 V3.2 power-state simulation */
+(function(){
+ const screen=document.getElementById('ecsPowerScreen');
+ const progress=document.getElementById('bootProgress');
+ const status=document.getElementById('bootStatus');
+ const percent=document.getElementById('bootPercent');
+ const powerOn=document.getElementById('bootPowerOn');
+ const restart=document.getElementById('chipsetRestart');
+ const shutdown=document.getElementById('chipsetShutdown');
+ if(!screen)return;
+ let bootTimer=null,startedAt=0;
+ const messages=[
+  [0,'Powering interface core...'],[1500,'Loading ZK series environment...'],
+  [3100,'Checking local application modules...'],[4900,'Preparing system dashboard...'],
+  [6800,'Initializing engineering tools...'],[8600,'Restoring interface preferences...'],
+  [10300,'Finalizing GOLD DRAGON interface...'],[11700,'ECSATERS ZK1100 is ready.']
+ ];
+ function beginBoot(){
+  clearInterval(bootTimer);screen.classList.remove('hidden','is-shutdown');
+  progress.style.transition='none';progress.style.width='0%';status.textContent='Initializing system interface...';percent.textContent='0% · STARTING';
+  powerOn.style.display='none';startedAt=performance.now();
+  requestAnimationFrame(()=>{progress.style.transition='width .12s linear'});
+  bootTimer=setInterval(()=>{
+   const elapsed=performance.now()-startedAt,ratio=Math.min(1,elapsed/12000),value=Math.floor(ratio*100);
+   progress.style.width=value+'%';percent.textContent=value+'% · '+(value<100?'BOOTING':'READY');
+   let current=messages[0][1];for(const [t,m] of messages){if(elapsed>=t)current=m;}
+   status.textContent=current;
+   if(ratio>=1){clearInterval(bootTimer);setTimeout(()=>screen.classList.add('hidden'),350)}
+  },80);
+ }
+ function powerDown(){clearInterval(bootTimer);screen.classList.add('is-shutdown');screen.classList.remove('hidden');progress.style.width='0%';status.textContent='ECSATERS interface is shut down. The host computer remains on.';percent.textContent='POWERED OFF';powerOn.style.display='inline-block';}
+ restart?.addEventListener('click',()=>{try{localStorage.removeItem('ecsat_zk1100_active_page')}catch{};location.reload()});
+ shutdown?.addEventListener('click',powerDown);
+ powerOn?.addEventListener('click',beginBoot);
+ beginBoot();
 })();
 </script>
 </body>
