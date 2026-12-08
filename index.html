@@ -60,6 +60,26 @@ html[dir="rtl"] .topbar{direction:rtl}
 #health .health-good{color:#9bcf8b!important}
 #health .health-warn{color:#e6b948!important}
 #health .health-bad{color:#ef8585!important}
+
+/* Dashboard overview */
+.dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px;background:linear-gradient(115deg,#211a0b,#121212 68%);border:1px solid #59451b;border-radius:14px;margin:18px 0 22px}
+.hero-kicker{font-size:11px;letter-spacing:.12em;color:#c7a34a;font-weight:700}
+.hero-title{font-size:25px;font-weight:700;color:#e8c568;margin-top:9px}
+.hero-sub{font-size:12px;color:#999;margin-top:8px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.dash-card{min-width:0;min-height:135px}
+.dash-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
+.dash-card-head h3{margin:0;color:#aaa;font-size:11px;letter-spacing:.06em}
+.dash-card-head span{color:#d6aa39;font-size:18px}
+.dash-card .value{font-size:20px;overflow-wrap:anywhere}
+.dashboard-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dash-quick-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:15px}
+.dash-link{background:#191919;color:#ddd;border:1px solid #34302a;border-radius:9px;padding:13px 9px;cursor:pointer;font-size:13px;min-width:0}
+.dash-link:hover{border-color:#c59a36;color:#e9bd50;background:#211b0e}
+html[dir="rtl"] .dashboard-hero{direction:rtl}
+@media(max-width:1100px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-quick-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.dashboard-hero{padding:17px}.hero-title{font-size:21px}.dashboard-grid{gap:10px}.dash-card{padding:14px;min-height:125px}.dash-card .value{font-size:18px}.dashboard-columns{grid-template-columns:1fr}.dash-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-hero .action{width:100%}}
+
 /* System information layout */
 #system .section{overflow:hidden}
 #system .info span:last-child{overflow-wrap:anywhere}
@@ -152,33 +172,65 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V1.6</div>
+<div class="version">ZK SERIES · GEN 01 · V1.8</div>
 </header>
 
 <!-- DASHBOARD -->
 <section class="page active" id="dashboard">
 <h1 data-i18n="dashboard">Dashboard Overview</h1>
-<p class="desc" data-i18n="dashdesc">ECSATERS ZK1100 system overview.</p>
+<p class="desc" data-i18n="dashdesc">Live overview of the device and browser-accessible system information.</p>
 
-<div class="card">
-<h3 data-i18n="connection">CHIPSET CONNECTION</h3>
-<div class="value" data-i18n="notconnected">Not Connected</div>
-<p class="small" data-i18n="waiting">Waiting for hardware authentication</p>
+<div class="dashboard-hero">
+  <div>
+    <div class="hero-kicker" data-i18n="dashWelcome">ECSATERS SYSTEM MONITOR</div>
+    <div class="hero-title" id="dashOverall">--</div>
+    <p class="hero-sub" id="dashUpdated">--</p>
+  </div>
+  <button class="action" id="refreshDashboard" type="button" data-i18n="refreshDashboard">Refresh Dashboard</button>
 </div>
 
-<div class="grid">
-<div class="card"><h3 data-i18n="cpu">CPU</h3><div class="value" data-i18n="unknown">Unknown</div><p class="small" data-i18n="processorinfo">Processor information</p></div>
-<div class="card"><h3 data-i18n="ram">RAM</h3><div class="value">-- GB</div><p class="small" data-i18n="memoryinfo">Memory information</p></div>
-<div class="card"><h3 data-i18n="storage">STORAGE</h3><div class="value">-- GB</div><p class="small" data-i18n="storageinfo">Storage information</p></div>
-<div class="card"><h3 data-i18n="systemhealth">SYSTEM HEALTH</h3><div class="value">--%</div><p class="small" data-i18n="healthinfo">Health information unavailable</p></div>
+<div class="dashboard-grid">
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashDevice">DEVICE</h3><span>◈</span></div><div class="value" id="dashDeviceType">--</div><p class="small" id="dashOS">--</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashProcessor">PROCESSOR</h3><span>▤</span></div><div class="value" id="dashCores">--</div><p class="small" data-i18n="dashLogicalCores">Logical CPU cores</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashMemory">MEMORY</h3><span>▥</span></div><div class="value" id="dashRAM">--</div><p class="small" data-i18n="dashRAMHint">Browser-reported estimate</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashNetwork">NETWORK</h3><span>⌁</span></div><div class="value" id="dashNetwork">--</div><p class="small" id="dashNetworkHint">--</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashStorage">SITE STORAGE</h3><span>▰</span></div><div class="value" id="dashStorage">--</div><p class="small" data-i18n="dashStorageHint">This website's browser storage</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashDisplay">DISPLAY</h3><span>▣</span></div><div class="value" id="dashDisplay">--</div><p class="small" id="dashViewport">--</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashBattery">BATTERY</h3><span>▰</span></div><div class="value" id="dashBattery">--</div><p class="small" id="dashBatteryHint">--</p></article>
+  <article class="card dash-card"><div class="dash-card-head"><h3 data-i18n="dashBrowser">BROWSER</h3><span>◉</span></div><div class="value" id="dashBrowser">--</div><p class="small" id="dashBrowserVersion">--</p></article>
+</div>
+
+<div class="dashboard-columns">
+  <div class="section">
+    <h2 data-i18n="dashSystemSnapshot">System Snapshot</h2>
+    <div class="info"><span data-i18n="dashOperatingSystem">Operating System</span><span id="dashOSDetail">--</span></div>
+    <div class="info"><span data-i18n="dashPlatform">Platform</span><span id="dashPlatform">--</span></div>
+    <div class="info"><span data-i18n="dashArchitecture">CPU Architecture</span><span id="dashArchitecture">--</span></div>
+    <div class="info"><span data-i18n="dashTimezone">Time Zone</span><span id="dashTimezone">--</span></div>
+    <div class="info"><span data-i18n="dashLanguage">Browser Language</span><span id="dashLanguage">--</span></div>
+  </div>
+  <div class="section">
+    <h2 data-i18n="dashChipsetPanel">ECSATERS Chipset</h2>
+    <div class="info"><span data-i18n="chipname">Chipset Name</span><span>ECSATERS ZK1100</span></div>
+    <div class="info"><span data-i18n="series">Series</span><span>ZK</span></div>
+    <div class="info"><span data-i18n="generation">Generation</span><span>GEN 01</span></div>
+    <div class="info"><span data-i18n="connectiontype">Connection</span><span>USB-C</span></div>
+    <div class="info"><span data-i18n="connection">Hardware Connection</span><span class="data-warn" data-i18n="notconnected">Not Connected</span></div>
+    <p class="component-note" data-i18n="dashChipsetNote">Chipset connection is not authenticated. Device readings shown elsewhere are browser-reported and are not direct chipset telemetry.</p>
+  </div>
 </div>
 
 <div class="section">
-<h2 data-i18n="summary">Chipset Summary</h2>
-<div class="info"><span data-i18n="chipname">Chipset Name</span><span>ECSATERS ZK1100</span></div>
-<div class="info"><span data-i18n="series">Series</span><span>ZK</span></div>
-<div class="info"><span data-i18n="generation">Generation</span><span>GEN 01</span></div>
-<div class="info"><span data-i18n="connectiontype">Connection</span><span>USB-C</span></div>
+  <h2 data-i18n="dashQuickAccess">Quick Access</h2>
+  <p class="component-note" data-i18n="dashQuickDesc">Open a component page for its available details.</p>
+  <div class="dash-quick-links">
+    <button class="dash-link" type="button" data-page="processor">▤ <span data-i18n="cpu">CPU</span></button>
+    <button class="dash-link" type="button" data-page="memory">▥ <span data-i18n="ram">RAM</span></button>
+    <button class="dash-link" type="button" data-page="storage">▰ <span data-i18n="storage">Storage</span></button>
+    <button class="dash-link" type="button" data-page="graphics">▧ <span data-i18n="dashGraphics">Graphics</span></button>
+    <button class="dash-link" type="button" data-page="health">♡ <span data-i18n="systemhealth">System Health</span></button>
+    <button class="dash-link" type="button" data-page="system">◈ <span data-i18n="systemtitle">System Info</span></button>
+  </div>
 </div>
 </section>
 
@@ -559,6 +611,18 @@ Object.assign(translations.fa, {
  healthOnline:"متصل", healthOffline:"قطع", healthGood:"عادی", healthWarning:"نیازمند توجه", healthUnknown:"در دسترس نیست", healthNoBattery:"رابط باتری در دسترس نیست", healthNoStorage:"تخمین فضای ذخیره‌سازی در دسترس نیست", healthStorageLow:"مصرف فضای مرورگر بالاست", healthStorageOK:"مصرف فضای مرورگر در محدوده مجاز است", healthBatteryLow:"سطح باتری پایین است", healthBatteryOK:"سطح باتری مناسب است", healthMemoryEstimate:"حافظه تقریبی دستگاه", healthGraphicsOK:"WebGL در دسترس است", healthGraphicsNo:"WebGL در دسترس نیست", healthReportOK:"بررسی انجام شد. هیچ شاخص قابل‌دسترسی، مشکل بحرانی را نشان نمی‌دهد.", healthReportWarn:"بررسی انجام شد. موارد هشدار را بررسی کنید.", healthReportLimited:"بررسی با داده‌های محدود مرورگر انجام شد. سلامت کامل سخت‌افزار از طریق صفحه وب قابل تأیید نیست."
 });
 
+// Dashboard labels (English and Persian).
+Object.assign(translations.en, {
+ dashWelcome:"ECSATERS SYSTEM MONITOR",dashOverall:"Device overview",dashUpdated:"Last updated: --",refreshDashboard:"Refresh Dashboard",
+ dashDevice:"DEVICE",dashProcessor:"PROCESSOR",dashMemory:"MEMORY",dashNetwork:"NETWORK",dashStorage:"SITE STORAGE",dashDisplay:"DISPLAY",dashBattery:"BATTERY",dashBrowser:"BROWSER",
+ dashLogicalCores:"Logical CPU cores",dashRAMHint:"Browser-reported estimate",dashStorageHint:"This website's browser storage",dashSystemSnapshot:"System Snapshot",dashOperatingSystem:"Operating System",dashPlatform:"Platform",dashArchitecture:"CPU Architecture",dashTimezone:"Time Zone",dashLanguage:"Browser Language",dashChipsetPanel:"ECSATERS Chipset",dashChipsetNote:"Chipset connection is not authenticated. Device readings shown elsewhere are browser-reported and are not direct chipset telemetry.",dashQuickAccess:"Quick Access",dashQuickDesc:"Open a component page for its available details.",dashGraphics:"Graphics"
+});
+Object.assign(translations.fa, {
+ dashWelcome:"پایشگر سیستم ECSATERS",dashOverall:"نمای کلی دستگاه",dashUpdated:"آخرین به‌روزرسانی: --",refreshDashboard:"به‌روزرسانی داشبورد",
+ dashDevice:"دستگاه",dashProcessor:"پردازنده",dashMemory:"حافظه",dashNetwork:"شبکه",dashStorage:"فضای سایت",dashDisplay:"نمایشگر",dashBattery:"باتری",dashBrowser:"مرورگر",
+ dashLogicalCores:"تعداد هسته‌های منطقی پردازنده",dashRAMHint:"تخمین اعلام‌شده توسط مرورگر",dashStorageHint:"فضای ذخیره‌سازی این وب‌سایت در مرورگر",dashSystemSnapshot:"نمای کلی مشخصات سیستم",dashOperatingSystem:"سیستم‌عامل",dashPlatform:"پلتفرم",dashArchitecture:"معماری پردازنده",dashTimezone:"منطقه زمانی",dashLanguage:"زبان مرورگر",dashChipsetPanel:"چیپست ECSATERS",dashChipsetNote:"اتصال چیپست احراز هویت نشده است. اطلاعات دستگاه در بخش‌های دیگر توسط مرورگر گزارش می‌شوند و داده مستقیم چیپست نیستند.",dashQuickAccess:"دسترسی سریع",dashQuickDesc:"برای مشاهده جزئیات قابل‌دسترسی، یکی از بخش‌های قطعات را باز کنید.",dashGraphics:"کارت گرافیک"
+});
+
 // Only Persian and English are supported in this version.
 const languageNames = {
   en: "English",
@@ -635,6 +699,7 @@ function setLanguage(lang) {
   );
   if (typeof updateSystemInfo === "function") updateSystemInfo();
   if (typeof updateSystemHealth === "function") updateSystemHealth();
+  if (typeof updateDashboard === "function") updateDashboard();
 }
 
 // Collect only information that the browser explicitly exposes.
@@ -945,10 +1010,42 @@ async function updateSystemHealth(){
  const now=new Date();
  setHealthValue("healthLastScan",now.toLocaleString(fa?"fa-IR":"en-US"));
 }
+async function updateDashboard(){
+ const fa=currentLanguage==="fa", nav=navigator, ua=nav.userAgent||"";
+ const platform=nav.userAgentData?.platform||nav.platform||"";
+ const os=detectOS(ua,platform), browser=detectBrowser(ua);
+ const unavailable=getUnavailableText();
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=(value===undefined||value===null||value==="")?unavailable:String(value);};
+ const device=detectDeviceType(ua);
+ put("dashDeviceType",device); put("dashOS",`${os.name}${os.version?" "+os.version:""}`);
+ put("dashOSDetail",`${os.name}${os.version?" "+os.version:""}`); put("dashPlatform",platform||unavailable);
+ put("dashCores",Number.isFinite(nav.hardwareConcurrency)?`${nav.hardwareConcurrency}`:unavailable);
+ put("dashRAM",nav.deviceMemory?`~${nav.deviceMemory} GB`:unavailable);
+ const conn=nav.connection||nav.mozConnection||nav.webkitConnection;
+ put("dashNetwork",nav.onLine?(fa?"متصل":"Online"):(fa?"قطع":"Offline"));
+ put("dashNetworkHint",conn?.effectiveType|| (fa?"نوع شبکه اعلام نشده":"Network type not exposed"));
+ put("dashDisplay",screen?.width&&screen?.height?`${screen.width} × ${screen.height}`:unavailable);
+ put("dashViewport",`${innerWidth} × ${innerHeight} px`);
+ put("dashBrowser",browser.name); put("dashBrowserVersion",browser.version?`Version ${browser.version}`:unavailable);
+ put("dashArchitecture",nav.userAgentData?.architecture||unavailable);
+ put("dashTimezone",(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch{return unavailable}})());
+ put("dashLanguage",nav.language||unavailable);
+ put("dashStorage",unavailable);
+ try{if(nav.storage?.estimate){const e=await nav.storage.estimate();put("dashStorage",Number.isFinite(e.usage)?formatBytes(e.usage):unavailable);}}catch{}
+ put("dashBattery",unavailable);put("dashBatteryHint",fa?"اطلاعات باتری ممکن است پشتیبانی نشود":"Battery API may not be supported");
+ if(typeof nav.getBattery==="function"){
+  try{const b=await nav.getBattery();put("dashBattery",`${Math.round(b.level*100)}%`);put("dashBatteryHint",b.charging?(fa?"در حال شارژ":"Charging"):(fa?"بدون اتصال شارژر":"Not charging"));}catch{}
+ }
+ put("dashOverall",nav.onLine?(fa?"وضعیت مرورگر عادی":"Browser status normal"):(fa?"اتصال شبکه قطع است":"Network is offline"));
+ const now=new Date();put("dashUpdated",`${fa?"آخرین به‌روزرسانی":"Last updated"}: ${now.toLocaleString(fa?"fa-IR":"en-US")}`);
+}
+
 const refreshHealthButton=document.getElementById("refreshHealth");
 if(refreshHealthButton) refreshHealthButton.addEventListener("click",updateSystemHealth);
-window.addEventListener("online",updateSystemHealth);
-window.addEventListener("offline",updateSystemHealth);
+const refreshDashboardButton=document.getElementById("refreshDashboard");
+if(refreshDashboardButton) refreshDashboardButton.addEventListener("click",()=>{updateDashboard();updateSystemInfo();updateSystemHealth();});
+window.addEventListener("online",()=>{updateSystemHealth();updateDashboard();});
+window.addEventListener("offline",()=>{updateSystemHealth();updateDashboard();});
 
 const refreshSystemInfoButton = document.getElementById("refreshSystemInfo");
 if (refreshSystemInfoButton) refreshSystemInfoButton.addEventListener("click", updateSystemInfo);
@@ -974,6 +1071,20 @@ navButtons.forEach((button) => {
   });
 });
 
+// Dashboard quick-access buttons navigate to the same component pages.
+document.querySelectorAll(".dash-link[data-page]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const targetPage = document.getElementById(button.dataset.page);
+    if (!targetPage) return;
+    navButtons.forEach((item) => item.classList.remove("active"));
+    pages.forEach((page) => page.classList.remove("active"));
+    const matchingNav = document.querySelector(`.nav[data-page="${button.dataset.page}"]`);
+    if (matchingNav) matchingNav.classList.add("active");
+    targetPage.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
 if (languageSelect) {
   languageSelect.addEventListener("change", (event) => {
     setLanguage(event.target.value);
@@ -994,6 +1105,7 @@ setStatus(
 );
 updateSystemInfo();
 updateSystemHealth();
+updateDashboard();
 </script>
 
 </body>
