@@ -46,12 +46,58 @@ html[dir="rtl"] .main{text-align:right}
 html[dir="rtl"] .info{flex-direction:row}
 html[dir="rtl"] .nav{text-align:right}
 html[dir="rtl"] .topbar{direction:rtl}
-@media(max-width:650px){
-body{display:block}
-.sidebar{width:100%;border-right:0;border-bottom:1px solid #30240c}
-html[dir="rtl"] .sidebar{border-left:0}
-.sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}
-.main{padding:20px}
+/* Responsive layout: desktop, tablet and mobile */
+.sidebar{min-height:100vh;position:sticky;top:0;align-self:flex-start}
+.main{width:calc(100% - 245px);max-width:1800px;margin:0 auto;padding:clamp(22px,3vw,42px)}
+.nav{min-height:44px}
+button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offset:3px}
+
+/* Laptop and standard desktop */
+@media(min-width:1200px){
+  .sidebar{width:260px;padding:30px 18px}
+  .main{width:calc(100% - 260px)}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card,.section{padding:24px}
+  h1{font-size:30px}
+}
+
+/* Tablets and compact laptop windows */
+@media(max-width:900px){
+  body{display:block}
+  .sidebar{width:100%;min-height:0;position:relative;top:auto;border-right:0;border-bottom:1px solid #30240c;padding:18px 20px}
+  html[dir="rtl"] .sidebar{border-left:0}
+  .sublogo{margin-bottom:18px}
+  .nav-title{margin:12px 10px 8px}
+  .sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .nav{margin:0;padding:12px 9px;text-align:center;min-height:48px;font-size:13px}
+  html[dir="rtl"] .nav{text-align:center}
+  .sidebar .footer{margin:18px 10px 2px}
+  .main{width:100%;max-width:none;padding:26px clamp(18px,4vw,36px)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Phones */
+@media(max-width:560px){
+  .sidebar{padding:16px 12px}
+  .logo{font-size:21px}
+  .sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .nav{font-size:12px;padding:11px 7px}
+  .main{padding:20px 14px}
+  .topbar{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:24px}
+  h1{font-size:23px}
+  .desc{font-size:12px;line-height:1.7}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card,.section{padding:15px}
+  .value{font-size:20px;overflow-wrap:anywhere}
+  .info{font-size:12px;gap:8px}
+  .language-select{max-width:100%}
+}
+
+/* Very narrow phones */
+@media(max-width:360px){
+  .grid{grid-template-columns:1fr}
+  .info{align-items:flex-start;flex-direction:column}
+  html[dir="rtl"] .info{flex-direction:column}
 }
 </style>
 </head>
