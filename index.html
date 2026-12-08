@@ -8,8 +8,8 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:#eee;font-family:Arial,sans-serif;display:flex;min-height:100vh}
-.sidebar{width:245px;background:#101010;border-right:1px solid #30240c;padding:25px 15px;flex-shrink:0}
+body{background:#090909;color:#eee;font-family:Arial,sans-serif;display:flex;flex-direction:row;direction:ltr;min-height:100vh}
+.sidebar{width:245px;height:100vh;position:sticky;top:0;overflow-y:auto;overscroll-behavior:contain;background:#101010;border-right:1px solid #30240c;padding:25px 15px;flex-shrink:0;direction:rtl}
 .logo{color:#d6aa39;font-size:23px;font-weight:bold;margin:5px 10px}
 .sublogo{color:#777;font-size:11px;margin:7px 10px 35px}
 .nav-title{font-size:10px;color:#777;margin:20px 10px 10px}
@@ -41,8 +41,12 @@ h1{font-size:27px;margin-bottom:10px}
 .language-select:focus{outline:2px solid #d6aa39;outline-offset:2px}
 #translationStatus{line-height:1.7;margin-top:10px}
 .footer{color:#555;font-size:11px;margin-top:40px}
-html[dir="rtl"] .sidebar{border-right:0;border-left:1px solid #30240c}
-html[dir="rtl"] .main{text-align:right}
+html[dir="rtl"] .sidebar{border-right:1px solid #30240c;border-left:0}
+html[dir="rtl"] .main{direction:rtl;text-align:right}
+html[dir="ltr"] .main{direction:ltr;text-align:left}
+.sidebar nav{direction:rtl}
+.sidebar .logo,.sidebar .sublogo,.sidebar .nav-title,.sidebar .footer{text-align:left}
+html[dir="rtl"] .sidebar .logo,html[dir="rtl"] .sidebar .sublogo,html[dir="rtl"] .sidebar .nav-title,html[dir="rtl"] .sidebar .footer{text-align:right}
 html[dir="rtl"] .info{flex-direction:row}
 html[dir="rtl"] .nav{text-align:right}
 html[dir="rtl"] .topbar{direction:rtl}
@@ -181,7 +185,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 .calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc-keys button{padding:16px 8px;border:1px solid #3b3425;background:#1a1a1a;color:#eee;border-radius:8px;font-size:17px;cursor:pointer}.calc-keys button.op{color:#e9bd50}.calc-keys button.equal{background:#d6aa39;color:#111;font-weight:bold}
 .file-list{display:grid;gap:8px;margin-top:10px}.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px;background:#1a1a1a;border:1px solid #333;border-radius:8px;font-size:12px}
 #browserFrame{width:100%;height:520px;background:white;border:1px solid #444;border-radius:10px;margin-top:12px}
-@media(max-width:560px){.tool-grid{grid-template-columns:1fr}.calc{max-width:none}.calc-keys button{padding:14px 5px}#browserFrame{height:420px}}
+@media(max-width:760px){.sidebar{width:205px;min-width:205px;height:100vh;padding:18px 10px}.main{padding:18px;min-width:0}}
+@media(max-width:560px){.tool-grid{grid-template-columns:1fr}.calc{max-width:none}.calc-keys button{padding:14px 5px}#browserFrame{height:420px}.sidebar{width:178px;min-width:178px;padding:14px 8px}.nav{font-size:12px;padding:11px 8px}.main{padding:14px}}
 
 </style>
 </head>
@@ -226,7 +231,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V2.1</div>
+<div class="version">ZK SERIES · GEN 01 · V2.2</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -651,8 +656,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <h1 data-i18n="converterTitle">File Converter</h1><p class="desc" data-i18n="converterDesc">Drop a file here or choose it from your device. Available conversions depend on the file format.</p>
 <div class="tool-box"><div class="drop-zone" id="convertDrop" tabindex="0" data-i18n="dropConvert">Drop a file here or click to choose</div><input type="file" id="convertInput" hidden>
 <div id="convertFileInfo" class="tool-status" data-i18n="noFile">No file selected.</div>
-<label for="convertFormat" class="tool-note" data-i18n="convertTo">Convert to</label><select id="convertFormat" class="tool-select"><option value="png">PNG image</option><option value="jpeg">JPEG image</option><option value="webp">WebP image</option><option value="txt">TXT text</option><option value="json">JSON</option><option value="csv">CSV</option><option value="html">HTML</option><option value="md">Markdown</option></select>
-<button class="tool-btn" id="convertRun" data-i18n="convertNow">Convert and download</button><div id="convertStatus" class="tool-status" aria-live="polite"></div><p class="tool-note" data-i18n="convertLimits">Image conversions: PNG, JPEG and WebP. Text conversions: TXT, JSON, CSV, HTML and Markdown when the source is text. Other formats need dedicated codecs or trusted conversion software; unsupported conversions are not faked. Files are processed locally in your browser.</p><img id="convertPreview" class="tool-preview" hidden alt="Converted image preview"></div>
+<label for="convertFormat" class="tool-note" data-i18n="convertTo">Convert to</label><select id="convertFormat" class="tool-select"><optgroup label="Image formats"><option value="png">PNG</option><option value="jpeg">JPEG / JPG</option><option value="webp">WebP</option><option value="bmp">BMP</option><option value="svg">SVG wrapper</option></optgroup><optgroup label="Text and data formats"><option value="txt">TXT</option><option value="json">JSON</option><option value="csv">CSV</option><option value="tsv">TSV</option><option value="html">HTML</option><option value="md">Markdown</option><option value="xml">XML</option><option value="yaml">YAML</option><option value="sql">SQL text</option><option value="js">JavaScript text</option><option value="css">CSS text</option></optgroup></select>
+<button class="tool-btn" id="convertRun" data-i18n="convertNow">Convert and download</button><div id="convertStatus" class="tool-status" aria-live="polite"></div><p class="tool-note" data-i18n="convertLimits">Image outputs: PNG, JPEG, WebP, BMP and SVG. Text/data outputs: TXT, JSON, CSV, TSV, HTML, Markdown, XML, YAML, SQL, JS and CSS. Audio, video, archives and office documents require dedicated codecs and are not claimed as supported. Files are processed locally in your browser.</p><img id="convertPreview" class="tool-preview" hidden alt="Converted image preview"></div>
 </section>
 
 <!-- FILE VIEWER -->
@@ -676,7 +681,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <!-- FILE REMOVER -->
 <section class="page" id="filedelete">
 <h1 data-i18n="deleteTitle">File Remover</h1><p class="desc" data-i18n="deleteDesc">Choose a folder, inspect its files, and remove a selected file only after confirmation.</p>
-<div class="tool-box"><button class="tool-btn" id="chooseDeleteFolder" data-i18n="chooseFolder">Choose folder</button><div id="deleteFolderStatus" class="tool-status" data-i18n="noFolder">No folder selected.</div><div id="deleteFiles" class="file-list"></div><p class="tool-note" data-i18n="deleteLimit">Folder access works in supported browsers (usually Chromium) and requires your permission. Deletion is permanent and does not use the Windows Recycle Bin. ECSATERS cannot browse or delete files without your explicit folder selection and permission.</p></div>
+<div class="tool-box"><div class="drop-zone" id="deleteDrop" tabindex="0">Drop files here to inspect them (actual deletion requires a writable file handle)</div><input type="file" id="deleteDropInput" multiple hidden><div id="deleteDroppedFiles" class="file-list"></div><button class="tool-btn" id="chooseDeleteFolder" data-i18n="chooseFolder">Choose folder</button><div id="deleteFolderStatus" class="tool-status" data-i18n="noFolder">No folder selected.</div><div id="deleteFiles" class="file-list"></div><p class="tool-note" data-i18n="deleteLimit">Folder access works in supported browsers (usually Chromium) and requires your permission. Deletion is permanent and does not use the Windows Recycle Bin. Dropped File objects are read-only; use Choose folder for actual deletion.</p></div>
 </section>
 
 <!-- SETTINGS -->
@@ -687,7 +692,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <h2 data-i18n="application">Application</h2>
 <div class="info"><span data-i18n="applicationname">Application Name</span><span>ECSATERS Control</span></div>
 <div class="info"><span data-i18n="chipname">Chipset</span><span>ZK1100</span></div>
-<div class="info"><span data-i18n="version">Version</span><span>2.1</span></div>
+<div class="info"><span data-i18n="version">Version</span><span>2.2</span></div>
 <div class="info"><span data-i18n="theme">Theme</span><span data-i18n="darkgold">Dark / Gold</span></div>
 <div class="info"><span data-i18n="language">Language</span><span id="languageName">English</span></div>
 <div class="info"><span data-i18n="developer">Developer</span><span>GOLD DRAGON</span></div>
@@ -706,6 +711,26 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <script>
 const navButtons = document.querySelectorAll(".nav");
 const pages = document.querySelectorAll(".page");
+const PAGE_STATE_KEY = "ecsat_zk1100_active_page";
+const NAV_SCROLL_KEY = "ecsat_zk1100_nav_scroll";
+function activatePage(pageId, shouldScroll = false) {
+  const page = document.getElementById(pageId);
+  if (!page || !page.classList.contains("page")) return;
+  pages.forEach(item => item.classList.toggle("active", item.id === pageId));
+  navButtons.forEach(item => item.classList.toggle("active", item.dataset.page === pageId));
+  try { localStorage.setItem(PAGE_STATE_KEY, pageId); } catch {}
+  if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+const sidebar = document.querySelector(".sidebar");
+if (sidebar) {
+  try { sidebar.scrollTop = Number(localStorage.getItem(NAV_SCROLL_KEY) || 0); } catch {}
+  let navSaveTimer;
+  sidebar.addEventListener("scroll", () => {
+    clearTimeout(navSaveTimer);
+    navSaveTimer = setTimeout(() => { try { localStorage.setItem(NAV_SCROLL_KEY, String(sidebar.scrollTop)); } catch {} }, 80);
+  }, { passive: true });
+}
+
 
 const translations = {
 en: {
@@ -833,7 +858,7 @@ Object.assign(translations.fa, {
 Object.assign(translations.en,{
  calcTitle:"Calculator",calcDesc:"A simple calculator that runs locally in this page.",calcNote:"Keyboard input is also supported when this page is active.",
  notesTitle:"Notes",notesDesc:"Create and save notes in this browser.",saveNote:"Save note",newNote:"New note",notesLocal:"Notes are stored in this browser's local storage, not synced to other devices.",noteSaved:"Note saved.",noteDeleted:"Note removed from this panel.",noteEmpty:"Enter a title or note text first.",
- converterTitle:"File Converter",converterDesc:"Drop a file here or choose it from your device. Available conversions depend on the file format.",dropConvert:"Drop a file here or click to choose",noFile:"No file selected.",convertTo:"Convert to",convertNow:"Convert and download",convertSelect:"Choose a file first.",convertUnsupported:"This source/target combination is not supported by the built-in local converter.",convertDone:"Conversion completed. Download started.",convertLimits:"Image conversions: PNG, JPEG and WebP. Text conversions: TXT, JSON, CSV, HTML and Markdown when the source is text. Other formats need dedicated codecs or trusted conversion software; unsupported conversions are not faked. Files are processed locally in your browser.",
+ converterTitle:"File Converter",converterDesc:"Drop a file here or choose it from your device. Available conversions depend on the file format.",dropConvert:"Drop a file here or click to choose",noFile:"No file selected.",convertTo:"Convert to",convertNow:"Convert and download",convertSelect:"Choose a file first.",convertUnsupported:"This source/target combination is not supported by the built-in local converter.",convertDone:"Conversion completed. Download started.",convertLimits:"Image outputs: PNG, JPEG, WebP, BMP and SVG. Text/data outputs: TXT, JSON, CSV, TSV, HTML, Markdown, XML, YAML, SQL, JS and CSS. Audio, video, archives and office documents require dedicated codecs and are not claimed as supported. Files are processed locally in your browser.",
  viewerTitle:"File Viewer",viewerDesc:"Open supported files from your device or drag them into the drop area.",dropView:"Drop files here or click to choose",viewerUnsupported:"Preview is not supported for this file type. The file is selected but not executed.",
  browserTitle:"Browser in Browser",browserDesc:"Open websites inside this panel when the website allows embedding.",browserGo:"Go",browserExternal:"Open new tab",browserBadUrl:"Enter a valid http:// or https:// address.",browserLimit:"Some sites block iframe embedding for security. If a site refuses to load, use Open new tab. This is an embedded web view, not a separate full browser or private network tunnel.",
  installerTitle:"File Installer",installerDesc:"Inspect an installer package and get safe Windows installation guidance.",dropInstall:"Drop an installer file here or click to choose",noInstaller:"No installer selected.",openAppsSettings:"Open Windows Apps settings",installerLimit:"A webpage cannot execute or install EXE, MSI, MSIX or driver packages. ECSATERS can identify the selected file and guide you, but you must run trusted installers yourself in Windows. Never run unknown files; verify the publisher and scan the file with Microsoft Defender first.",
@@ -842,7 +867,7 @@ Object.assign(translations.en,{
 Object.assign(translations.fa,{
  calcTitle:"ماشین حساب",calcDesc:"ماشین حساب ساده با اجرای محلی در همین صفحه.",calcNote:"وقتی این صفحه فعال است، ورود عدد از صفحه‌کلید هم پشتیبانی می‌شود.",
  notesTitle:"یادداشت‌ها",notesDesc:"یادداشت بساز و در همین مرورگر ذخیره کن.",saveNote:"ذخیره یادداشت",newNote:"یادداشت جدید",notesLocal:"یادداشت‌ها در حافظه همین مرورگر ذخیره می‌شوند و بین دستگاه‌ها همگام نیستند.",noteSaved:"یادداشت ذخیره شد.",noteDeleted:"یادداشت از این پنل حذف شد.",noteEmpty:"ابتدا عنوان یا متن یادداشت را وارد کن.",
- converterTitle:"تبدیل‌کننده فایل",converterDesc:"فایل را بکش و اینجا رها کن یا از حافظه دستگاه انتخاب کن. نوع تبدیل به قالب فایل بستگی دارد.",dropConvert:"فایل را اینجا رها کن یا برای انتخاب کلیک کن",noFile:"فایلی انتخاب نشده است.",convertTo:"تبدیل به",convertNow:"تبدیل و دریافت فایل",convertSelect:"ابتدا یک فایل انتخاب کن.",convertUnsupported:"تبدیل این قالب مبدأ به قالب مقصد با مبدل داخلی و محلی پشتیبانی نمی‌شود.",convertDone:"تبدیل انجام شد و دریافت فایل آغاز شد.",convertLimits:"تبدیل تصویر: PNG، JPEG و WebP. تبدیل متن: TXT، JSON، CSV، HTML و Markdown در صورت متنی بودن فایل مبدأ. قالب‌های دیگر به کدک اختصاصی یا نرم‌افزار معتبر نیاز دارند؛ تبدیل غیرواقعی نمایش داده نمی‌شود. پردازش فایل‌ها داخل مرورگر انجام می‌شود.",
+ converterTitle:"تبدیل‌کننده فایل",converterDesc:"فایل را بکش و اینجا رها کن یا از حافظه دستگاه انتخاب کن. نوع تبدیل به قالب فایل بستگی دارد.",dropConvert:"فایل را اینجا رها کن یا برای انتخاب کلیک کن",noFile:"فایلی انتخاب نشده است.",convertTo:"تبدیل به",convertNow:"تبدیل و دریافت فایل",convertSelect:"ابتدا یک فایل انتخاب کن.",convertUnsupported:"تبدیل این قالب مبدأ به قالب مقصد با مبدل داخلی و محلی پشتیبانی نمی‌شود.",convertDone:"تبدیل انجام شد و دریافت فایل آغاز شد.",convertLimits:"خروجی تصویر: PNG، JPEG، WebP، BMP و SVG. خروجی متن و داده: TXT، JSON، CSV، TSV، HTML، Markdown، XML، YAML، SQL، JS و CSS. صوت، ویدئو، آرشیو و اسناد اداری به کدک تخصصی نیاز دارند و فعلاً پشتیبانی نمی‌شوند. پردازش داخل مرورگر انجام می‌شود.",
  viewerTitle:"بازکننده فایل",viewerDesc:"فایل‌های پشتیبانی‌شده را از دستگاه باز کن یا داخل کادر رها کن.",dropView:"فایل‌ها را اینجا رها کن یا برای انتخاب کلیک کن",viewerUnsupported:"پیش‌نمایش این نوع فایل پشتیبانی نمی‌شود. فایل فقط انتخاب شده و اجرا نشده است.",
  browserTitle:"مرورگر در مرورگر",browserDesc:"وب‌سایت‌ها را در همین پنل باز کن؛ به شرطی که اجازه نمایش در قاب داخلی را بدهند.",browserGo:"برو",browserExternal:"باز کردن در زبانه جدید",browserBadUrl:"یک نشانی معتبر با http:// یا https:// وارد کن.",browserLimit:"بعضی وب‌سایت‌ها به دلایل امنیتی نمایش در قاب داخلی را مسدود می‌کنند. اگر سایتی باز نشد از گزینه زبانه جدید استفاده کن. این قابلیت یک نمایشگر وب داخلی است، نه مرورگر مستقل کامل یا تونل شبکه خصوصی.",
  installerTitle:"نصب‌کننده فایل",installerDesc:"فایل نصب را بررسی کن و راهنمای نصب امن ویندوز را ببین.",dropInstall:"فایل نصب را اینجا رها کن یا برای انتخاب کلیک کن",noInstaller:"فایل نصبی انتخاب نشده است.",openAppsSettings:"باز کردن تنظیمات برنامه‌های ویندوز",installerLimit:"صفحه وب نمی‌تواند فایل‌های EXE، MSI، MSIX یا درایور را اجرا یا نصب کند. ECSATERS می‌تواند فایل انتخاب‌شده را شناسایی و راهنمایی کند؛ اما نصب‌کننده معتبر را باید خودت در ویندوز اجرا کنی. فایل ناشناس را اجرا نکن؛ ناشر را بررسی و ابتدا با Microsoft Defender اسکن کن.",
@@ -1346,34 +1371,16 @@ window.addEventListener("resize", () => {
   systemValue("sysViewportDetail", `${window.innerWidth} × ${window.innerHeight} px`);
 });
 
-navButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const target = button.dataset.page;
-    const targetPage = document.getElementById(target);
-    if (!targetPage) return;
-
-    navButtons.forEach((item) => item.classList.remove("active"));
-    pages.forEach((page) => page.classList.remove("active"));
-
-    button.classList.add("active");
-    targetPage.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-});
+navButtons.forEach(button => button.addEventListener("click", () => activatePage(button.dataset.page, true)));
 
 // Dashboard quick-access buttons navigate to the same component pages.
-document.querySelectorAll(".dash-link[data-page]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const targetPage = document.getElementById(button.dataset.page);
-    if (!targetPage) return;
-    navButtons.forEach((item) => item.classList.remove("active"));
-    pages.forEach((page) => page.classList.remove("active"));
-    const matchingNav = document.querySelector(`.nav[data-page="${button.dataset.page}"]`);
-    if (matchingNav) matchingNav.classList.add("active");
-    targetPage.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+document.querySelectorAll(".dash-link[data-page]").forEach(button => {
+  button.addEventListener("click", () => activatePage(button.dataset.page, true));
 });
+try {
+  const savedPage = localStorage.getItem(PAGE_STATE_KEY);
+  if (savedPage && document.getElementById(savedPage)?.classList.contains("page")) activatePage(savedPage, false);
+} catch {}
 
 if (languageSelect) {
   languageSelect.addEventListener("change", (event) => {
@@ -1452,21 +1459,49 @@ updateDashboard();
  $('newNote')?.addEventListener('click',()=>{activeNote=null;$('noteTitle').value='';$('noteBody').value='';$('notesStatus').textContent=''});renderNotes();
  // Drag/drop helper
  const wireDrop=(zone,input,onFile,multiple=false)=>{if(!zone||!input)return;zone.addEventListener('click',()=>input.click());zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});input.addEventListener('change',()=>{const f=multiple?Array.from(input.files||[]):input.files?.[0];if(f)onFile(f)});['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('dragover')}));['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('dragover')}));zone.addEventListener('drop',e=>{const files=Array.from(e.dataTransfer?.files||[]);if(files.length)onFile(multiple?files:files[0])})};
- // Converter: actual image encoding and plain-text format conversion only.
+ // Expanded local converter: image formats plus structured text/data formats.
  let convertFile=null;const convertInfo=$('convertFileInfo'),convertStatus=$('convertStatus');
  wireDrop($('convertDrop'),$('convertInput'),f=>{convertFile=f;convertInfo.textContent=`${f.name} · ${f.type||'unknown type'} · ${fmtSize(f.size)}`;convertStatus.textContent='';$('convertPreview').hidden=true});
- $('convertRun')?.addEventListener('click',async()=>{if(!convertFile){convertStatus.textContent=msg('convertSelect');return}const target=$('convertFormat').value,ext=(convertFile.name.split('.').pop()||'').toLowerCase(),base=convertFile.name.replace(/\.[^.]+$/,'');
- try{
-  if(['png','jpeg','webp'].includes(target)){
-   if(!convertFile.type.startsWith('image/'))throw Error('unsupported');
-   const bitmap=await createImageBitmap(convertFile);const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');if(target==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}ctx.drawImage(bitmap,0,0);bitmap.close?.();const mime=target==='jpeg'?'image/jpeg':`image/${target}`;const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.92));if(!blob)throw Error('unsupported');download(blob,`${base}.${target==='jpeg'?'jpg':target}`);const preview=$('convertPreview');preview.src=URL.createObjectURL(blob);preview.hidden=false;
-  }else if(['txt','json','csv','html','md'].includes(target)){
-   if(!(convertFile.type.startsWith('text/')||['txt','json','csv','html','htm','md','xml','log'].includes(ext)))throw Error('unsupported');
-   let text=await convertFile.text();if(target==='json'){const parsed=JSON.parse(text);text=JSON.stringify(parsed,null,2)}else if(target==='html'&&ext!=='html'&&ext!=='htm'){text='<!doctype html><html><head><meta charset="utf-8"><title>'+base.replace(/[&<>"']/g,'')+'</title></head><body><pre>'+text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</pre></body></html>'}else if(target==='md'&&ext==='html'){const doc=new DOMParser().parseFromString(text,'text/html');text=doc.body.innerText}
-   download(new Blob([text],{type:target==='html'?'text/html':'text/plain;charset=utf-8'}),`${base}.${target}`);
-  }else throw Error('unsupported');
-  convertStatus.textContent=msg('convertDone');
- }catch(e){convertStatus.textContent=msg(e instanceof SyntaxError?'convertUnsupported':'convertUnsupported')}
+ const textExts=['txt','json','csv','tsv','html','htm','md','xml','log','yaml','yml','js','css','sql','ini','cfg','conf'];
+ const escHtml=v=>v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function parseDelimited(v,d=','){const rows=[];let row=[],cell='',q=false;for(let i=0;i<v.length;i++){const c=v[i];if(c==='"'&&q&&v[i+1]==='"'){cell+='"';i++}else if(c==='"')q=!q;else if(c===d&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&v[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x!==''))rows.push(row);return rows}
+ function serializeDelimited(rows,d=','){return rows.map(r=>r.map(v=>{v=String(v??'');return /["\r\n,\t]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(d)).join('\r\n')}
+ async function loadImg(file){const url=URL.createObjectURL(file);try{return await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve({img,url});img.onerror=()=>reject(Error('Browser cannot decode this image'));img.src=url})}catch(e){URL.revokeObjectURL(url);throw e}}
+ function canvasBmp(c){const w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,rs=Math.ceil(w*3/4)*4,sz=rs*h,buf=new ArrayBuffer(54+sz),v=new DataView(buf);v.setUint8(0,66);v.setUint8(1,77);v.setUint32(2,54+sz,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,h,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,sz,true);const o=new Uint8Array(buf);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let si=(y*w+x)*4,di=54+(h-1-y)*rs+x*3;o[di]=p[si+2];o[di+1]=p[si+1];o[di+2]=p[si]}return new Blob([buf],{type:'image/bmp'})}
+ const canvasBlob=(c,m)=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Output format not supported by this browser')),m,.92));
+ $('convertRun')?.addEventListener('click',async()=>{
+  if(!convertFile){convertStatus.textContent=msg('convertSelect');return}
+  const target=$('convertFormat').value,ext=(convertFile.name.split('.').pop()||'').toLowerCase(),base=convertFile.name.replace(/\.[^.]+$/,'')||'converted';
+  convertStatus.textContent='Processing locally…';
+  try{
+   if(['png','jpeg','webp','bmp','svg'].includes(target)){
+    if(!(convertFile.type.startsWith('image/')||ext==='svg'))throw Error('Choose an image source.');
+    if(target==='svg'){
+      const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(convertFile)});
+      download(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><image href="${data}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"/></svg>`],{type:'image/svg+xml'}),`${base}.svg`);
+    }else{
+      const {img,url}=await loadImg(convertFile),c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+      if(!c.width||!c.height||c.width*c.height>80000000)throw Error('Image dimensions too large');
+      const ctx=c.getContext('2d');if(target==='jpeg'||target==='bmp'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}ctx.drawImage(img,0,0);URL.revokeObjectURL(url);
+      const blob=target==='bmp'?canvasBmp(c):await canvasBlob(c,target==='jpeg'?'image/jpeg':`image/${target}`);
+      download(blob,`${base}.${target==='jpeg'?'jpg':target}`);const prev=$('convertPreview');prev.src=URL.createObjectURL(blob);prev.hidden=false;
+    }
+   }else{
+    if(!(convertFile.type.startsWith('text/')||textExts.includes(ext)||convertFile.type==='application/json'))throw Error('Source must be a supported text/data file');
+    let t=await convertFile.text(),o=t,mime='text/plain;charset=utf-8';
+    if(target==='json'){o=JSON.stringify(JSON.parse(t),null,2);mime='application/json;charset=utf-8'}
+    else if(target==='csv'||target==='tsv')o=serializeDelimited(parseDelimited(t,ext==='tsv'?'\t':','),target==='tsv'?'\t':',');
+    else if(target==='html'){o=/\.html?$/i.test(convertFile.name)?t:`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(base)}</title></head><body><pre>${escHtml(t)}</pre></body></html>`;mime='text/html;charset=utf-8'}
+    else if(target==='md'){if(ext==='html'||ext==='htm')o=new DOMParser().parseFromString(t,'text/html').body.innerText;else if(ext==='json')o='```json\n'+JSON.stringify(JSON.parse(t),null,2)+'\n```';mime='text/markdown;charset=utf-8'}
+    else if(target==='xml'){if(ext==='json'){const obj=JSON.parse(t);const walk=(v,k='item')=>Array.isArray(v)?v.map(x=>walk(x,k)).join(''):v&&typeof v==='object'?Object.entries(v).map(([a,b])=>{a=a.replace(/[^\w.-]/g,'_');return `<${a}>${walk(b,a)}</${a}>`}).join():`<${k}>${escHtml(String(v??''))}</${k}>`;o='<?xml version="1.0"?><root>'+walk(obj)+'</root>'}else o='<?xml version="1.0"?>\n<document><![CDATA['+t.replace(/]]>/g,']]]]><![CDATA[>')+']]></document>';mime='application/xml;charset=utf-8'}
+    else if(target==='yaml'){if(ext==='json'){const obj=JSON.parse(t);o=Object.entries(obj).map(([k,v])=>`${k}: ${typeof v==='object'?JSON.stringify(v):String(v)}`).join('\n')}else o='content: |\n'+t.split(/\r?\n/).map(x=>'  '+x).join('\n');mime='text/yaml;charset=utf-8'}
+    else if(target==='sql'){o="-- ECSATERS export\nSELECT '"+t.replace(/'/g,"''").replace(/\r?\n/g,'\\n')+"' AS content;";mime='application/sql;charset=utf-8'}
+    else if(target==='js'){o='// ECSATERS export\nexport default '+JSON.stringify(t,null,2)+';';mime='text/javascript;charset=utf-8'}
+    else if(target==='css'){o='/* ECSATERS export */\n:root { --imported-content: '+JSON.stringify(t)+'; }';mime='text/css;charset=utf-8'}
+    download(new Blob([o],{type:mime}),`${base}.${target}`);
+   }
+   convertStatus.textContent=msg('convertDone');
+  }catch(e){convertStatus.textContent=`Conversion unavailable: ${e.message||'unsupported conversion'}`}
  });
  // File viewer supports image, text, PDF and audio/video preview. Other formats are not executed.
  let viewerUrls=[];const viewFiles=$('viewFiles'),viewPreview=$('viewPreview');
@@ -1480,6 +1515,10 @@ updateDashboard();
  $('installSettings')?.addEventListener('click',()=>{window.location.href='ms-settings:appsfeatures'});
  // File remover: explicit directory picker, visible list, explicit confirmation.
  let deleteDir=null;const delList=$('deleteFiles');
+ const dd=$('deleteDrop'),ddi=$('deleteDropInput'),ddl=$('deleteDroppedFiles');
+ const showDropped=records=>{if(!ddl)return;ddl.innerHTML='';records.forEach(rec=>{const f=rec.file||rec,row=document.createElement('div');row.className='file-item';const label=document.createElement('span');label.textContent=`${f.name} · ${fmtSize(f.size)} · ${rec.handle?'file handle available':'read-only drop'}`;const btn=document.createElement('button');btn.className='tool-btn danger';btn.textContent='Delete';btn.disabled=!rec.handle;btn.onclick=async()=>{if(rec.handle&&confirm(`Permanently delete ${f.name}?`)){try{await rec.handle.remove();row.remove()}catch{alert('Browser denied deletion. Use Choose folder.')}}};row.append(label,btn);ddl.append(row)})};
+ if(dd&&ddi){dd.addEventListener('click',()=>ddi.click());ddi.addEventListener('change',()=>showDropped(Array.from(ddi.files||[])));['dragenter','dragover'].forEach(ev=>dd.addEventListener(ev,e=>{e.preventDefault();dd.classList.add('dragover')}));['dragleave','drop'].forEach(ev=>dd.addEventListener(ev,e=>{e.preventDefault();dd.classList.remove('dragover')}));dd.addEventListener('drop',async e=>{const records=[];for(const it of Array.from(e.dataTransfer?.items||[])){if(it.kind!=='file')continue;let handle=null;try{handle=await it.getAsFileSystemHandle?.()}catch{}const file=it.getAsFile();if(file)records.push({file,handle:handle?.kind==='file'?handle:null})}if(records.length)showDropped(records)})}
+
  $('chooseDeleteFolder')?.addEventListener('click',async()=>{if(!window.showDirectoryPicker){$('deleteFolderStatus').textContent=msg('deleteUnsupported');return}try{deleteDir=await window.showDirectoryPicker({mode:'readwrite'});$('deleteFolderStatus').textContent=`Selected folder: ${deleteDir.name}`;await renderDeleteList()}catch(e){if(e.name!=='AbortError')$('deleteFolderStatus').textContent=msg('deleteFailed')}});
  async function renderDeleteList(){if(!delList||!deleteDir)return;delList.innerHTML='';try{for await(const [name,handle] of deleteDir.entries()){if(handle.kind!=='file')continue;const row=document.createElement('div');row.className='file-item';const label=document.createElement('span');label.textContent=name;const del=document.createElement('button');del.className='tool-btn danger';del.textContent=msg('kbRemoveRule');del.onclick=async()=>{if(!window.confirm(`${msg('deleteConfirm')}\n\n${name}`))return;try{await deleteDir.removeEntry(name);$('deleteFolderStatus').textContent=msg('deleteDone');await renderDeleteList()}catch(e){$('deleteFolderStatus').textContent=msg('deleteFailed')}};row.append(label,del);delList.append(row)}}catch(e){$('deleteFolderStatus').textContent=msg('deleteFailed')}}
 })();
