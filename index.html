@@ -87,6 +87,23 @@ html[dir="rtl"] .dashboard-hero{direction:rtl}
 @media(max-width:1100px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-quick-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.dashboard-hero{padding:17px}.hero-title{font-size:21px}.dashboard-grid{gap:10px}.dash-card{padding:14px;min-height:125px}.dash-card .value{font-size:18px}.dashboard-columns{grid-template-columns:1fr}.dash-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-hero .action{width:100%}}
 
+
+/* Keyboard Control Center */
+.kb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.kb-btn{background:#1b1b1b;color:#e5c46d;border:1px solid #66501e;border-radius:8px;padding:11px 14px;cursor:pointer}
+.kb-btn.primary{background:#d6aa39;color:#111;font-weight:700}
+.kb-btn.danger{color:#ef9999;border-color:#713838}
+.kb-btn:disabled{opacity:.45;cursor:not-allowed}
+.kb-input,.kb-select{background:#191919;color:#eee;border:1px solid #514326;border-radius:8px;padding:11px;min-width:180px;max-width:100%}
+.kb-key{display:inline-block;background:#242424;border:1px solid #6a572d;border-bottom-width:3px;border-radius:6px;padding:5px 10px;color:#f0d58d;font-family:monospace}
+.kb-map{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;border-bottom:1px solid #292929}
+.kb-map:last-child{border:0}
+.kb-hint{font-size:12px;color:#929292;line-height:1.8;margin-top:10px}
+.kb-capture{border:1px dashed #8a6a27;border-radius:10px;padding:15px;margin-top:12px;background:#17140e}
+.kb-capture.waiting{border-color:#e7bd55;box-shadow:0 0 0 2px #d6aa3922}
+.kb-preview{width:100%;min-height:100px;background:#0d0d0d;color:#eee;border:1px solid #393939;border-radius:8px;padding:12px;resize:vertical}
+@media(max-width:560px){.kb-row>*{flex:1 1 100%}.kb-input,.kb-select{width:100%}.kb-map{align-items:flex-start}}
+
 /* System information layout */
 #system .section{overflow:hidden}
 #system .info span:last-child{overflow-wrap:anywhere}
@@ -169,6 +186,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 <button class="nav" data-page="battery">▰ Battery</button>
 <button class="nav" data-page="health">♡ System Health</button>
 <button class="nav" data-page="security">⛨ Security Center</button>
+<button class="nav" data-page="keyboard">⌨ Keyboard Control</button>
 <button class="nav" data-page="chipset">⬡ Chipset Info</button>
 <button class="nav" data-page="settings">⚙ Settings</button>
 </nav>
@@ -180,7 +198,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 
 <header class="topbar">
 <span>ECSATERS ZK1100 CONTROL PANEL</span>
-<div class="version">ZK SERIES · GEN 01 · V1.9</div>
+<div class="version">ZK SERIES · GEN 01 · V2.0</div>
 </header>
 
 <!-- DASHBOARD -->
@@ -526,6 +544,61 @@ button:focus-visible,select:focus-visible{outline:2px solid #e9bd50;outline-offs
 </div>
 </section>
 
+<!-- KEYBOARD CONTROL CENTER -->
+<section class="page" id="keyboard">
+<h1 data-i18n="kbTitle">Keyboard Control Center</h1>
+<p class="desc" data-i18n="kbDesc">Manage saved keyboard layouts and create key-remapping profiles.</p>
+
+<div class="section">
+<h2 data-i18n="kbLanguages">Keyboard language layouts</h2>
+<div class="info"><span data-i18n="kbCurrent">Selected layout in this panel</span><span id="kbCurrentLayout">Persian</span></div>
+<div class="kb-row">
+<select id="kbLayoutSelect" class="kb-select" aria-label="Keyboard layout"></select>
+<button class="kb-btn" id="kbSetLayout" type="button" data-i18n="kbSelectLayout">Select layout</button>
+</div>
+<div class="kb-row">
+<select id="kbAddLanguage" class="kb-select" aria-label="Add keyboard layout">
+<option value="">Add a layout…</option><option value="English (US)">English (US)</option><option value="English (UK)">English (UK)</option><option value="Persian">Persian</option><option value="Arabic">Arabic</option><option value="French">French</option><option value="German">German</option><option value="Spanish">Spanish</option><option value="Chinese (Pinyin)">Chinese (Pinyin)</option><option value="Japanese">Japanese</option><option value="Korean">Korean</option><option value="Russian">Russian</option>
+</select>
+<button class="kb-btn" id="kbAddLayout" type="button" data-i18n="kbAdd">Add to panel</button>
+<button class="kb-btn danger" id="kbRemoveLayout" type="button" data-i18n="kbRemove">Remove selected</button>
+</div>
+<div class="kb-row"><a class="kb-btn primary" href="ms-settings:regionlanguage" data-i18n="kbWindowsSettings">Open Windows language settings</a></div>
+<p class="kb-hint" data-i18n="kbLanguageNote">The list above is this panel's saved layout list. Adding or removing an item here does not install or uninstall a language in Windows. Use Windows Settings to install real keyboard layouts. Win + Space usually switches installed layouts.</p>
+</div>
+
+<div class="section">
+<h2 data-i18n="kbRemapTitle">Key remapping studio</h2>
+<p class="kb-hint" data-i18n="kbRemapDesc">Capture two keys, then choose whether the first key should become the second or whether the two keys should exchange places.</p>
+<div class="kb-row">
+<button class="kb-btn" id="kbCaptureA" type="button" data-i18n="kbCaptureFirst">Capture first key</button>
+<span id="kbKeyA" class="kb-key">Not set</span>
+</div>
+<div class="kb-row">
+<button class="kb-btn" id="kbCaptureB" type="button" data-i18n="kbCaptureSecond">Capture second key</button>
+<span id="kbKeyB" class="kb-key">Not set</span>
+</div>
+<div id="kbCapturePrompt" class="kb-capture" aria-live="polite" data-i18n="kbWaiting">Choose a capture button, then press a key or key combination.</div>
+<div class="kb-row">
+<button class="kb-btn primary" id="kbAddReplace" type="button" data-i18n="kbReplace">Map first key to second</button>
+<button class="kb-btn primary" id="kbAddSwap" type="button" data-i18n="kbSwap">Swap both keys</button>
+</div>
+<div id="kbMappings" class="section" style="margin-top:12px"><p class="kb-hint" data-i18n="kbNoMappings">No remapping rules saved yet.</p></div>
+<div class="kb-row">
+<button class="kb-btn" id="kbExport" type="button" data-i18n="kbExport">Export profile (JSON)</button>
+<button class="kb-btn danger" id="kbClear" type="button" data-i18n="kbClear">Clear profile</button>
+</div>
+<p class="kb-hint" data-i18n="kbRemapLimit">Important: these are ECSATERS profile rules only. A webpage cannot intercept keys across Windows or change the physical keyboard mapping. To apply remaps system-wide, use Microsoft PowerToys Keyboard Manager or a dedicated Windows utility. Exported JSON is an ECSATERS profile, not a PowerToys import file.</p>
+</div>
+
+<div class="section">
+<h2 data-i18n="kbTesterTitle">Keyboard test area</h2>
+<p class="kb-hint" data-i18n="kbTesterDesc">Click the field and type to test which keys the browser receives. Browser and operating-system shortcuts may be intercepted before they reach this page.</p>
+<textarea id="kbTestArea" class="kb-preview" placeholder="Type here to test your keyboard…"></textarea>
+<div class="info"><span data-i18n="kbLastKey">Last detected key</span><span id="kbLastKey" class="kb-key">--</span></div>
+</div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="settings">
 <h1 data-i18n="settingstitle">Settings</h1>
@@ -664,6 +737,17 @@ Object.assign(translations.fa, {
  dashLogicalCores:"تعداد هسته‌های منطقی پردازنده",dashRAMHint:"تخمین اعلام‌شده توسط مرورگر",dashStorageHint:"فضای ذخیره‌سازی این وب‌سایت در مرورگر",dashSystemSnapshot:"نمای کلی مشخصات سیستم",dashOperatingSystem:"سیستم‌عامل",dashPlatform:"پلتفرم",dashArchitecture:"معماری پردازنده",dashTimezone:"منطقه زمانی",dashLanguage:"زبان مرورگر",dashChipsetPanel:"چیپست ECSATERS",dashChipsetNote:"اتصال چیپست احراز هویت نشده است. اطلاعات دستگاه در بخش‌های دیگر توسط مرورگر گزارش می‌شوند و داده مستقیم چیپست نیستند.",dashQuickAccess:"دسترسی سریع",dashQuickDesc:"برای مشاهده جزئیات قابل‌دسترسی، یکی از بخش‌های قطعات را باز کنید.",dashGraphics:"کارت گرافیک"
 });
 
+
+// Keyboard Control Center translations (English and Persian).
+Object.assign(translations.en, {
+ nav:["Dashboard","System Info","Processor","RAM","Storage","Graphics","Motherboard","Network","Display","Audio","Battery","System Health","Security Center","Keyboard Control","Chipset Info","Settings"],
+ kbTitle:"Keyboard Control Center",kbDesc:"Manage saved keyboard layouts and create key-remapping profiles.",kbLanguages:"Keyboard language layouts",kbCurrent:"Selected layout in this panel",kbSelectLayout:"Select layout",kbAdd:"Add to panel",kbRemove:"Remove selected",kbWindowsSettings:"Open Windows language settings",kbLanguageNote:"The list above is this panel's saved layout list. Adding or removing an item here does not install or uninstall a language in Windows. Use Windows Settings to install real keyboard layouts. Win + Space usually switches installed layouts.",kbRemapTitle:"Key remapping studio",kbRemapDesc:"Capture two keys, then choose whether the first key should become the second or whether the two keys should exchange places.",kbCaptureFirst:"Capture first key",kbCaptureSecond:"Capture second key",kbWaiting:"Choose a capture button, then press a key or key combination.",kbReplace:"Map first key to second",kbSwap:"Swap both keys",kbNoMappings:"No remapping rules saved yet.",kbExport:"Export profile (JSON)",kbClear:"Clear profile",kbRemapLimit:"Important: these are ECSATERS profile rules only. A webpage cannot intercept keys across Windows or change the physical keyboard mapping. To apply remaps system-wide, use Microsoft PowerToys Keyboard Manager or a dedicated Windows utility. Exported JSON is an ECSATERS profile, not a PowerToys import file.",kbTesterTitle:"Keyboard test area",kbTesterDesc:"Click the field and type to test which keys the browser receives. Browser and operating-system shortcuts may be intercepted before they reach this page.",kbLastKey:"Last detected key",kbNotSet:"Not set",kbAdded:"Layout added to this panel.",kbExists:"That layout is already in the list.",kbRemoved:"Selected layout removed from this panel.",kbNeedTwo:"Capture both keys first.",kbSaved:"Remapping rule saved.",kbCleared:"Profile cleared.",kbCaptureNow:"Press a key or key combination now…",kbCaptureDone:"Captured",kbCannotRemove:"At least one layout must remain.",kbProfileName:"ECSATERS keyboard profile",kbRemoveRule:"Remove",kbNoSelection:"Select a layout first."
+});
+Object.assign(translations.fa, {
+ nav:["داشبورد","اطلاعات سیستم","پردازنده","رم","هارد و SSD","کارت گرافیک","مادربرد","شبکه","نمایشگر","صدا","باتری","سلامت سیستم","مرکز امنیت","کنترل کیبورد","اطلاعات چیپست","تنظیمات"],
+ kbTitle:"مرکز کنترل کیبورد",kbDesc:"مدیریت چیدمان زبان‌های کیبورد و ساخت پروفایل تغییر عملکرد کلیدها.",kbLanguages:"زبان‌ها و چیدمان‌های کیبورد",kbCurrent:"چیدمان انتخاب‌شده در این پنل",kbSelectLayout:"انتخاب چیدمان",kbAdd:"افزودن به پنل",kbRemove:"حذف انتخاب‌شده",kbWindowsSettings:"باز کردن تنظیمات زبان ویندوز",kbLanguageNote:"فهرست بالا فقط فهرست ذخیره‌شده در همین پنل است. افزودن یا حذف از اینجا زبان را در ویندوز نصب یا حذف نمی‌کند. برای نصب چیدمان واقعی از تنظیمات ویندوز استفاده کن. میانبر Win + Space معمولاً زبان‌های نصب‌شده را جابه‌جا می‌کند.",kbRemapTitle:"بخش تغییر عملکرد کلیدها",kbRemapDesc:"دو کلید را ثبت کن؛ سپس انتخاب کن کلید اول به کلید دوم تبدیل شود یا جای دو کلید با هم عوض شود.",kbCaptureFirst:"ثبت کلید اول",kbCaptureSecond:"ثبت کلید دوم",kbWaiting:"یکی از دکمه‌های ثبت را بزن و سپس یک کلید یا ترکیب کلیدها را فشار بده.",kbReplace:"تبدیل کلید اول به دوم",kbSwap:"جابه‌جایی دو کلید با هم",kbNoMappings:"هنوز قانونی برای تغییر کلیدها ذخیره نشده است.",kbExport:"خروجی گرفتن از پروفایل (JSON)",kbClear:"پاک کردن پروفایل",kbRemapLimit:"نکته مهم: این قوانین فقط در پروفایل ECSATERS ذخیره می‌شوند. یک صفحه وب نمی‌تواند کلیدها را در تمام ویندوز کنترل کند یا چیدمان فیزیکی کیبورد را تغییر دهد. برای اعمال سراسری تغییرات از Microsoft PowerToys Keyboard Manager یا ابزار مخصوص ویندوز استفاده کن. فایل JSON خروجی، پروفایل ECSATERS است و فایل قابل ورود مستقیم به PowerToys نیست.",kbTesterTitle:"محیط آزمایش کیبورد",kbTesterDesc:"داخل کادر کلیک و تایپ کن تا کلیدهایی که مرورگر دریافت می‌کند آزمایش شوند. ممکن است میانبرهای مرورگر یا ویندوز پیش از رسیدن به این صفحه اجرا شوند.",kbLastKey:"آخرین کلید شناسایی‌شده",kbNotSet:"ثبت نشده",kbAdded:"چیدمان به فهرست پنل اضافه شد.",kbExists:"این چیدمان از قبل در فهرست وجود دارد.",kbRemoved:"چیدمان انتخاب‌شده از فهرست پنل حذف شد.",kbNeedTwo:"ابتدا هر دو کلید را ثبت کن.",kbSaved:"قانون تغییر کلید ذخیره شد.",kbCleared:"پروفایل پاک شد.",kbCaptureNow:"حالا یک کلید یا ترکیب کلیدها را فشار بده…",kbCaptureDone:"ثبت شد",kbCannotRemove:"حداقل یک چیدمان باید در فهرست باقی بماند.",kbProfileName:"پروفایل کیبورد ECSATERS",kbRemoveRule:"حذف",kbNoSelection:"ابتدا یک چیدمان انتخاب کن."
+});
+
 // Only Persian and English are supported in this version.
 const languageNames = {
   en: "English",
@@ -698,7 +782,7 @@ function applyTranslations(lang) {
   });
 
   navButtons.forEach((button, index) => {
-    const icon = ["▣", "◈", "▤", "▥", "▰", "▧", "▦", "⌁", "▣", "♫", "▰", "♡", "⬡", "⚙"][index] || "•";
+    const icon = ["▣", "◈", "▤", "▥", "▰", "▧", "▦", "⌁", "▣", "♫", "▰", "♡", "⛨", "⌨", "⬡", "⚙"][index] || "•";
     const label = dictionary.nav?.[index] ?? translations.en.nav[index];
     button.textContent = `${icon} ${label}`;
   });
@@ -1195,6 +1279,39 @@ if (languageSelect) {
     setLanguage(event.target.value);
   });
 }
+
+
+// Keyboard Control Center: saved layouts and local remapping profile.
+(function initKeyboardCenter(){
+ const $=id=>document.getElementById(id);
+ const layoutSelect=$("kbLayoutSelect"), addSelect=$("kbAddLanguage"), keyAEl=$("kbKeyA"), keyBEl=$("kbKeyB"), promptEl=$("kbCapturePrompt"), mappingsEl=$("kbMappings");
+ if(!layoutSelect || !mappingsEl) return;
+ const defaults=["English (US)","Persian"];
+ let layouts=defaults.slice(), selectedLayout=layouts[0], keyA=null,keyB=null,captureTarget=null,pendingModifier=null,mappings=[];
+ try{const x=JSON.parse(localStorage.getItem("ecsat_zk1100_kb_layouts")||"null");if(Array.isArray(x)&&x.length)layouts=x;}catch{}
+ try{const x=JSON.parse(localStorage.getItem("ecsat_zk1100_kb_mappings")||"[]");if(Array.isArray(x))mappings=x;}catch{}
+ try{selectedLayout=localStorage.getItem("ecsat_zk1100_kb_selected")||layouts[0];}catch{}
+ const msg=k=>(translations[currentLanguage]||translations.en)[k]||translations.en[k]||k;
+ const save=()=>{try{localStorage.setItem("ecsat_zk1100_kb_layouts",JSON.stringify(layouts));localStorage.setItem("ecsat_zk1100_kb_selected",selectedLayout);localStorage.setItem("ecsat_zk1100_kb_mappings",JSON.stringify(mappings));}catch{}};
+ const renderLayouts=()=>{layoutSelect.innerHTML="";layouts.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;layoutSelect.appendChild(o)});if(!layouts.includes(selectedLayout))selectedLayout=layouts[0];layoutSelect.value=selectedLayout;$("kbCurrentLayout").textContent=selectedLayout;save();};
+ const keyLabel=k=>{if(!k)return msg("kbNotSet");const mods=[];if(k.ctrlKey)mods.push("Ctrl");if(k.altKey)mods.push("Alt");if(k.shiftKey && k.key!=="Shift")mods.push("Shift");if(k.metaKey)mods.push("Win");let key=k.key||"";const names={" ":"Space","ArrowRight":"Right","ArrowLeft":"Left","ArrowUp":"Up","ArrowDown":"Down","Backspace":"Backspace","Delete":"Delete","Escape":"Esc","Enter":"Enter","Tab":"Tab"};key=names[key]||key;if(["Control","Alt","Shift","Meta"].includes(key))mods.push(key);else if(key)mods.push(key.length===1?key.toUpperCase():key);return mods.join(" + ")||msg("kbNotSet")};
+ const setCaptured=(which,event)=>{const data={key:event.key,code:event.code,ctrlKey:event.ctrlKey,altKey:event.altKey,shiftKey:event.shiftKey,metaKey:event.metaKey};if(which==="A"){keyA=data;keyAEl.textContent=keyLabel(data)}else{keyB=data;keyBEl.textContent=keyLabel(data)};captureTarget=null;promptEl.classList.remove("waiting");promptEl.textContent=`${msg("kbCaptureDone")}: ${keyLabel(data)}`;};
+ const beginCapture=which=>{captureTarget=which;promptEl.textContent=msg("kbCaptureNow");promptEl.classList.add("waiting")};
+ document.addEventListener("keydown",e=>{if(!captureTarget)return;const isModifier=["Shift","Control","Alt","Meta"].includes(e.key);if(isModifier){pendingModifier=e;e.preventDefault();e.stopPropagation();return;}e.preventDefault();e.stopPropagation();const which=captureTarget;setCaptured(which,e);pendingModifier=null;},{capture:true});
+ document.addEventListener("keyup",e=>{if(!captureTarget||!pendingModifier)return;if(e.key===pendingModifier.key){e.preventDefault();e.stopPropagation();const which=captureTarget;setCaptured(which,pendingModifier);pendingModifier=null;}},{capture:true});
+ $("kbCaptureA").addEventListener("click",()=>beginCapture("A"));$("kbCaptureB").addEventListener("click",()=>beginCapture("B"));
+ const same=(a,b)=>a&&b&&a.code===b.code&&a.ctrlKey===b.ctrlKey&&a.altKey===b.altKey&&a.shiftKey===b.shiftKey&&a.metaKey===b.metaKey;
+ const renderMappings=()=>{mappingsEl.innerHTML="";if(!mappings.length){const p=document.createElement("p");p.className="kb-hint";p.textContent=msg("kbNoMappings");mappingsEl.appendChild(p);return;}mappings.forEach((m,i)=>{const row=document.createElement("div");row.className="kb-map";const label=document.createElement("span");label.textContent=`${keyLabel(m.from)}  ${m.kind==="swap"?"↔":"→"}  ${keyLabel(m.to)}`;const del=document.createElement("button");del.className="kb-btn danger";del.textContent=msg("kbRemoveRule");del.addEventListener("click",()=>{mappings.splice(i,1);save();renderMappings()});row.append(label,del);mappingsEl.appendChild(row)});};
+ const addRule=swap=>{if(!keyA||!keyB){promptEl.textContent=msg("kbNeedTwo");return;}if(same(keyA,keyB)){promptEl.textContent=msg("kbNeedTwo");return;}mappings.push({kind:swap?"swap":"map",from:keyA,to:keyB});save();renderMappings();promptEl.textContent=msg("kbSaved")};
+ $("kbAddReplace").addEventListener("click",()=>addRule(false));$("kbAddSwap").addEventListener("click",()=>addRule(true));
+ $("kbAddLayout").addEventListener("click",()=>{const v=addSelect.value;if(!v)return;if(layouts.includes(v)){promptEl.textContent=msg("kbExists");return;}layouts.push(v);selectedLayout=v;renderLayouts();promptEl.textContent=msg("kbAdded")});
+ $("kbSetLayout").addEventListener("click",()=>{if(!layoutSelect.value){promptEl.textContent=msg("kbNoSelection");return;}selectedLayout=layoutSelect.value;renderLayouts()});
+ $("kbRemoveLayout").addEventListener("click",()=>{if(layouts.length<=1){promptEl.textContent=msg("kbCannotRemove");return;}const v=layoutSelect.value;layouts=layouts.filter(x=>x!==v);selectedLayout=layouts[0];renderLayouts();promptEl.textContent=msg("kbRemoved")});
+ $("kbClear").addEventListener("click",()=>{mappings=[];save();renderMappings();promptEl.textContent=msg("kbCleared")});
+ $("kbExport").addEventListener("click",()=>{const data={name:msg("kbProfileName"),version:1,layouts,selectedLayout,mappings,createdAt:new Date().toISOString(),note:"ECSATERS profile only; does not apply OS-wide remapping."};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ECSATERS_Keyboard_Profile.json";a.click();URL.revokeObjectURL(url)});
+ $("kbTestArea").addEventListener("keydown",e=>{$("kbLastKey").textContent=keyLabel(e)});
+ renderLayouts();renderMappings();keyAEl.textContent=msg("kbNotSet");keyBEl.textContent=msg("kbNotSet");
+})();
 
 let savedLanguage = "en";
 try {
